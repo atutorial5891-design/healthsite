@@ -45,6 +45,7 @@
     .day-name { font-weight: 800; color: #fbbf24; letter-spacing: 0.01em; }
     .day-muscles { font-weight: 800; color: #fff; letter-spacing: -0.01em; }
     .day-extra { color: #6ee7b7; font-weight: 700; white-space: nowrap; }
+    .day-warm { display: block; margin-top: 0.15rem; font-size: 0.75rem; color: #7dd3fc; font-weight: 700; }
     .day-row.is-rest .day-name { color: #94a3b8; }
     .day-row.is-rest .day-muscles { color: #cbd5e1; font-weight: 700; }
 
@@ -151,7 +152,7 @@
       <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-rose-600 flex items-center justify-center text-white text-lg shadow-md flex-shrink-0">💪</div>
       <div class="min-w-0">
         <h1 class="font-black text-white text-sm sm:text-base leading-tight tracking-tight truncate">3-Muscle Split</h1>
-        <p class="text-[10px] sm:text-xs text-slate-400 truncate">Push · Pull · Legs+Shoulders · + small-muscle 4th slot</p>
+        <p class="text-[10px] sm:text-xs text-slate-400 truncate">Push · Pull · Legs+Shoulders · + small-muscle 4th slot · Knee &amp; Hip warm-up</p>
       </div>
     </div>
     <div class="flex items-center gap-2 flex-shrink-0">
@@ -167,6 +168,7 @@
     <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 flex-shrink-0">Train</span>
     <a href="../3-muscle-split/" aria-current="page" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors bg-emerald-600 text-white">💪 3-Muscle Split</a>
     <a href="../fat-loss/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">🔥 Belly Fat Videos</a>
+    <a href="../master-workout/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">📋 Master Workout</a>
     <span class="text-slate-600 flex-shrink-0" aria-hidden="true">|</span>
     <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 flex-shrink-0">Develop</span>
     <a href="../executive-voice/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">🎙️ Executive Voice Lab</a>
@@ -199,7 +201,7 @@
       <div class="relative p-5 sm:p-7">
         <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-rose-400 mb-2">Workout Split</p>
         <h2 class="font-black text-2xl sm:text-3xl text-white tracking-tight mb-1">3 main muscles + 1 small muscle · every day</h2>
-        <p class="text-sm text-slate-400 mb-5 max-w-2xl">Same three pairings twice a week. Abs and forearms rotate as the third slot. The <span class="text-emerald-300 font-semibold">4th slot</span> (Face &amp; Neck, Wrist &amp; Hand, Feet &amp; Ankle) is placed so it never overlaps a muscle already worked that day. Videos below come from the <a href="../library/" class="text-emerald-400 font-semibold hover:underline">Exercise Library</a>.</p>
+        <p class="text-sm text-slate-400 mb-5 max-w-2xl">Same three pairings twice a week. Abs and forearms rotate as the third slot. The <span class="text-emerald-300 font-semibold">4th slot</span> (Face &amp; Neck, Wrist &amp; Hand, Feet &amp; Ankle) is placed so it never overlaps a muscle already worked that day. Leg days open with a short <span class="text-sky-300 font-semibold">Knee &amp; Hip warm-up</span>. Videos below come from the <a href="../library/" class="text-emerald-400 font-semibold hover:underline">Exercise Library</a>.</p>
 
         <div class="max-w-2xl" id="schedule" aria-label="Weekly muscle schedule">
           <div class="day-row">
@@ -215,7 +217,7 @@
           <div class="day-row">
             <span aria-hidden="true">🦵</span>
             <span class="day-name">Wednesday</span>
-            <span class="day-muscles">Legs + Shoulders + Abs <span class="day-extra">+ Wrist &amp; Hand</span></span>
+            <span class="day-muscles">Legs + Shoulders + Abs <span class="day-extra">+ Wrist &amp; Hand</span><span class="day-warm">⤷ starts with 10-min Knee &amp; Hip warm-up</span></span>
           </div>
           <div class="day-row">
             <span aria-hidden="true">⚡</span>
@@ -230,7 +232,7 @@
           <div class="day-row">
             <span aria-hidden="true">🏋️</span>
             <span class="day-name">Saturday</span>
-            <span class="day-muscles">Legs + Shoulders + Forearms <span class="day-extra">+ Face &amp; Neck</span></span>
+            <span class="day-muscles">Legs + Shoulders + Forearms <span class="day-extra">+ Face &amp; Neck</span><span class="day-warm">⤷ starts with 10-min Knee &amp; Hip warm-up</span></span>
           </div>
           <div class="day-row is-rest">
             <span aria-hidden="true">😴</span>
@@ -257,6 +259,7 @@
             <div class="text-sm font-black text-white">Legs · Shoulders</div>
             <div class="text-[11px] text-slate-400 mt-0.5">+ Abs or Forearms</div>
             <div class="text-[11px] text-emerald-300 mt-0.5">+ Wrist &amp; Hand (Wed) · Face &amp; Neck (Sat)</div>
+            <div class="text-[11px] text-sky-300 mt-0.5">Warm-up: Knee &amp; Hip (both days)</div>
           </div>
         </div>
 
@@ -266,6 +269,7 @@
             <li><strong class="text-white">🤲 Wrist &amp; Hand · Mon / Wed</strong> — never on a Forearm day (Tue, Thu, Sat), and not on Back + Biceps days where heavy pulling already drains grip.</li>
             <li><strong class="text-white">🦶 Feet &amp; Ankle · Tue / Fri</strong> — never on a Leg day (Wed, Sat), so calves and ankles get a full day to recover after squats and calf raises.</li>
             <li><strong class="text-white">🙂 Face &amp; Neck · Thu / Sat</strong> — never on a Back day (Tue, Fri), because rows and face pulls already load the traps and neck.</li>
+            <li><strong class="text-white">🦿🍑 Knee &amp; Hip warm-up · Wed / Sat</strong> — not a 4th slot: it is the opening 10 minutes of leg day. Light activation primes the inner quad and side hips right before squats, and keeping it on leg days leaves knees and hips 72 h+ to recover between sessions.</li>
             <li class="text-slate-400">Each pair is at least 48 h apart, and every gym day gets exactly one small muscle.</li>
           </ul>
         </div>
@@ -304,6 +308,8 @@
         <li>Keep 1–2 Abs or Forearm finishers short — quality over volume after the main lifts.</li>
         <li>The <strong>4th slot</strong> is a 5–8 minute block: 2–3 light moves, bodyweight or a band. Do it last, or as a warm-up for Wrist &amp; Hand and Feet &amp; Ankle.</li>
         <li><strong>Face &amp; Neck</strong> stays very light: chin tucks and gentle isometric holds. Never load the neck with weight, and stop if you feel dizzy or get pain or tingling.</li>
+        <li><strong>Leg days (Wed / Sat) open with a 10-minute Knee &amp; Hip block</strong>, 2 sets each: a knee activation (quad set or banded TKE), a knee hold (wall sit or Spanish squat, 30–45 s), a hip mobility drill (90/90 rotations or seated band internal rotation) and a side-hip move (side-lying abduction, band walk or clamshell). Then start the main leg lifts.</li>
+        <li><strong>Rotator cuff:</strong> start Shoulders (Wed / Sat) with 1 set of band external rotations. You press on four days (Chest Mon / Thu, Shoulders Wed / Sat), and only the optional face pull on Back days touches the cuff.</li>
         <li>Sunday is full rest. If joints feel beat up mid-week, drop the 4th and third muscles and keep the two primaries.</li>
       </ul>
     </section>
@@ -414,13 +420,14 @@
       name: 'Legs',
       icon: '🦵',
       days: 'Wed · Sat',
-      cue: 'Quads · hamstrings · glutes · calves — pain-free depth only.',
+      cue: 'Quads · hamstrings · glutes · calves — pain-free depth only. Knee and hip prep has its own lists below; do it first.',
       videos: [
         { url: 'https://www.youtube.com/shorts/jA9tsYbA7Ms', title: 'Leg press', by: '' },
         { url: 'https://www.youtube.com/shorts/MeIiIdhvXT4', title: 'Goblet squat', by: '' },
         { url: 'https://www.youtube.com/shorts/W6o1A0bEnmU', title: 'Back squat (optional / advanced)', by: '' },
         { url: 'https://www.youtube.com/shorts/7PE3MlvGAts', title: 'Seated hamstring curl', by: 'Hayden Steele' },
         { url: 'https://www.youtube.com/shorts/Fsve8fkMGcY', title: 'Romanian deadlift (DB)', by: '' },
+        { url: 'https://youtube.com/shorts/h1PdEOrYLo4?si=GjyCwv_rslgw5p3W', title: 'Hamstrings · Deadlift posture & form cues', by: 'Om Bisht Fitness Coach' },
         { url: 'https://www.youtube.com/shorts/hm_UVD6SUeA', title: 'Hip thrust', by: '' },
         { url: 'https://www.youtube.com/shorts/X_IGw8U_e38', title: 'Glute bridge', by: 'WeShape' },
         { url: 'https://www.youtube.com/shorts/8sT7Ne3Kzwc', title: 'Standing calf raise', by: '' },
@@ -428,26 +435,66 @@
         { url: 'https://youtube.com/shorts/5Becsx2X-KA?si=NKBItIqHf8XcsuHC', title: 'Additional leg day workout', by: '' },
         { url: 'https://youtube.com/shorts/00NzYPKPKd0?si=9NeLbyz6YR1mPqQO', title: 'Additional leg day workout', by: '' },
         { url: 'https://youtube.com/shorts/hOkexz3wmpw?si=L28j6KlZ6sta3U28', title: 'Additional leg day workout', by: '' },
-        { url: 'https://www.youtube.com/shorts/k0EQGAaYI48', title: 'Quads · The muscle to strengthen for your knees', by: 'WeShape' },
         { url: 'https://www.youtube.com/shorts/5e7YnJP5u3U', title: 'Quads · Box squat', by: 'GoTherex' },
         { url: 'https://www.youtube.com/shorts/ztNBgrGy6FQ', title: 'Quads · Leg extension', by: '' },
         { url: 'https://www.youtube.com/shorts/L8fvypPrzzs', title: 'Quads · Walking lunges', by: '' },
         { url: 'https://www.youtube.com/shorts/Cow3ESXmrTU', title: 'Glutes · Bulgarian split squat (advanced)', by: '' },
         { url: 'https://www.youtube.com/shorts/Znmlh8_ToGo', title: 'Glutes · Low step-up', by: 'Be Mobile Physiotherapy' },
+        { url: 'https://youtube.com/shorts/mfwLnh6JrDg?si=uv71Q_PKebqbZN_4', title: 'Glutes · Cable kickbacks — straight, 45°, lateral', by: 'Fitonomy' },
         { url: 'https://www.youtube.com/shorts/-10WIm3-6_k', title: 'Hamstrings · Single-leg RDL (supported)', by: 'The Diabetes Resistance' },
         { url: 'https://www.youtube.com/shorts/bgfHeL6eR9Q', title: 'Hamstrings · Hamstring curl demo', by: '' },
-        { url: 'https://www.youtube.com/shorts/Z6Aq5upUp4A', title: 'Side hips · Hip abduction machine', by: '' },
+        { url: 'https://youtube.com/shorts/WbbNyrGjf0o?si=Nnt4K04nfrIGmexF', title: 'Inner thigh · 3 exercises at home', by: 'Fitonomy' },
+        { url: 'https://www.youtube.com/shorts/JbyjNymZOt0', title: 'Calves · Seated calf raise', by: '' },
+        { url: 'https://www.youtube.com/shorts/g3a-VzkmFYg', title: 'Calves · Single-leg calf raise', by: '' },
+        { url: 'https://youtube.com/shorts/xH7zPvl3eic?si=9BHLgPHhN1ejqgfN', title: 'Calves · Toe angle & stretch-range raises', by: 'Skeletmotion' },
+      ]
+    },
+    {
+      id: 'knee',
+      name: 'Knee',
+      icon: '🦿',
+      days: 'Wed · Sat · warm-up',
+      cue: 'First half of the 10-min leg-day warm-up: 1 quad set or TKE (2 × 15) + 1 hold (wall sit or Spanish squat, 2 × 30–45 s). Reverse step-ups once those feel easy. Trains the inner quad (VMO) that steadies the kneecap. Knee pain stays under 3/10.',
+      find: 'knee strengthening exercises VMO terminal knee extension physio shorts',
+      library: [['Knee support', 'knee-support-vmo-patellar-tendon'], ['Quads', 'quads']],
+      videos: [
+        { url: 'https://youtube.com/shorts/MSWkKUXbYxc?si=nJvMSvDiZIhOD1YS', title: 'Knee · 5 exercises for early knee wear (pain relief)', by: 'Dr Naveen' },
+        { url: 'https://www.youtube.com/shorts/ufJbYXuu0dE', title: 'Activate · Quad set (towel under the knee)', by: 'Skills and Wellness' },
+        { url: 'https://www.youtube.com/shorts/hprmQp9d1sM', title: 'Activate · Terminal knee extension, standing', by: 'The Irish Physios' },
+        { url: 'https://www.youtube.com/shorts/laBsIGryAMg', title: 'Activate · Banded TKE (form cues)', by: 'P4S Golf' },
+        { url: 'https://www.youtube.com/shorts/-g574URndVA', title: 'Hold · Wall sit', by: 'Dr. Carl Baird' },
+        { url: 'https://www.youtube.com/shorts/YMfoUOxLWHM', title: 'Hold · Spanish squat (patellar tendon)', by: 'The Movement System' },
+        { url: 'https://www.youtube.com/shorts/t6V0eVSkZRU', title: 'Control · Reverse step-up', by: 'ATLASTHETICS' },
+        { url: 'https://www.youtube.com/shorts/k0EQGAaYI48', title: 'Why · The muscle to strengthen for your knees', by: 'WeShape' },
+      ]
+    },
+    {
+      id: 'hips',
+      name: 'Hips',
+      icon: '🍑',
+      days: 'Wed · Sat · warm-up',
+      cue: 'Second half of the leg-day warm-up: 1 mobility drill (90/90 rotations or seated band internal rotation) + 1 side-hip move (side-lying abduction, band walk or clamshell), 2 sets each. Inner-thigh and hip-flexor moves rotate in on alternate weeks. No pinching at the front of the hip.',
+      find: 'hip mobility strengthening internal rotation glute medius shorts',
+      library: [['Glute medius', 'glute-medius-side-hips'], ['Hip rotators', 'hip-rotators-deep-glutes'], ['Adductors', 'adductors-inner-thigh'], ['Hip flexors', 'hip-flexors']],
+      videos: [
+        { url: 'https://www.youtube.com/shorts/ybzwKgfNSSs', title: 'Mobility · 90/90 rotations + external rotation', by: 'Spacer Mobility' },
+        { url: 'https://www.youtube.com/shorts/DKoaoF549do', title: 'Mobility · Seated band hip internal rotation', by: 'P4S Golf' },
+        { url: 'https://www.youtube.com/shorts/XKDAxDEcmoo', title: 'Mobility · Internal rotation: mobilise, then activate', by: 'GuerrillaZen Fitness' },
+        { url: 'https://www.youtube.com/shorts/jz_0N7B83bM', title: 'Mobility · Best moves for hip internal rotation', by: 'Conor Harris' },
+        { url: 'https://www.youtube.com/shorts/JOteSSCtBD8', title: 'Mobility · 90-90 hip stretch', by: 'VIGEO' },
+        { url: 'https://www.youtube.com/shorts/vrYKbQZ_Z0c', title: 'Side hips · Side-lying hip abduction', by: 'Catalyst Physical Therapy' },
         { url: 'https://www.youtube.com/shorts/mZ23K1ulW2A', title: 'Side hips · Band lateral walk', by: '' },
         { url: 'https://www.youtube.com/shorts/EayTGEq1nEQ', title: 'Side hips · Clamshell', by: 'Brookbush Institute' },
+        { url: 'https://www.youtube.com/shorts/Z6Aq5upUp4A', title: 'Side hips · Hip abduction machine', by: '' },
+        { url: 'https://www.youtube.com/shorts/cNEMpsFm10g', title: 'Side hips · Hip airplane (advanced balance)', by: 'Myokinetix PT' },
         { url: 'https://www.youtube.com/watch?v=AWVxYHAkEwE', title: 'Side hips · 15 min side glute workout', by: 'Workout With Roxanne' },
         { url: 'https://www.youtube.com/watch?v=CjAVezAggkI', title: 'Inner thigh · Hip adduction machine', by: '' },
         { url: 'https://www.youtube.com/shorts/kbTj61pYcPM', title: 'Inner thigh · Copenhagen plank (short lever)', by: 'Waughfit' },
+        { url: 'https://youtube.com/shorts/WbbNyrGjf0o?si=Nnt4K04nfrIGmexF', title: 'Inner thigh · 3 exercises at home', by: 'Fitonomy' },
         { url: 'https://www.youtube.com/shorts/njuekVcLXKA', title: 'Inner thigh · 3 moves to loosen tight inner thighs', by: 'Jason and Lauren' },
         { url: 'https://www.youtube.com/shorts/RO57Szu8hx4', title: 'Hip flexors · March', by: '' },
         { url: 'https://www.youtube.com/watch?v=X7eo5mzI8xg', title: 'Hip flexors · Half-kneeling stretch', by: '' },
         { url: 'https://www.youtube.com/shorts/5YLmdfxXEfs', title: 'Hip flexors · Standing hip & waist trio', by: '' },
-        { url: 'https://www.youtube.com/shorts/JbyjNymZOt0', title: 'Calves · Seated calf raise', by: '' },
-        { url: 'https://www.youtube.com/shorts/g3a-VzkmFYg', title: 'Calves · Single-leg calf raise', by: '' },
       ]
     },
     {
@@ -455,8 +502,11 @@
       name: 'Shoulders',
       icon: '🏋️',
       days: 'Wed · Sat',
-      cue: 'Light weight, slow reps — front, side and rear delts.',
+      cue: 'Light weight, slow reps — front, side and rear delts. Open with 1 set of band external rotations: Chest and Shoulders are pressed 4× a week, so the rotator cuff needs its own work.',
+      library: [['Rotator cuff', 'rotator-cuff-shoulder-stabilisers']],
       videos: [
+        { url: 'https://www.youtube.com/shorts/FeCio_IImxc', title: 'Rotator cuff · Band external rotation', by: 'STRAFFR' },
+        { url: 'https://www.youtube.com/shorts/CzVHiYxb4PQ', title: 'Rotator cuff · Why to warm up before lateral raises', by: 'Squat University' },
         { url: 'https://www.youtube.com/shorts/Myim1WH6Qec', title: 'Lateral raise', by: '' },
         { url: 'https://www.youtube.com/shorts/bQPhGIJJ-jQ', title: 'DB shoulder press', by: '' },
         { url: 'https://www.youtube.com/shorts/vGIY3D9digk', title: 'Rear delt fly', by: '' },
@@ -472,6 +522,7 @@
       days: 'Mon · Wed · Fri',
       cue: 'Ribs down, belly braced. Quality beats quantity.',
       videos: [
+        { url: 'https://youtube.com/shorts/s26mIiduj00?si=V3QakS2cEMzMASQw', title: 'Top 3 exercises for strong & defined abs', by: 'Nava Fitness' },
         { url: 'https://www.youtube.com/shorts/1828MgejVTI', title: 'Full home abs workout (6 moves, no equipment)', by: 'FitBurst' },
         { url: 'https://youtube.com/shorts/-2q5rscqJqI?si=UNG2uVLvK3Ssp2Hz', title: 'Abs workout Short', by: '' },
         { url: 'https://youtube.com/shorts/n8LYfwKqRjk?si=S9db0xNwYPObsInE', title: 'Abs workout Short', by: '' },
@@ -547,6 +598,7 @@
         { url: 'https://www.youtube.com/shorts/QhsYrSjt3V0', title: 'Feet · Towel toe curls', by: '' },
         { url: 'https://www.youtube.com/shorts/wxoG5DRj_wU', title: 'Ankle · Banded eversion (peroneals)', by: '' },
         { url: 'https://www.youtube.com/shorts/bg__BCXOkWQ', title: 'Ankle · 4-way band strengthening', by: '' },
+        { url: 'https://youtube.com/shorts/Do65-R5yLgg?si=rmZ2OzfEPwpzJwJd', title: 'Ankle · 3 exercises for mobility & strength', by: 'Tailoredfit' },
         { url: 'https://www.youtube.com/shorts/HwJUXz6jnkg', title: 'Ankle · Single-leg balance', by: '' },
         { url: 'https://www.youtube.com/shorts/h57xceuiO40', title: 'Shin · Tibialis raise', by: 'Clench Fitness' },
       ]

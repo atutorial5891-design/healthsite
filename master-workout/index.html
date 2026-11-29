@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Master Workout — Manas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap');
+    body { font-family: 'DM Sans', system-ui, sans-serif; }
+
+    .nav-dd { position: relative; flex-shrink: 0; }
+    .nav-dd > summary {
+      list-style: none; cursor: pointer;
+      padding: 0.25rem 0.625rem; border-radius: 9999px; font-weight: 600;
+      color: #cbd5e1; transition: color .15s, background .15s;
+    }
+    .nav-dd > summary::-webkit-details-marker { display: none; }
+    .nav-dd > summary::after { content: "▾"; margin-left: 0.3rem; font-size: 0.65rem; opacity: 0.7; }
+    .nav-dd > summary:hover { color: #fff; background: #334155; }
+    .nav-dd[open] > summary { color: #fff; background: #334155; }
+    .nav-dd.is-active > summary { background: #059669; color: #fff; }
+    .nav-dd-menu {
+      position: absolute; top: calc(100% + 6px); left: 0; z-index: 60;
+      min-width: 11.5rem; padding: 0.35rem;
+      background: #1e293b; border: 1px solid #475569; border-radius: 0.75rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,.4);
+    }
+    .nav-dd-menu a {
+      display: block; padding: 0.45rem 0.7rem; border-radius: 0.5rem;
+      color: #cbd5e1; font-weight: 600; text-decoration: none;
+    }
+    .nav-dd-menu a:hover { background: #334155; color: #fff; }
+    .nav-dd-menu a[aria-current="page"] { background: #059669; color: #fff; }
+
+    .hover-lift { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.10); }
+
+    .chip {
+      display: inline-flex; align-items: center;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.02em;
+      padding: 0.2rem 0.55rem; border-radius: 9999px;
+      background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+    }
+    .chip-tag {
+      display: inline-flex; align-items: center; cursor: pointer;
+      font-size: 0.7rem; font-weight: 700;
+      padding: 0.3rem 0.7rem; border-radius: 9999px;
+      background: #fff; color: #475569; border: 1px solid #e2e8f0;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .chip-tag:hover { border-color: #34d399; color: #047857; }
+    .chip-tag.active { background: #059669; color: #fff; border-color: #059669; }
+
+    .yt-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      pointer-events: none;
+      touch-action: manipulation;
+    }
+    .yt-modal[hidden] { display: none !important; }
+    .yt-modal-backdrop {
+      display: none; position: absolute; inset: 0;
+      background: rgba(15, 23, 42, 0.55); pointer-events: auto;
+    }
+    .yt-modal-dialog {
+      pointer-events: auto; position: absolute;
+      top: max(0.65rem, env(safe-area-inset-top)); left: 0.65rem;
+      width: min(52vw, 220px); display: flex; flex-direction: column;
+      background: #0b1220; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    @media (min-width: 640px) {
+      .yt-modal-dialog { width: 260px; top: 1rem; left: 1rem; }
+    }
+    .yt-modal-chrome {
+      position: relative; z-index: 20;
+      display: flex; align-items: center; gap: 0.35rem;
+      padding: 0.4rem; background: #0f172a;
+      border-bottom: 1px solid rgba(255,255,255,0.1); flex-shrink: 0;
+    }
+    .yt-modal-chrome #yt-modal-title {
+      flex: 1; min-width: 0; color: #e2e8f0; font-size: 0.68rem; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;
+    }
+    .yt-modal-btn {
+      flex-shrink: 0; width: 40px; height: 40px; border: none; border-radius: 10px;
+      background: rgba(255,255,255,0.12); color: #fff; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      touch-action: manipulation; user-select: none;
+    }
+    .yt-modal-btn svg { width: 16px; height: 16px; pointer-events: none; }
+    .yt-modal-btn:active { transform: scale(0.94); background: rgba(255,255,255,0.22); }
+    .yt-modal-btn-close { background: #dc2626; }
+    .yt-modal-frame-wrap {
+      position: relative; z-index: 1; width: 100%;
+      aspect-ratio: 9 / 16; max-height: 32vh; background: #000;
+    }
+    .yt-modal-frame-wrap iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+    .yt-modal.is-maximized { pointer-events: auto; }
+    .yt-modal.is-maximized .yt-modal-backdrop { display: block; }
+    .yt-modal.is-maximized .yt-modal-dialog {
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: min(92vw, 380px); max-height: calc(100dvh - 1.5rem);
+    }
+    .yt-modal.is-maximized .yt-modal-frame-wrap { max-height: min(68vh, 560px); }
+    body.yt-modal-maximized { overflow: hidden; overscroll-behavior: none; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen overflow-x-hidden">
+
+  <header class="bg-slate-900 border-b border-slate-700 px-4 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-20 shadow-lg">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400 to-emerald-700 flex items-center justify-center text-white text-lg shadow-md flex-shrink-0">📋</div>
+      <div class="min-w-0">
+        <h1 class="font-black text-white text-sm sm:text-base leading-tight tracking-tight truncate">Master Workout</h1>
+        <p class="text-[10px] sm:text-xs text-slate-400 truncate">Searchable named workouts · videos from the Exercise Library</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 flex-shrink-0">
+      <a href="../library/" class="text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-full px-3 py-1.5 transition-all hidden sm:inline-flex">Library</a>
+      <a href="../index.html" class="text-xs sm:text-sm font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-full px-3 sm:px-4 py-1.5 transition-all">← Dashboard</a>
+    </div>
+  </header>
+
+  <nav aria-label="Site pages" class="bg-slate-800 border-b border-slate-700 px-4 sm:px-6 py-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs">
+    <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 flex-shrink-0">Home</span>
+    <a href="../index.html" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">🏠 Dashboard</a>
+    <span class="text-slate-600 flex-shrink-0" aria-hidden="true">|</span>
+    <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 flex-shrink-0">Train</span>
+    <a href="../3-muscle-split/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">💪 3-Muscle Split</a>
+    <a href="../fat-loss/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">🔥 Belly Fat Videos</a>
+    <a href="./" aria-current="page" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors bg-emerald-600 text-white">📋 Master Workout</a>
+    <span class="text-slate-600 flex-shrink-0" aria-hidden="true">|</span>
+    <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 flex-shrink-0">Develop</span>
+    <a href="../executive-voice/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">🎙️ Executive Voice Lab</a>
+    <span class="text-slate-600 flex-shrink-0" aria-hidden="true">|</span>
+    <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 flex-shrink-0">Library</span>
+    <details class="nav-dd">
+      <summary>📚 Library</summary>
+      <div class="nav-dd-menu">
+        <a href="../library/">📚 Exercise Library</a>
+        <a href="../docs/muscle-targets/">🎯 Muscle Targets</a>
+      </div>
+    </details>
+    <span class="text-slate-600 flex-shrink-0" aria-hidden="true">|</span>
+    <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 flex-shrink-0">Encyclopedia</span>
+    <details class="nav-dd">
+      <summary>📖 Encyclopedia</summary>
+      <div class="nav-dd-menu">
+        <a href="../docs/legworkout/">🦵 Leg Encyclopedia</a>
+        <a href="../docs/chestworkout/">🫁 Chest Encyclopedia</a>
+      </div>
+    </details>
+  </nav>
+
+  <main class="max-w-4xl mx-auto p-4 sm:p-6 space-y-5">
+
+    <section class="relative overflow-hidden rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-teal-50 to-slate-50 p-5 sm:p-6">
+      <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-emerald-200/40 blur-2xl pointer-events-none" aria-hidden="true"></div>
+      <div class="relative">
+        <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-700 mb-1">Named sessions</p>
+        <h2 class="font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">Master workout list</h2>
+        <p class="mt-2 text-sm text-slate-600 max-w-2xl leading-relaxed">
+          Search by muscle or name. Each session points at demos already stored in the
+          <a href="../library/" class="text-emerald-700 font-semibold hover:underline">Exercise Library</a>
+          so you only maintain one source of truth for video links.
+        </p>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3 sm:sticky sm:top-[60px] z-10">
+      <input id="q" type="search" placeholder="Search workouts, e.g. inner thigh, abs, calves…"
+        class="w-full text-sm px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+      <div id="tag-row" class="flex flex-wrap gap-1.5"></div>
+      <p class="text-xs text-slate-500"><span id="result-count">0</span> workouts</p>
+    </section>
+
+    <div id="workout-list" class="space-y-4"></div>
+
+    <p class="text-[11px] text-slate-400 text-center pb-6">
+      Add a session in <code class="bg-slate-200 px-1 rounded">WORKOUTS</code> on this page.
+      Keep video URLs in sync with the matching muscle card in the Exercise Library.
+    </p>
+  </main>
+
+  <div id="yt-modal" class="yt-modal" hidden role="dialog" aria-modal="true" aria-labelledby="yt-modal-title">
+    <div class="yt-modal-backdrop" aria-hidden="true"></div>
+    <div class="yt-modal-dialog" id="yt-modal-dialog">
+      <div class="yt-modal-chrome">
+        <button type="button" class="yt-modal-btn yt-modal-btn-close" id="yt-modal-close" title="Close" aria-label="Close video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <span id="yt-modal-title">Workout video</span>
+        <button type="button" class="yt-modal-btn" id="yt-modal-max" title="Expand" aria-label="Expand player">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M21 15v6h-6"/><path d="M3 3l7 7M21 3l-7 7M3 21l7-7M21 21l-7-7"/></svg>
+        </button>
+      </div>
+      <div class="yt-modal-frame-wrap" id="yt-modal-frame-wrap">
+        <iframe id="yt-modal-iframe" title="Master workout video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen playsinline></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  /**
+   * Named workouts. Video URLs should match the Exercise Library muscle card.
+   * libraryHref → deep link to that card (slug of the focus card name).
+   */
+  const WORKOUTS = [
+    {
+      id: 'inner-thigh',
+      name: 'Inner Thigh Workout',
+      tags: ['inner thigh', 'adductors', 'legs', 'home'],
+      focus: 'Adductors (inner thigh)',
+      libraryHref: '../library/#ex-adductors-inner-thigh',
+      cue: 'Home adductors / inner-thigh session. Start light, avoid groin pain. Also listed under Legs on the 3-Muscle Split page.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/WbbNyrGjf0o?si=Nnt4K04nfrIGmexF',
+          title: '3 inner thigh exercises at home',
+          by: 'Fitonomy',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'abs-workout',
+      name: 'Abs Workout',
+      tags: ['abs workout', 'abs', 'core', 'fat burning'],
+      focus: 'Abs (rectus & deep core)',
+      libraryHref: '../library/#ex-abs-rectus-deep-core',
+      cue: 'Fat-burning abs session for Mon / Wed / Fri finishers. Ribs down, belly braced — quality over volume.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/2YFry1qT2y8?si=erp0WTBBNCdTlSGq',
+          title: '6 fat-burning ab exercises',
+          by: 'FitBurst',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'abs-workout-variations',
+      name: 'Abs Workout Variations',
+      tags: ['Abs workout variations', 'abs', 'core', 'home', 'kettlebell'],
+      focus: 'Abs (rectus & deep core)',
+      libraryHref: '../library/#ex-abs-rectus-deep-core',
+      cue: 'Short no-equipment abs variations for Mon / Wed / Fri finishers. Ribs down, belly braced — quality over volume.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/AEVgViGvKRw?si=BdL9WZAK53mxpTe6',
+          title: '3-minute easy abs workout (no equipment)',
+          by: 'SoloFit',
+          fromLibrary: true,
+        },
+        {
+          url: 'https://youtube.com/shorts/wyq5dD1m1l4?si=BGl4ls6b1wk0aV0G',
+          title: '4 home moves — slim belly & thighs (no running/jumping)',
+          by: 'SweatsquadUSA fit',
+          fromLibrary: true,
+        },
+        {
+          url: 'https://youtube.com/shorts/NB4Ghmj85xQ?si=8cm71yj29BzI0Qhl',
+          title: '4 kettlebell moves for belly fat & body shape',
+          by: 'Fitness and Fitness',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'deadlift-posture',
+      name: 'Deadlift Posture',
+      tags: ['deadlift posture', 'deadlift', 'hamstrings', 'legs', 'form'],
+      focus: 'Romanian Deadlift (DB)',
+      libraryHref: '../library/#ex-romanian-deadlift-db',
+      cue: 'Setup and posture cues before you load the hinge on leg day — bar/shin close, neutral spine, lats braced, hips and knees rise together.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/h1PdEOrYLo4?si=GjyCwv_rslgw5p3W',
+          title: 'Deadlift posture & form cues',
+          by: 'Om Bisht Fitness Coach',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'barbell-hip-thrust',
+      name: 'Barbell Hip Thrust',
+      tags: ['barbell hip thrust', 'hip thrust', 'glutes', 'legs', 'form'],
+      focus: 'Hip Thrust',
+      libraryHref: '../library/#ex-hip-thrust',
+      cue: 'Loaded glute drive on a bench — chin tucked, ribs down, pause at the top. Use this form Short before adding bar weight.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/XDEStlV77gA?si=5bQGWaxmqNC3OnPg',
+          title: 'Barbell hip thrust form cues',
+          by: 'Om Bisht Fitness Coach',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'glute-workout',
+      name: 'Glute Workout',
+      tags: ['glute workout', 'glutes', 'legs', 'home'],
+      focus: 'Glutes',
+      libraryHref: '../library/#ex-glutes',
+      cue: 'Hip-extension glute session — bridges, thrusts and hinges. Squeeze at the top, ribs down, no lower-back arching.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/_knsvg4S4_g?si=rqA6Wna2IkLdZWEL',
+          title: 'Glute workout',
+          by: 'Monica Davis',
+          fromLibrary: true,
+        },
+        {
+          url: 'https://youtube.com/shorts/GY0JoXRvm8Q?si=lL9Pu5Bn7QWoSsL6',
+          title: 'Home move for outward-rotated pelvis & sagging hips',
+          by: 'Exercise Universe',
+          fromLibrary: true,
+        },
+        {
+          url: 'https://youtube.com/shorts/5vA38U5aoL8?si=XJN0iRMzdTDvinCg',
+          title: 'Stop doing random cable kickbacks',
+          by: 'DilekFit',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'hip-flexors',
+      name: 'Hip Flexors',
+      tags: ['hip flexors', 'desk', 'mobility', 'legs', 'psoas'],
+      focus: 'Hip flexors',
+      libraryHref: '../library/#ex-hip-flexors',
+      cue: 'Desk and runner hip-flexor work — strengthen plus stretch, not stretch-only. Pairs with the Hip Flexor March & Lunge Stretch card.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/eXvjQGnPKis?si=g8uVAu6sYl__avtn',
+          title: 'Desk hip flexors — more than just a stretch',
+          by: 'Christine Tilbian',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'shoulder-workout',
+      name: 'Shoulder Workout',
+      tags: ['shoulder workout', 'shoulders', 'delts', 'upper body'],
+      focus: 'Shoulders (delts)',
+      libraryHref: '../library/#ex-shoulders-delts',
+      cue: 'Front, side and rear delt work — light weight, slow reps. Elbow path changes which fibres you hit; keep the shoulder blades set.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/TJHHURIgPqY?si=A7PEYScLNbi6_lFT',
+          title: 'Elbow position that changes your whole shoulder',
+          by: 'Matheus Bortoluzzi',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'chest',
+      name: 'Chest',
+      tags: ['chest', 'pecs', 'push', 'upper body'],
+      focus: 'Chest',
+      libraryHref: '../library/#ex-chest',
+      cue: 'Upper / mid / lower pec work — incline + flat + fly angles. Shoulder blades pinned, elbows ~45° from the body.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/VTGDdJ-j7Xo?si=sq8X8sVej5XUJyRa',
+          title: 'Fuller chest — the piece most people miss',
+          by: 'Fitonomy Coach',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'biceps',
+      name: 'Biceps',
+      tags: ['biceps', 'arms', 'curls', 'upper body'],
+      focus: 'Biceps',
+      libraryHref: '../library/#ex-biceps',
+      cue: 'Curl variations that change grip and angle — hammer and Zottman work both heads plus the brachialis. No swinging.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/qRNLHlufL9w?si=vq1kPeKop0dQp3QW',
+          title: '3 best biceps exercises — hammer & Zottman curls',
+          by: 'muhammad yaseen',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'leg-day',
+      name: 'Leg Day',
+      tags: ['leg day', 'legs', 'glutes', 'cable kickbacks'],
+      focus: 'Glutes',
+      libraryHref: '../library/#ex-glutes',
+      cue: 'Leg-day glute accessory — cable kickback angle changes which fibres you hit (straight = glute max, 45° = upper, lateral = side glutes).',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/mfwLnh6JrDg?si=uv71Q_PKebqbZN_4',
+          title: 'Cable kickbacks — straight, 45°, lateral',
+          by: 'Fitonomy',
+          fromLibrary: true,
+        },
+      ],
+    },
+    {
+      id: 'ankle-mobility',
+      name: 'Ankle Mobility',
+      tags: ['ankle mobility', 'ankle', 'feet', 'mobility', 'stability'],
+      focus: 'Ankle & foot stabilisers',
+      libraryHref: '../library/#ex-ankle-foot-stabilisers',
+      cue: 'Minimal-equipment ankle mobility + strength — loaded dorsiflexion, banded inversion/eversion, then a heel-float split squat for stability. Best on Tue / Fri Feet & Ankle slots, off leg days.',
+      videos: [
+        {
+          url: 'https://youtube.com/shorts/Do65-R5yLgg?si=rmZ2OzfEPwpzJwJd',
+          title: '3 exercises for ankle mobility & strength',
+          by: 'Tailoredfit',
+          fromLibrary: true,
+        },
+      ],
+    },
+  ];
+
+  const PLAY = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function youtubeId(url) {
+    const m = String(url).match(/(?:shorts\/|watch\?v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : '';
+  }
+
+  function embedUrl(url) {
+    const id = youtubeId(url);
+    return id ? `https://www.youtube.com/embed/${id}?autoplay=1&rel=0` : url;
+  }
+
+  let activeTag = '';
+  let ytModalMode = 'pip';
+
+  function matches(w, q, tag) {
+    if (tag && !(w.tags || []).some(t => t.toLowerCase() === tag.toLowerCase())) return false;
+    if (!q) return true;
+    const hay = [w.name, w.focus, w.cue, ...(w.tags || []), ...(w.videos || []).map(v => `${v.title} ${v.by || ''}`)]
+      .join(' ').toLowerCase();
+    return q.split(/\s+/).filter(Boolean).every(tok => hay.includes(tok));
+  }
+
+  function allTags() {
+    const set = new Set();
+    WORKOUTS.forEach(w => (w.tags || []).forEach(t => set.add(t)));
+    return [...set].sort((a, b) => a.localeCompare(b));
+  }
+
+  function renderTags() {
+    const row = document.getElementById('tag-row');
+    const tags = allTags();
+    row.innerHTML = [
+      `<button type="button" class="chip-tag${activeTag ? '' : ' active'}" data-tag="">All</button>`,
+      ...tags.map(t => `<button type="button" class="chip-tag${activeTag === t ? ' active' : ''}" data-tag="${esc(t)}">${esc(t)}</button>`),
+    ].join('');
+  }
+
+  function renderList() {
+    const q = (document.getElementById('q').value || '').trim().toLowerCase();
+    const list = WORKOUTS.filter(w => matches(w, q, activeTag));
+    document.getElementById('result-count').textContent = String(list.length);
+    const root = document.getElementById('workout-list');
+    if (!list.length) {
+      root.innerHTML = `<p class="text-sm text-slate-500 bg-white rounded-2xl border border-slate-200 p-5">No workouts match that search.</p>`;
+      return;
+    }
+    root.innerHTML = list.map(w => {
+      const tags = (w.tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join('');
+      const vids = (w.videos || []).map(v => `
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" class="play-btn inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg px-3 py-2 transition"
+            data-vurl="${esc(v.url)}" data-vtitle="${esc(w.name + ' — ' + v.title)}">
+            ${PLAY} Play here
+          </button>
+          <span class="text-sm font-semibold text-slate-800 truncate">${esc(v.title)}</span>
+          ${v.by ? `<span class="text-[11px] text-slate-400">${esc(v.by)}</span>` : ''}
+          ${v.fromLibrary ? `<span class="text-[10px] font-bold uppercase tracking-wide text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5">From library</span>` : ''}
+        </div>`).join('');
+      return `
+        <article id="wo-${esc(w.id)}" class="hover-lift bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-700 mb-0.5">${esc(w.focus)}</p>
+              <h3 class="font-black text-lg text-slate-900">${esc(w.name)}</h3>
+              <p class="text-sm text-slate-500 mt-1 max-w-2xl">${esc(w.cue)}</p>
+            </div>
+            <a href="${esc(w.libraryHref)}" class="text-xs font-semibold text-emerald-700 hover:underline flex-shrink-0">📚 Open in library →</a>
+          </div>
+          <div class="flex flex-wrap gap-1.5">${tags}</div>
+          <div class="space-y-2 pt-1 border-t border-slate-100">${vids}</div>
+        </article>`;
+    }).join('');
+  }
+
+  function setYtModalMode(mode) {
+    ytModalMode = mode;
+    const modal = document.getElementById('yt-modal');
+    modal.classList.toggle('is-maximized', mode === 'maximized');
+    document.body.classList.toggle('yt-modal-maximized', mode === 'maximized');
+  }
+
+  function openVideo(url, title) {
+    const modal = document.getElementById('yt-modal');
+    const iframe = document.getElementById('yt-modal-iframe');
+    document.getElementById('yt-modal-title').textContent = title || 'Workout video';
+    iframe.src = embedUrl(url);
+    modal.hidden = false;
+    setYtModalMode('pip');
+  }
+
+  function closeVideo() {
+    const modal = document.getElementById('yt-modal');
+    const iframe = document.getElementById('yt-modal-iframe');
+    iframe.src = '';
+    modal.hidden = true;
+    setYtModalMode('pip');
+  }
+
+  document.getElementById('q').addEventListener('input', renderList);
+  document.getElementById('tag-row').addEventListener('click', e => {
+    const btn = e.target.closest('[data-tag]');
+    if (!btn) return;
+    activeTag = btn.getAttribute('data-tag') || '';
+    renderTags();
+    renderList();
+  });
+  document.getElementById('workout-list').addEventListener('click', e => {
+    const btn = e.target.closest('[data-vurl]');
+    if (!btn) return;
+    openVideo(btn.getAttribute('data-vurl'), btn.getAttribute('data-vtitle'));
+  });
+  document.getElementById('yt-modal-close').addEventListener('click', closeVideo);
+  document.querySelector('.yt-modal-backdrop').addEventListener('click', closeVideo);
+  document.getElementById('yt-modal-max').addEventListener('click', () => {
+    setYtModalMode(ytModalMode === 'maximized' ? 'pip' : 'maximized');
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (ytModalMode === 'maximized') setYtModalMode('pip');
+    else if (!document.getElementById('yt-modal').hidden) closeVideo();
+  });
+
+  // Deep link: master-workout/?q=inner+thigh or #wo-inner-thigh
+  (function initFromUrl() {
+    const p = new URLSearchParams(location.search);
+    const q = p.get('q');
+    if (q) document.getElementById('q').value = q;
+    const tag = p.get('tag');
+    if (tag) activeTag = tag;
+  })();
+
+  renderTags();
+  renderList();
+
+  if (location.hash.startsWith('#wo-')) {
+    const el = document.querySelector(location.hash);
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  }
+  </script>
+</body>
+</html>
