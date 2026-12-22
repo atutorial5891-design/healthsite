@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Manas — Health Dashboard</title>
+  <title>Health Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="docs/weeklyschedule/planner.css">
   <style>
@@ -110,7 +110,7 @@
       <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-white text-lg shadow-md flex-shrink-0">🏋️</div>
       <div class="min-w-0">
         <h1 class="font-black text-white text-sm sm:text-base leading-tight tracking-tight truncate">Health Dashboard</h1>
-        <p class="text-[10px] sm:text-xs text-slate-400 truncate">Manas Behera · v3.4 · Started 18 Sep 2025</p>
+        <p class="text-[10px] sm:text-xs text-slate-400 truncate">v3.4 · Started 18 Sep 2025</p>
       </div>
     </div>
     <div class="flex items-center gap-2 sm:gap-4 flex-shrink-0">
@@ -190,16 +190,16 @@
          ════════════════════════════ -->
     <aside id="tab-profile" class="tab-panel order-2 lg:order-1 w-full lg:w-72 flex-shrink-0 p-5 overflow-y-auto lg:sticky lg:top-14 lg:h-[calc(100vh-56px)]">
 
-      <!-- Avatar + Name -->
+      <!-- Avatar -->
       <div class="text-center mb-5">
         <div class="relative inline-block">
-          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-green-400 to-teal-500 mx-auto flex items-center justify-center text-white text-4xl font-black mb-3 shadow-2xl ring-4 ring-white/10">M</div>
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-green-400 to-teal-500 mx-auto flex items-center justify-center text-white text-4xl font-black mb-3 shadow-2xl ring-4 ring-white/10">🎯</div>
           <div class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-green-400 ring-2 ring-slate-900 flex items-center justify-center">
             <svg class="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
           </div>
         </div>
-        <h2 class="font-bold text-xl text-white">Manas Behera</h2>
-        <p class="text-slate-300 text-sm">Age 45 · 158 cm · Lacto-Veg</p>
+        <h2 class="font-bold text-xl text-white">My Plan</h2>
+        <p class="text-slate-300 text-sm">Age 45 · Lacto-Veg</p>
         <p class="text-slate-500 text-xs mt-0.5">Independent AI Consultant</p>
       </div>
 
@@ -212,100 +212,17 @@
         <div class="h-2 bg-white/10 rounded-full overflow-hidden">
           <div class="h-full bg-gradient-to-r from-green-400 to-teal-400 rounded-full metric-bar" style="width: 2%"></div>
         </div>
-        <div class="flex justify-between text-xs mt-2">
-          <span class="text-slate-400">80.7 kg (start)</span>
-          <span class="text-green-400 font-semibold">→ 58.8 kg goal</span>
-        </div>
-        <p class="text-xs text-slate-500 mt-1.5 text-center">21.9 kg · ~1.0–1.5 kg/month</p>
+        <p class="text-xs text-slate-500 mt-1.5 text-center">Target pace: ~1.0–1.5 kg/month</p>
       </div>
 
-      <!-- Health Parameters -->
-      <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">Health Parameters</p>
-
-      <!-- Weight -->
-      <div class="mb-2 bg-white/5 hover:bg-white/8 rounded-xl p-3.5 border border-white/10 hover-lift cursor-default">
-        <div class="flex justify-between items-center mb-1.5">
-          <span class="text-sm font-medium text-slate-200">Weight</span>
-          <span class="text-xs bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded-full font-medium border border-orange-400/20">High</span>
-        </div>
-        <div class="flex items-baseline gap-1.5 mb-2">
-          <span class="text-2xl font-black text-white">80.7</span>
-          <span class="text-slate-400 text-sm">kg</span>
-          <span class="ml-auto text-xs text-green-400 font-medium">→ 58.8 kg</span>
-        </div>
-        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-          <div class="h-full bg-orange-400 rounded-full metric-bar" style="width: 100%"></div>
-        </div>
-      </div>
-
-      <!-- Body Fat -->
-      <div class="mb-2 bg-white/5 hover:bg-white/8 rounded-xl p-3.5 border border-white/10 hover-lift cursor-default">
-        <div class="flex justify-between items-center mb-1.5">
-          <span class="text-sm font-medium text-slate-200">Body Fat %</span>
-          <span class="text-xs bg-red-500/20 text-red-300 px-2 py-0.5 rounded-full font-medium border border-red-400/20">Very High</span>
-        </div>
-        <div class="flex items-baseline gap-1.5 mb-2">
-          <span class="text-2xl font-black text-white">38%</span>
-          <span class="ml-auto text-xs text-green-400 font-medium">→ ~15%</span>
-        </div>
-        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-          <div class="h-full bg-red-400 rounded-full metric-bar" style="width: 92%"></div>
-        </div>
-      </div>
-
-      <!-- Visceral Fat -->
-      <div class="mb-2 bg-white/5 hover:bg-white/8 rounded-xl p-3.5 border border-white/10 hover-lift cursor-default">
-        <div class="flex justify-between items-center mb-1.5">
-          <span class="text-sm font-medium text-slate-200">Visceral Fat</span>
-          <span class="text-xs bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded-full font-medium border border-orange-400/20">Elevated</span>
-        </div>
-        <div class="flex items-baseline gap-1.5 mb-2">
-          <span class="text-2xl font-black text-white">14</span>
-          <span class="ml-auto text-xs text-green-400 font-medium">→ ≤10</span>
-        </div>
-        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-          <div class="h-full bg-orange-400 rounded-full metric-bar" style="width: 70%"></div>
-        </div>
-      </div>
-
-      <!-- WHR -->
-      <div class="mb-2 bg-white/5 hover:bg-white/8 rounded-xl p-3.5 border border-white/10 hover-lift cursor-default">
-        <div class="flex justify-between items-center mb-1.5">
-          <span class="text-sm font-medium text-slate-200">Waist–Hip Ratio</span>
-          <span class="text-xs bg-orange-500/20 text-orange-300 px-2 py-0.5 rounded-full font-medium border border-orange-400/20">Elevated</span>
-        </div>
-        <div class="flex items-baseline gap-1.5 mb-2">
-          <span class="text-2xl font-black text-white">0.97</span>
-          <span class="ml-auto text-xs text-green-400 font-medium">→ 0.80–0.90</span>
-        </div>
-        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
-          <div class="h-full bg-orange-400 rounded-full metric-bar" style="width: 80%"></div>
-        </div>
-      </div>
-
-      <!-- SMM -->
-      <div class="mb-2 bg-white/5 hover:bg-white/8 rounded-xl p-3.5 border border-green-500/20 hover-lift cursor-default">
-        <div class="flex justify-between items-center mb-1.5">
-          <span class="text-sm font-medium text-slate-200">Skeletal Muscle</span>
-          <span class="text-xs bg-green-500/20 text-green-300 px-2 py-0.5 rounded-full font-medium border border-green-400/20">Good ✓</span>
-        </div>
-        <div class="flex items-baseline gap-1.5">
-          <span class="text-2xl font-black text-white">28.1</span>
-          <span class="text-slate-400 text-sm">kg</span>
-          <span class="ml-auto text-xs text-green-400 font-medium">Preserve!</span>
-        </div>
-      </div>
-
-      <!-- BMI -->
-      <div class="mb-5 bg-white/5 hover:bg-white/8 rounded-xl p-3.5 border border-white/10 hover-lift cursor-default">
-        <div class="flex justify-between items-center mb-1.5">
-          <span class="text-sm font-medium text-slate-200">BMI</span>
-          <span class="text-xs bg-red-500/20 text-red-300 px-2 py-0.5 rounded-full font-medium border border-red-400/20">Obese</span>
-        </div>
-        <div class="flex items-baseline gap-1.5">
-          <span class="text-2xl font-black text-white">32.3</span>
-          <span class="ml-auto text-xs text-slate-500">Ideal: 18.5–23</span>
-        </div>
+      <!-- Body goals (targets only; no personal readings on this page) -->
+      <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">Body Goals</p>
+      <div class="mb-5 bg-white/5 rounded-xl px-4 py-2.5 border border-white/10">
+        <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">Body fat</span><span class="text-green-400 font-semibold">~15%</span></div>
+        <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">Visceral fat level</span><span class="text-green-400 font-semibold">≤10</span></div>
+        <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">Waist–hip ratio</span><span class="text-green-400 font-semibold">0.80–0.90</span></div>
+        <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">BMI</span><span class="text-green-400 font-semibold">18.5–23</span></div>
+        <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">Muscle</span><span class="text-green-400 font-semibold">Preserve</span></div>
       </div>
 
       <!-- Daily Targets -->
@@ -331,14 +248,6 @@
           <div class="text-lg font-black text-teal-300">3–4 L</div>
           <div class="text-xs text-teal-400/80">Water / day</div>
         </div>
-      </div>
-
-      <!-- InBody Score -->
-      <div class="bg-gradient-to-br from-green-900/60 to-emerald-900/60 rounded-xl p-4 text-center border border-green-500/20 shadow-inner">
-        <div class="text-5xl font-black text-white mb-1">61</div>
-        <div class="text-slate-300 text-sm font-medium">InBody Score / 100</div>
-        <div class="text-slate-400 text-xs mt-1">High fat · Good muscle &amp; hydration</div>
-        <div class="mt-3 bg-black/20 rounded-lg p-2 text-xs text-slate-300">BMR: 1,450 kcal/day (measured)</div>
       </div>
     </aside>
 
@@ -403,8 +312,8 @@
               <div class="text-sm font-black">Executive Voice Lab →</div>
             </a>
             <div class="bg-green-50 rounded-xl px-4 py-2 text-center border border-green-200 hidden sm:block">
-              <div class="text-xs text-green-600 font-medium">Cardio Target</div>
-              <div class="text-sm font-black text-green-700">150 min/week</div>
+              <div class="text-xs text-green-600 font-medium">Walking and stairs</div>
+              <div class="text-sm font-black text-green-700">3½ hours/week</div>
             </div>
           </div>
         </div>
@@ -476,12 +385,16 @@
         <!-- Cardio + Substitutions -->
         <div class="grid md:grid-cols-2 gap-4">
           <div class="bg-gradient-to-br from-blue-50 to-teal-50 rounded-2xl p-4 border border-blue-100">
-            <h4 class="font-bold text-blue-800 mb-2 text-sm">📍 Cardio Protocol</h4>
+            <h4 class="font-bold text-blue-800 mb-2 text-sm">📍 Cardio and Heart</h4>
             <ul class="text-sm text-blue-700 space-y-1.5">
-              <li>Brisk walk for 25 minutes on six days, at a pace where you can still talk</li>
-              <li>Target 150 min/week Zone-2 — easy cycling and running <strong>count</strong> toward it</li>
-              <li>If you run, choose Mon, Thu or Sun: avoid leg days (Wed · Sat) and the day before them</li>
-              <li>Daily steps: 8,000–10,000 · Sunday: rest or an easy walk</li>
+              <li><strong>Incline walk:</strong> 4.5 km/h at 10%, hands off the rails · 30 min Tue and Fri, 20 min Mon and Thu</li>
+              <li><strong>Stairs:</strong> Mon and Thu, up to 4 climbs to the 7th floor · take the lift down</li>
+              <li><strong>Leg days (Wed and Sat):</strong> easy flat walk, 20 min · <strong>Sunday:</strong> long walk, 40 min</li>
+              <li><strong>Heart health:</strong> covered. 180 min of walking + 30 min of stairs a week; the usual target is 150–300 min</li>
+              <li><strong>Heart rate (age 45):</strong> 112–133 on incline and long walks, 135–163 near the top of the stairs · <a href="docs/weeklyschedule/training-guide.html#heart-health" class="font-semibold underline decoration-blue-300 hover:decoration-blue-600">How to track it →</a></li>
+              <li>Walk after the weights, not just before them</li>
+              <li>A run or easy cycling can replace a walk. Run on Mon, Thu or Sun, and skip the stairs that day</li>
+              <li>Daily steps: 8,000–10,000, walks included</li>
               <li>Optional 5–10 min belly/side finisher: <a href="fat-loss/" class="font-semibold underline decoration-blue-300 hover:decoration-blue-600">Fat Loss Videos →</a></li>
             </ul>
           </div>
@@ -652,7 +565,7 @@
 
         <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
           <h3 class="font-bold text-slate-900 mb-1">Annual Blood Panel</h3>
-          <p class="text-xs text-slate-400 mb-4">Discuss with your physician. <strong class="text-red-600">Priority: HbA1c + Lipid Profile first</strong> — elevated visceral fat (14) and WHR (0.97) make these urgent.</p>
+          <p class="text-xs text-slate-400 mb-4">Discuss with your physician. <strong class="text-red-600">Priority: HbA1c + Lipid Profile first</strong> — these two are urgent.</p>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-sm">
             <div class="bg-red-50 rounded-xl p-3 border border-red-100"><div class="font-bold text-red-700">HbA1c</div><div class="text-xs text-red-500">Blood sugar ⚠️ Priority</div></div>
             <div class="bg-red-50 rounded-xl p-3 border border-red-100"><div class="font-bold text-red-700">Lipid Profile</div><div class="text-xs text-red-500">Cholesterol ⚠️ Priority</div></div>
@@ -678,7 +591,7 @@
             <ul class="space-y-2 text-sm text-slate-700">
               <li class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">✓</span>Train for consistency, not exhaustion</li>
               <li class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">✓</span>Technique before adding weight</li>
-              <li class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">✓</span>Stop each set with 1–3 reps in reserve (RIR)</li>
+              <li class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">✓</span>Stop each set with 1–2 reps in reserve (RIR)</li>
               <li class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">✓</span>Log every workout (exercise · weight · reps · RIR)</li>
               <li class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">✓</span>~80% nutrition adherence is success</li>
               <li class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">✓</span>A missed session is a data point, not a failure</li>
@@ -735,11 +648,11 @@
             <div class="space-y-3 text-sm">
               <div class="border-l-4 border-blue-400 pl-3">
                 <p class="font-bold">Load Increase</p>
-                <p class="text-xs text-slate-500 mt-0.5">When ALL sets hit top of rep range with good form: +2.5–5% upper body, +5–10% lower body</p>
+                <p class="text-xs text-slate-500 mt-0.5">When ALL sets hit top of rep range with good form: add the smallest weight step (about 2.5–5%)</p>
               </div>
               <div class="border-l-4 border-orange-400 pl-3">
                 <p class="font-bold">Easy Week</p>
-                <p class="text-xs text-slate-500 mt-0.5">Every 6 weeks (at age 45): half the sets of every strength exercise, about 10% lighter. Keep the stretches and walking.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Every 6 weeks (at age 45): half the sets of every strength exercise, about 10% lighter. Keep the stretches, do 2 stair climbs and keep every walk to 20 min.</p>
               </div>
               <div class="border-l-4 border-red-400 pl-3">
                 <p class="font-bold">Strength Plateau Rule</p>
@@ -755,15 +668,15 @@
           <div class="overflow-x-auto">
             <table class="w-full text-sm">
               <thead><tr class="text-left text-xs text-slate-400 border-b border-slate-100">
-                <th class="pb-2 pr-4">Milestone</th><th class="pb-2 pr-4">Weight Range</th><th class="pb-2">Check-in Action</th>
+                <th class="pb-2 pr-4">Milestone</th><th class="pb-2 pr-4">Weight lost since start</th><th class="pb-2">Check-in Action</th>
               </tr></thead>
               <tbody class="divide-y divide-slate-50 text-xs">
-                <tr><td class="py-2 pr-4 font-bold">Month 1</td><td class="pr-4 text-slate-600">79–79.5 kg</td><td class="text-slate-500">Compliance score averaging 80+ before worrying about scale</td></tr>
-                <tr><td class="py-2 pr-4 font-bold">Month 3</td><td class="pr-4 text-slate-600">76–77 kg</td><td class="text-slate-500">First formal check against stalled-progress rule</td></tr>
-                <tr><td class="py-2 pr-4 font-bold">Month 6</td><td class="pr-4 text-slate-600">72.5–74 kg</td><td class="text-slate-500">Recalculate maintenance + protein; confirm strength not crashing</td></tr>
-                <tr><td class="py-2 pr-4 font-bold">Month 12</td><td class="pr-4 text-slate-600">66.5–68 kg</td><td class="text-slate-500">Re-scan InBody — halfway point, not finish line</td></tr>
-                <tr><td class="py-2 pr-4 font-bold">Month 18</td><td class="pr-4 text-slate-600">61.5–63.5 kg</td><td class="text-slate-500">Consider 1–2 week diet break if energy/strength flagging</td></tr>
-                <tr><td class="py-2 pr-4 font-bold text-green-700">Month 24</td><td class="pr-4 text-green-600 font-bold">58–59.5 kg 🎯</td><td class="text-slate-500">Goal reached — transition to maintenance plan</td></tr>
+                <tr><td class="py-2 pr-4 font-bold">Month 1</td><td class="pr-4 text-slate-600">1.2–1.7 kg</td><td class="text-slate-500">Compliance score averaging 80+ before worrying about scale</td></tr>
+                <tr><td class="py-2 pr-4 font-bold">Month 3</td><td class="pr-4 text-slate-600">3.7–4.7 kg</td><td class="text-slate-500">First formal check against stalled-progress rule</td></tr>
+                <tr><td class="py-2 pr-4 font-bold">Month 6</td><td class="pr-4 text-slate-600">6.7–8.2 kg</td><td class="text-slate-500">Recalculate maintenance + protein; confirm strength not crashing</td></tr>
+                <tr><td class="py-2 pr-4 font-bold">Month 12</td><td class="pr-4 text-slate-600">12.7–14.2 kg</td><td class="text-slate-500">Re-scan InBody — halfway point, not finish line</td></tr>
+                <tr><td class="py-2 pr-4 font-bold">Month 18</td><td class="pr-4 text-slate-600">17.2–19.2 kg</td><td class="text-slate-500">Consider 1–2 week diet break if energy/strength flagging</td></tr>
+                <tr><td class="py-2 pr-4 font-bold text-green-700">Month 24</td><td class="pr-4 text-green-600 font-bold">21.2–22.7 kg 🎯</td><td class="text-slate-500">Goal reached — transition to maintenance plan</td></tr>
               </tbody>
             </table>
           </div>

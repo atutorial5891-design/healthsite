@@ -1,6 +1,6 @@
 # Forearm and finger training guide
 
-Dec 21, 2026 · Manas
+Dec 21, 2026
 
 Train your forearms and fingers with one short strength routine a week and a stretch routine three days a week. Besides dumbbells and a barbell, you need a finger extensor band (a small rubber loop that goes round the fingertips, sold as a “hand extensor band” or “finger stretcher”; a thick rubber band works too) and a tennis ball. The strength routine takes about 15 minutes and the stretches about 6.
 

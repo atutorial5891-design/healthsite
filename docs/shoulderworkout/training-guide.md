@@ -1,6 +1,6 @@
 # Shoulder training guide
 
-Dec 22, 2026 · Manas
+Dec 22, 2026
 
 Train your shoulders with one short strength routine a week and a stretch routine three days a week. Besides dumbbells and an adjustable bench, you need your light resistance band and a tennis ball; at home, you also use a wall, a doorway and a chair. The strength routine takes about 20 minutes with its warm-up, and the stretches about 5.
 

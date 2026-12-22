@@ -1,6 +1,6 @@
 # Chest and triceps training guide
 
-Dec 21, 2026 · Manas
+Dec 21, 2026
 
 Train your chest and triceps twice a week with two alternating sessions, A and B. Together they cover the upper, middle and lower chest, the serratus that steadies the shoulder blades, and all three heads of the triceps; the front shoulders get their work from the presses. Each session takes about 45 minutes.
 

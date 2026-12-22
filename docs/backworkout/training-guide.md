@@ -1,6 +1,6 @@
 # Back training guide
 
-Dec 21, 2026 · Manas
+Dec 21, 2026
 
 Train your back and biceps twice a week with two alternating sessions, A and B. Together they cover the eight back muscle groups that matter for strength, posture, and shoulder and lower-back health, plus all three biceps muscles. Each session takes about 50 minutes.
 

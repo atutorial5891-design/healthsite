@@ -1,8 +1,8 @@
 # Weekly training schedule
 
-Dec 22, 2026 · Manas
+Dec 22, 2026
 
-Train six days and rest on Sunday. Each main muscle group is trained twice a week and each small strength routine once or twice. Gym sessions take about 60–70 minutes; if one is heading past 75, do its stretches at home.
+Train six days and rest from the gym on Sunday. Walk every day and climb stairs twice a week for fat loss and a healthy heart. Each main muscle group is trained twice a week and each small strength routine once or twice. Gym sessions take about 60–70 minutes; if one is heading past 75, do its stretches at home.
 
 This is the master plan. It sets the days, order and times, and your five training guides hold the exercises. If another plan or page ever disagrees, follow this one.
 
@@ -10,17 +10,17 @@ This is the master plan. It sets the days, order and times, and your five traini
 
 Do the gym work in the order shown. Numbers in brackets are minutes, including warm-up and rest.
 
-| Day | At the gym, in this order | Gym total | At home | Home total |
-|---|---|---|---|---|
-| Monday | Back and biceps, Session A (50), core (5), forearm stretches (6) | 61 min | Back and arm stretches (5) | 5 min |
-| Tuesday | Chest and triceps, Session A (45), neck strength (12) | 57 min | Neck stretches (5) | 5 min |
-| Wednesday | Legs A with knee work (50), hip flexors (3), foot and ankle (8), leg and hip stretches (10) | 71 min | Shoulder stretches (5), face (5) | 10 min |
-| Thursday | Back and biceps, Session B (50), core (5), forearm stretches (6) | 61 min | Back and arm stretches (5) | 5 min |
-| Friday | Chest and triceps, Session B (45), forearm and finger strength (15), forearm stretches (6) | 66 min | Neck stretches (5) | 5 min |
-| Saturday | Legs B with knee work (45), shoulder strength (16), leg and hip stretches (10) | 71 min | Shoulder stretches (5) | 5 min |
-| Sunday | Rest from the gym | 0 min | Shoulder stretches (5), neck stretches (5), foot and ankle (5), face (5) | 20 min |
+| Day | At the gym, in this order | Gym total | At home | Home total | Walking and stairs |
+|---|---|---|---|---|---|
+| Monday | Back and biceps, Session A (50), core (5), forearm stretches (6) | 61 min | Back and arm stretches (5) | 5 min | Stairs (15), incline walk (20) |
+| Tuesday | Chest and triceps, Session A (45), neck strength (12) | 57 min | Neck stretches (5) | 5 min | Incline walk (30) |
+| Wednesday | Legs A with knee work (50), hip flexors (3), foot and ankle (8), leg and hip stretches (10) | 71 min | Shoulder stretches (5), face (5) | 10 min | Easy walk (20) |
+| Thursday | Back and biceps, Session B (50), core (5), forearm stretches (6) | 61 min | Back and arm stretches (5) | 5 min | Stairs (15), incline walk (20) |
+| Friday | Chest and triceps, Session B (45), forearm and finger strength (15), forearm stretches (6) | 66 min | Neck stretches (5) | 5 min | Incline walk (30) |
+| Saturday | Legs B with knee work (45), shoulder strength (16), leg and hip stretches (10) | 71 min | Shoulder stretches (5) | 5 min | Easy walk (20) |
+| Sunday | Rest from the gym | 0 min | Shoulder stretches (5), neck stretches (5), foot and ankle (5), face (5) | 20 min | Long walk (40) |
 
-The week adds up to about 6½ hours at the gym and 1 hour at home. On top of that, walk briskly for 150 minutes a week, for example 25 minutes on six days. If that is new to you, start with 10 minutes a day. Easy cycling or running counts too; if you run, avoid leg days and the day before them. Shoulder strength takes 16 minutes instead of 20 here, because the leg session has already warmed you up.
+The week adds up to about 6½ hours at the gym, 1 hour at home and 3½ hours of walking and stairs. Walk after your weights or at another time of day, not just before them. Most days take about 1½ to 1¾ hours in all, and you can split them into two parts. Shoulder strength takes 16 minutes instead of 20 here, because the leg session has already warmed you up.
 
 ## How many times a week
 
@@ -45,7 +45,8 @@ If a routine is listed on more than one day, do it on each of those days. Stretc
 | Shoulder stretches | 3 | Wednesday, Saturday, Sunday | 5 | Shoulder training guide |
 | Leg and hip stretches | 2 | Wednesday, Saturday | 10 | Stretches, below |
 | Back and arm stretches | 2 | Monday, Thursday | 5 | Stretches, below |
-| Brisk walking | 6 | Any day | 25 | Outdoors or on a treadmill |
+| Walking | 7 | Every day | 20–40 | Walking and stairs, below |
+| Stairs | 2 | Monday, Thursday | 15 | Walking and stairs, below |
 
 ## Leg days
 
@@ -122,6 +123,46 @@ Face exercises relax a tight jaw and tired eyes. There is little proof that they
 
 On screen days, look at something about 6 m away for 20 seconds every 20 minutes, and blink often. Stop the jaw exercise if the jaw hurts, clicks painfully or locks.
 
+## Walking and stairs
+
+This part is for fat loss and your heart. A steady walk you can keep up for 30 minutes burns more than a short, very steep one.
+
+| Session | Days and minutes | Setting | How to do it |
+|---|---|---|---|
+| Stairs | Monday, Thursday: 15 | 4 climbs, ground floor to 7th floor | Climb at a steady pace, one step at a time, with a hand near the rail; take the lift down to spare your knees; rest until you can talk easily, then climb again |
+| Incline walk | Monday, Thursday: 20. Tuesday, Friday: 30 | 4.5 km/h, 10% incline | On the treadmill; swing your arms and keep your hands off the rails; if you need to hold on, lower the incline |
+| Easy walk | Wednesday, Saturday: 20 | 4.8 km/h, 0–1% incline | On the treadmill or outdoors; keep it flat and easy, because these are your leg days |
+| Long walk | Sunday: 40 | 4.8 km/h, 5% incline | On the treadmill, or a brisk walk outdoors |
+
+1. **Effort:** on the incline and long walks, you should be able to speak a full sentence but not sing. If you can’t, lower the incline by 2%. The stairs should feel harder: only a few words by the top.
+2. **Start and finish:** walk flat and easy for the first 3 minutes, unless you have just trained, and for the last 2 minutes. These count towards the time.
+3. **First four weeks:** in weeks 1 and 2, do 2 climbs and keep the Tuesday and Friday walks to 25 minutes. In weeks 3 and 4, do 3 climbs and the full walks. From week 5, do 4 climbs. If a step feels easy, move up a week early.
+4. **Moving up:** when the 30-minute walk feels easy, add 0.2 km/h at a time, up to 5 km/h. Then add 5 minutes. Keep the incline at 8–12%, because 15% every day puts a lot of load on the calves, Achilles tendons and lower back. When 4 climbs feel easy, climb a little faster before you add a fifth.
+5. **Running or cycling:** either can replace a walk. If you run, do it on Monday, Thursday or Sunday, away from leg days and the day before them, and leave out the stairs that day.
+6. **Pain:** if a knee, calf or Achilles tendon hurts, stop the stairs and walk flat until it settles. If it hasn’t eased after 2 weeks, see a physiotherapist.
+
+## Heart health
+
+This plan covers your heart, so you don’t need a separate heart workout. The walks build your base fitness, and the stairs work like hard intervals, which raise your top fitness. The stairs alone would not be enough, because they add up to only 30 minutes a week.
+
+Health guidelines for adults ask for 150–300 minutes of moderate activity a week, plus strength training on two days. This plan gives you 180 minutes of walking, 30 minutes of stairs and strength training on six days. You stay in that range even if you don’t count the two easy walks.
+
+| Session | What it does for your heart | Heart rate at age 45 | How it should feel |
+|---|---|---|---|
+| Easy walk | Recovery | Under 112 | You can chat freely |
+| Incline walk and long walk | Builds base fitness | 112–133 | You can speak a full sentence but not sing |
+| Stairs | Raises top fitness | 135–163 near the top of a climb | You can say only a few words |
+
+The heart rates are beats per minute, estimated from your age. They can be off by up to 15 beats, so go by how it feels first. If the incline walk takes you above 133 but you can still speak a full sentence, carry on; it should drop as you get fitter.
+
+Check your progress once a month:
+
+1. **Same walk, lower heart rate:** note your heart rate after 10 minutes at 4.5 km/h and 10% incline. It should slowly come down.
+2. **Resting heart rate:** count your pulse for 60 seconds when you wake up. It often falls by a few beats as you get fitter.
+3. **Stairs:** time one climb. It should get quicker or feel easier.
+
+Training can’t show you your blood pressure, cholesterol or blood sugar, so have all three checked once a year.
+
 ## Stretches
 
 Five short routines cover the whole body, and each is done two or three times a week. The neck, shoulder and forearm stretches are in your guides; the other two are below. Stretch while you are warm, and never just before heavy lifts: straight after training, or at home after 5 minutes of easy walking. Stop at a gentle pull. In the two routines below, keep each hold at 30 s so they stay within their time. If a muscle still feels tight, do its stretch once more.
@@ -159,13 +200,32 @@ Five short routines cover the whole body, and each is done two or three times a 
 | Hips, thighs, calves, shins, feet | Leg and hip stretches |
 | Jaw, eyes | Face routine |
 
+## Tips for each workout
+
+The same tips are on your dashboard, next to each workout.
+
+- **Every strength session:** Stop each set with 1–2 reps left. Add reps first, then the smallest weight step. Write down the weight and reps, so you know when to move up.
+- **Back and biceps:** Do the pulldowns, pull-ups and rows first, while you are fresh. Keep face pulls, external rotations and Y-raises light. On dead hangs, start with your feet lightly on a box.
+- **Chest and triceps:** If you bench alone with no safety bars, use the chest press machine. On dips, cut the assistance slowly, and keep some if the front of a shoulder feels strained. If push-ups are too hard, put your hands on a bench.
+- **Legs and knees:** Don’t skip the terminal knee extension and wall sit in the warm-up; they get your knees ready. If a knee hurts, use less weight and bend it less. Start step-ups with no weight.
+- **Shoulders:** Press first, then do the raises. On raises, build up to 3 × 20 before you take the next dumbbell. If Friday left the front of your shoulders very sore, do only the raises.
+- **Neck:** Your head should never move in the holds. Press at about half your effort for the first two weeks. In the stretches, never pull your head with your hand.
+- **Forearms and fingers:** Keep the weights light, because tendons adapt slowly. Use a lighter dumbbell for reverse curls than for curls. On pinch holds, build up to 45 s before you use heavier plates.
+- **Core and hip flexors:** Go slower before you go heavier. On the dead bug, lower the arm and leg only as far as your lower back stays on the floor. Keep breathing through every rep.
+- **Foot and ankle:** Work barefoot. Do the short-foot exercise sitting first, then standing, then on one leg. Stay near a wall for the balance work.
+- **Stretches:** Stretch after training, never just before heavy lifts. Stop at a gentle pull, not pain. If your gym time runs long, stretch at home.
+- **Walking:** Keep your hands off the rails, because holding on cuts the calories you burn. Walk after your weights, not just before them. Raise the speed first, then the time.
+- **Stairs:** Start the first climb slower than you want to, so the last one is just as steady. Take the lift down to spare your knees. Climb when you come home anyway, so you don’t need a separate trip.
+- **Rest and recovery:** Keep Sunday free of weights. Take the easy week even if you feel good. Aim for at least 7 hours of sleep, because poor sleep slows recovery.
+- **Desk days:** Stand up and walk for a few minutes every hour. Long sitting is linked to worse heart health, even in people who train.
+
 ## Making it work
 
 1. **First two weeks:** the two leg days are new, so do two sets of every leg exercise with 3–4 reps in reserve. Do one set of any core, hip flexor, foot or forearm exercise that is new to you. The neck and shoulder guides have their own easier start. Move to the full plan in week 3.
-2. **Short of time:** do the main session first, then that day’s strength add-on. Move the stretches to home. If the whole week is busy, skip the face routine first, then the foot routine.
+2. **Short of time:** do the main session first, then that day’s strength add-on. Move the stretches to home. If the whole week is busy, skip the face routine first, then the foot routine, and cut every walk to 20 minutes.
 3. **Missed day:** carry on with the next day as planned; don’t squeeze two main sessions into one day. That muscle group still gets one session that week. After two weeks or more off, come back with two sets of each exercise at a lighter weight for the first week.
-4. **Missed small routine:** do missed neck work at the end of Thursday’s session. If you miss the shoulder routine, do only its lateral raise after Monday’s back session. Skip missed forearm work until the next Friday, because back days already train your grip.
-5. **Easy week:** every 6–8 weeks, do half the sets of every strength exercise at slightly lighter weight, all in the same Monday–Saturday week. Keep the stretches and walking as normal.
+4. **Missed small routine:** do missed neck work at the end of Thursday’s session. If you miss the shoulder routine, do only its lateral raise after Monday’s back session. Skip missed forearm work until the next Friday, because back days already train your grip. If you miss a walk or the stairs, let it go; don’t double up the next day.
+5. **Easy week:** every 6–8 weeks, do half the sets of every strength exercise at slightly lighter weight, all in the same Monday–Saturday week. Keep the stretches as normal, do 2 stair climbs instead of 4, and keep every walk to 20 minutes.
 6. **If six days is too much:** drop Wednesday’s gym session and do Legs A on Saturday in place of Legs B, with the hip thrust instead of the leg extension. Do the hip flexor march on Sunday and Saturday’s leg stretches at home. That gives you five gym days and two rest days.
 
 ## When to cut back
@@ -182,4 +242,4 @@ Stop training and get help if you notice any of these; each guide lists more sig
 - **Get medical help the same day:** throbbing pain and swelling in one calf or thigh, especially if the skin is warm; it can be a blood clot rather than muscle soreness
 - **Call an ambulance:** chest pressure, unusual breathlessness or fainting, with or without leg pain
 
-If you have a heart, blood pressure, knee or back problem, check with your doctor before you move to six days a week.
+If you ever develop a heart, blood pressure, knee or back problem, check with your doctor before you carry on with this plan.

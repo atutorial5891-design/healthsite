@@ -1,6 +1,6 @@
 # Neck training guide
 
-Dec 22, 2026 · Manas
+Dec 22, 2026
 
 Train your neck with one short strength routine a week and a stretch routine three days a week. Besides a bench, a post and your own hands, you need your light resistance band, a towel and a tennis ball. The strength routine takes about 12 minutes and the stretches about 5.
 

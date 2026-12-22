@@ -24,6 +24,16 @@ window.WEEKLY_PLAN = {
      "back and arm stretches",
      5
     ]
+   ],
+   "walk": [
+    [
+     "stairs",
+     15
+    ],
+    [
+     "incline walk",
+     20
+    ]
    ]
   },
   {
@@ -43,6 +53,12 @@ window.WEEKLY_PLAN = {
     [
      "neck stretches",
      5
+    ]
+   ],
+   "walk": [
+    [
+     "incline walk",
+     30
     ]
    ]
   },
@@ -76,6 +92,12 @@ window.WEEKLY_PLAN = {
      "face",
      5
     ]
+   ],
+   "walk": [
+    [
+     "easy walk",
+     20
+    ]
    ]
   },
   {
@@ -99,6 +121,16 @@ window.WEEKLY_PLAN = {
     [
      "back and arm stretches",
      5
+    ]
+   ],
+   "walk": [
+    [
+     "stairs",
+     15
+    ],
+    [
+     "incline walk",
+     20
     ]
    ]
   },
@@ -124,6 +156,12 @@ window.WEEKLY_PLAN = {
      "neck stretches",
      5
     ]
+   ],
+   "walk": [
+    [
+     "incline walk",
+     30
+    ]
    ]
   },
   {
@@ -148,6 +186,12 @@ window.WEEKLY_PLAN = {
      "shoulder stretches",
      5
     ]
+   ],
+   "walk": [
+    [
+     "easy walk",
+     20
+    ]
    ]
   },
   {
@@ -170,6 +214,12 @@ window.WEEKLY_PLAN = {
     [
      "face",
      5
+    ]
+   ],
+   "walk": [
+    [
+     "long walk",
+     40
     ]
    ]
   }
@@ -196,6 +246,8 @@ window.WEEKLY_PLAN = {
    ],
    "order": [],
    "tip": "",
+   "tips": "Back and biceps",
+   "heart": [],
    "items": [
     {
      "name": "Lat pulldown",
@@ -261,6 +313,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "Do one set of anything that is new to you.",
+   "tips": "Core and hip flexors",
+   "heart": [],
    "items": [
     {
      "name": "Dead bug",
@@ -280,6 +334,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "",
+   "tips": "Stretches",
+   "heart": [],
    "items": [
     {
      "name": "Tennis-ball forearm roll",
@@ -346,6 +402,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "",
+   "tips": "Stretches",
+   "heart": [],
    "items": [
     {
      "name": "Knees to chest",
@@ -377,6 +435,52 @@ window.WEEKLY_PLAN = {
     }
    ]
   },
+  "stairs": {
+   "title": "Stairs",
+   "kind": "walk",
+   "guide": "Weekly training schedule",
+   "url": "docs/weeklyschedule/training-guide.html#walking-and-stairs",
+   "warm": [],
+   "order": [],
+   "tip": "Do 2 climbs. In weeks 3 and 4, do 3.",
+   "tips": "Stairs",
+   "heart": [
+    "135–163 near the top of a climb",
+    "You can say only a few words"
+   ],
+   "items": [
+    {
+     "name": "Stairs",
+     "how": "Climb at a steady pace, one step at a time, with a hand near the rail; take the lift down to spare your knees; rest until you can talk easily, then climb again",
+     "muscles": "",
+     "dose": "4 climbs, ground floor to 7th floor",
+     "rest": ""
+    }
+   ]
+  },
+  "incline walk": {
+   "title": "Incline walk",
+   "kind": "walk",
+   "guide": "Weekly training schedule",
+   "url": "docs/weeklyschedule/training-guide.html#walking-and-stairs",
+   "warm": [],
+   "order": [],
+   "tip": "Keep the Tuesday and Friday walks to 25 minutes.",
+   "tips": "Walking",
+   "heart": [
+    "112–133",
+    "You can speak a full sentence but not sing"
+   ],
+   "items": [
+    {
+     "name": "Incline walk",
+     "how": "On the treadmill; swing your arms and keep your hands off the rails; if you need to hold on, lower the incline",
+     "muscles": "",
+     "dose": "4.5 km/h, 10% incline",
+     "rest": ""
+    }
+   ]
+  },
   "chest and triceps, session a": {
    "title": "Chest and triceps, Session A",
    "kind": "main",
@@ -398,6 +502,8 @@ window.WEEKLY_PLAN = {
    ],
    "order": [],
    "tip": "",
+   "tips": "Chest and triceps",
+   "heart": [],
    "items": [
     {
      "name": "Bench press",
@@ -430,8 +536,7 @@ window.WEEKLY_PLAN = {
      "how": "rope on a low pulley, facing away, elbows beside the head",
      "muscles": "Triceps, mainly the long head",
      "dose": "3 × 12–15",
-     "rest": "60 s",
-     "video": "https://www.youtube.com/shorts/NTk0Igxqcsk"
+     "rest": "60 s"
     }
    ]
   },
@@ -455,6 +560,8 @@ window.WEEKLY_PLAN = {
     "Do exercise 3, then go straight to exercise 4. Rest 45 s. Do 3 and 4 once more."
    ],
    "tip": "Do each pair only once.",
+   "tips": "Neck",
+   "heart": [],
    "items": [
     {
      "name": "Chin-tuck head lift",
@@ -510,6 +617,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "",
+   "tips": "Stretches",
+   "heart": [],
    "items": [
     {
      "name": "Tennis-ball skull-base release",
@@ -587,6 +696,8 @@ window.WEEKLY_PLAN = {
    ],
    "order": [],
    "tip": "Do two sets of every exercise, with 3–4 reps in reserve.",
+   "tips": "Legs and knees",
+   "heart": [],
    "items": [
     {
      "name": "Leg press",
@@ -646,6 +757,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "Do one set of anything that is new to you.",
+   "tips": "Core and hip flexors",
+   "heart": [],
    "items": [
     {
      "name": "Hip flexor march",
@@ -665,6 +778,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "Do one set of anything that is new to you.",
+   "tips": "Foot and ankle",
+   "heart": [],
    "items": [
     {
      "name": "Short-foot exercise",
@@ -700,6 +815,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "",
+   "tips": "Stretches",
+   "heart": [],
    "items": [
     {
      "name": "Half-kneeling hip flexor stretch",
@@ -768,6 +885,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "",
+   "tips": "Stretches",
+   "heart": [],
    "items": [
     {
      "name": "Tennis-ball shoulder release",
@@ -823,6 +942,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "",
+   "tips": "",
+   "heart": [],
    "items": [
     {
      "name": "Cheeks",
@@ -861,6 +982,29 @@ window.WEEKLY_PLAN = {
     }
    ]
   },
+  "easy walk": {
+   "title": "Easy walk",
+   "kind": "walk",
+   "guide": "Weekly training schedule",
+   "url": "docs/weeklyschedule/training-guide.html#walking-and-stairs",
+   "warm": [],
+   "order": [],
+   "tip": "",
+   "tips": "Walking",
+   "heart": [
+    "Under 112",
+    "You can chat freely"
+   ],
+   "items": [
+    {
+     "name": "Easy walk",
+     "how": "On the treadmill or outdoors; keep it flat and easy, because these are your leg days",
+     "muscles": "",
+     "dose": "4.8 km/h, 0–1% incline",
+     "rest": ""
+    }
+   ]
+  },
   "back and biceps, session b": {
    "title": "Back and biceps, Session B",
    "kind": "main",
@@ -882,6 +1026,8 @@ window.WEEKLY_PLAN = {
    ],
    "order": [],
    "tip": "",
+   "tips": "Back and biceps",
+   "heart": [],
    "items": [
     {
      "name": "Assisted pull-up",
@@ -952,6 +1098,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "Do one set of anything that is new to you.",
+   "tips": "Core and hip flexors",
+   "heart": [],
    "items": [
     {
      "name": "Pallof press",
@@ -984,6 +1132,8 @@ window.WEEKLY_PLAN = {
    ],
    "order": [],
    "tip": "",
+   "tips": "Chest and triceps",
+   "heart": [],
    "items": [
     {
      "name": "Incline dumbbell press",
@@ -1039,6 +1189,8 @@ window.WEEKLY_PLAN = {
     "Do exercise 5, then go straight to exercise 6. Rest 45 s. Do 5 and 6 once more."
    ],
    "tip": "Do one set of anything that is new to you.",
+   "tips": "Forearms and fingers",
+   "heart": [],
    "items": [
     {
      "name": "Dumbbell wrist curl",
@@ -1140,6 +1292,8 @@ window.WEEKLY_PLAN = {
    ],
    "order": [],
    "tip": "Do two sets of every exercise, with 3–4 reps in reserve.",
+   "tips": "Legs and knees",
+   "heart": [],
    "items": [
     {
      "name": "Hip thrust",
@@ -1192,6 +1346,8 @@ window.WEEKLY_PLAN = {
    ],
    "order": [],
    "tip": "Do two sets of each instead of three.",
+   "tips": "Shoulders",
+   "heart": [],
    "items": [
     {
      "name": "Dumbbell shoulder press",
@@ -1227,6 +1383,8 @@ window.WEEKLY_PLAN = {
    "warm": [],
    "order": [],
    "tip": "Do one set of anything that is new to you.",
+   "tips": "Foot and ankle",
+   "heart": [],
    "items": [
     {
      "name": "Short-foot exercise",
@@ -1253,14 +1411,47 @@ window.WEEKLY_PLAN = {
      "video": "https://www.youtube.com/shorts/LVPwpFw7ZKk"
     }
    ]
+  },
+  "long walk": {
+   "title": "Long walk",
+   "kind": "walk",
+   "guide": "Weekly training schedule",
+   "url": "docs/weeklyschedule/training-guide.html#walking-and-stairs",
+   "warm": [],
+   "order": [],
+   "tip": "",
+   "tips": "Walking",
+   "heart": [
+    "112–133",
+    "You can speak a full sentence but not sing"
+   ],
+   "items": [
+    {
+     "name": "Long walk",
+     "how": "On the treadmill, or a brisk walk outdoors",
+     "muscles": "",
+     "dose": "4.8 km/h, 5% incline",
+     "rest": ""
+    }
+   ]
   }
  },
  "answers": [
   {
    "words": [
-    "cardio",
-    "walk",
-    "walking",
+    "heart",
+    "pulse",
+    "bpm",
+    "zone",
+    "cholesterol",
+    "resting"
+   ],
+   "title": "Heart health",
+   "text": "This plan covers your heart, so you don’t need a separate heart workout. The walks build your base fitness, and the stairs work like hard intervals, which raise your top fitness. The stairs alone would not be enough, because they add up to only 30 minutes a week. The heart rates are beats per minute, estimated from your age. They can be off by up to 15 beats, so go by how it feels first. If the incline walk takes you above 133 but you can still speak a full sentence, carry on; it should drop as you get fitter.",
+   "url": "docs/weeklyschedule/training-guide.html#heart-health"
+  },
+  {
+   "words": [
     "run",
     "runs",
     "running",
@@ -1268,12 +1459,22 @@ window.WEEKLY_PLAN = {
     "jogging",
     "cycling",
     "cycle",
-    "treadmill",
-    "steps"
+    "bike"
    ],
-   "title": "Walking and running",
-   "text": "Walk briskly for 150 minutes a week, for example 25 minutes on six days. If that is new to you, start with 10 minutes a day. Easy cycling or running counts too; if you run, avoid leg days and the day before them.",
-   "url": "docs/weeklyschedule/training-guide.html#week-at-a-glance"
+   "title": "Running or cycling",
+   "text": "either can replace a walk. If you run, do it on Monday, Thursday or Sunday, away from leg days and the day before them, and leave out the stairs that day.",
+   "url": "docs/weeklyschedule/training-guide.html#walking-and-stairs"
+  },
+  {
+   "words": [
+    "speed",
+    "effort",
+    "pace",
+    "faster"
+   ],
+   "title": "How hard to walk",
+   "text": "on the incline and long walks, you should be able to speak a full sentence but not sing. If you can’t, lower the incline by 2%. The stairs should feel harder: only a few words by the top. When the 30-minute walk feels easy, add 0.2 km/h at a time, up to 5 km/h. Then add 5 minutes. Keep the incline at 8–12%, because 15% every day puts a lot of load on the calves, Achilles tendons and lower back. When 4 climbs feel easy, climb a little faster before you add a fifth.",
+   "url": "docs/weeklyschedule/training-guide.html#walking-and-stairs"
   },
   {
    "words": [
@@ -1282,7 +1483,7 @@ window.WEEKLY_PLAN = {
     "lighter"
    ],
    "title": "Easy week",
-   "text": "every 6–8 weeks, do half the sets of every strength exercise at slightly lighter weight, all in the same Monday–Saturday week. Keep the stretches and walking as normal.",
+   "text": "every 6–8 weeks, do half the sets of every strength exercise at slightly lighter weight, all in the same Monday–Saturday week. Keep the stretches as normal, do 2 stair climbs instead of 4, and keep every walk to 20 minutes.",
    "url": "docs/weeklyschedule/training-guide.html#making-it-work"
   },
   {
@@ -1293,7 +1494,7 @@ window.WEEKLY_PLAN = {
     "skipped"
    ],
    "title": "Missed a day or a routine",
-   "text": "carry on with the next day as planned; don’t squeeze two main sessions into one day. That muscle group still gets one session that week. After two weeks or more off, come back with two sets of each exercise at a lighter weight for the first week. Do missed neck work at the end of Thursday’s session. If you miss the shoulder routine, do only its lateral raise after Monday’s back session. Skip missed forearm work until the next Friday, because back days already train your grip.",
+   "text": "carry on with the next day as planned; don’t squeeze two main sessions into one day. That muscle group still gets one session that week. After two weeks or more off, come back with two sets of each exercise at a lighter weight for the first week. Do missed neck work at the end of Thursday’s session. If you miss the shoulder routine, do only its lateral raise after Monday’s back session. Skip missed forearm work until the next Friday, because back days already train your grip. If you miss a walk or the stairs, let it go; don’t double up the next day.",
    "url": "docs/weeklyschedule/training-guide.html#making-it-work"
   },
   {
@@ -1303,7 +1504,7 @@ window.WEEKLY_PLAN = {
     "quick"
    ],
    "title": "Short of time",
-   "text": "do the main session first, then that day’s strength add-on. Move the stretches to home. If the whole week is busy, skip the face routine first, then the foot routine.",
+   "text": "do the main session first, then that day’s strength add-on. Move the stretches to home. If the whole week is busy, skip the face routine first, then the foot routine, and cut every walk to 20 minutes.",
    "url": "docs/weeklyschedule/training-guide.html#making-it-work"
   },
   {
@@ -1319,5 +1520,76 @@ window.WEEKLY_PLAN = {
    "text": "Check the signs under When to cut back in the weekly schedule, and under When to stop in each guide.",
    "url": "docs/weeklyschedule/training-guide.html#when-to-cut-back"
   }
- ]
+ ],
+ "tips": {
+  "Every strength session": [
+   "Stop each set with 1–2 reps left.",
+   "Add reps first, then the smallest weight step.",
+   "Write down the weight and reps, so you know when to move up."
+  ],
+  "Back and biceps": [
+   "Do the pulldowns, pull-ups and rows first, while you are fresh.",
+   "Keep face pulls, external rotations and Y-raises light.",
+   "On dead hangs, start with your feet lightly on a box."
+  ],
+  "Chest and triceps": [
+   "If you bench alone with no safety bars, use the chest press machine.",
+   "On dips, cut the assistance slowly, and keep some if the front of a shoulder feels strained.",
+   "If push-ups are too hard, put your hands on a bench."
+  ],
+  "Legs and knees": [
+   "Don’t skip the terminal knee extension and wall sit in the warm-up; they get your knees ready.",
+   "If a knee hurts, use less weight and bend it less.",
+   "Start step-ups with no weight."
+  ],
+  "Shoulders": [
+   "Press first, then do the raises.",
+   "On raises, build up to 3 × 20 before you take the next dumbbell.",
+   "If Friday left the front of your shoulders very sore, do only the raises."
+  ],
+  "Neck": [
+   "Your head should never move in the holds.",
+   "Press at about half your effort for the first two weeks.",
+   "In the stretches, never pull your head with your hand."
+  ],
+  "Forearms and fingers": [
+   "Keep the weights light, because tendons adapt slowly.",
+   "Use a lighter dumbbell for reverse curls than for curls.",
+   "On pinch holds, build up to 45 s before you use heavier plates."
+  ],
+  "Core and hip flexors": [
+   "Go slower before you go heavier.",
+   "On the dead bug, lower the arm and leg only as far as your lower back stays on the floor.",
+   "Keep breathing through every rep."
+  ],
+  "Foot and ankle": [
+   "Work barefoot.",
+   "Do the short-foot exercise sitting first, then standing, then on one leg.",
+   "Stay near a wall for the balance work."
+  ],
+  "Stretches": [
+   "Stretch after training, never just before heavy lifts.",
+   "Stop at a gentle pull, not pain.",
+   "If your gym time runs long, stretch at home."
+  ],
+  "Walking": [
+   "Keep your hands off the rails, because holding on cuts the calories you burn.",
+   "Walk after your weights, not just before them.",
+   "Raise the speed first, then the time."
+  ],
+  "Stairs": [
+   "Start the first climb slower than you want to, so the last one is just as steady.",
+   "Take the lift down to spare your knees.",
+   "Climb when you come home anyway, so you don’t need a separate trip."
+  ],
+  "Rest and recovery": [
+   "Keep Sunday free of weights.",
+   "Take the easy week even if you feel good.",
+   "Aim for at least 7 hours of sleep, because poor sleep slows recovery."
+  ],
+  "Desk days": [
+   "Stand up and walk for a few minutes every hour.",
+   "Long sitting is linked to worse heart health, even in people who train."
+  ]
+ }
 };

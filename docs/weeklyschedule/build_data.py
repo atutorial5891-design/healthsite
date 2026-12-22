@@ -68,12 +68,13 @@ for l in read(f'{SITE}/library/index.html').splitlines():
     v = re.search(r"\{ url: '([^']+)', title: '([^']+)'", l)
     if v:
         VIDEO.setdefault('title:' + v.group(2), v.group(1))
+# Not linked: overhead cable triceps extension (the library's video uses a high pulley; the plan uses a low one)
 SAME = {
     'Lat pulldown': 'Lat Pulldown', 'Seated cable row': 'Seated Cable Row', 'Romanian deadlift': 'Romanian Deadlift (DB)',
     'Face pull': 'Face Pull', 'Band or cable external rotation': 'title:Band external rotations',
     'Single-arm dumbbell row': 'Single-Arm DB Row', 'Hammer curl': 'Hammer Curl', 'Side plank': 'Side Plank',
     'Bench press': 'Flat Bench Press', 'Incline dumbbell press': 'Incline DB Press', 'Pec-deck fly': 'title:Pec deck chest fly',
-    'Triceps pushdown': 'Triceps Pushdown', 'Overhead cable triceps extension': 'title:Overhead cable triceps extension',
+    'Triceps pushdown': 'Triceps Pushdown',
     'Dumbbell wrist curl': 'Wrist Curl', 'Dumbbell reverse wrist curl': 'Reverse Wrist Curl',
     'Band finger extension': 'title:Finger / wrist extensor work (rubber bands)',
     'Dumbbell shoulder press': 'DB Shoulder Press', 'Dumbbell lateral raise': 'DB Lateral Raise',
@@ -130,6 +131,14 @@ toe = item('Toe yoga', re.search(r'toe yoga, 10 per foot \((.*)\)', sun).group(1
 ank = re.search(r'Banded ankle eversion \(outwards\) and inversion \(inwards\), (1 × 15 each per foot) \((.*)\)', foot)
 ankle = item('Banded ankle eversion and inversion', ank.group(2), 'Outer and inner ankle', ank.group(1))
 
+WALK = {r[0]: r for r in rows(section(W, 'Walking and stairs'))[1]}
+
+
+def walk(name):
+    _, _, setting, how = WALK[name]
+    return dict(kind='walk', g='week', a='#walking-and-stairs', items=[item(name, how, '', setting)])
+
+
 BLOCKS = {
     'back and biceps, session a': dict(kind='main', g='back', items=table(MD['back'], 'Session A'), warm=steps(section(MD['back'], 'How to run each session'))[:3]),
     'back and biceps, session b': dict(kind='main', g='back', items=table(MD['back'], 'Session B'), warm=steps(section(MD['back'], 'How to run each session'))[:3]),
@@ -146,6 +155,7 @@ BLOCKS = {
     'foot and ankle|Wednesday': dict(kind='small', g='week', a='#small-routines', items=[short_foot, balance, ankle]),
     'foot and ankle|Sunday': dict(kind='small', g='week', a='#small-routines', items=[short_foot, balance, toe]),
     'face': dict(kind='small', g='week', a='#face', items=[item(r[0], r[1]) for r in rows(section(W, 'Face'))[1]]),
+    'stairs': walk('Stairs'), 'incline walk': walk('Incline walk'), 'easy walk': walk('Easy walk'), 'long walk': walk('Long walk'),
     'neck stretches': dict(kind='stretch', g='neck', a='#stretch-routine', items=table(MD['neck'], 'Stretch routine')),
     'forearm stretches': dict(kind='stretch', g='forearm', a='#stretch-routine', items=table(MD['forearm'], 'Stretch routine')),
     'shoulder stretches': dict(kind='stretch', g='shoulder', a='#stretch-routine', items=table(MD['shoulder'], 'Stretch routine')),
@@ -170,10 +180,42 @@ for k in BLOCKS:
     if k.split('|')[0] in ('core', 'hip flexors', 'foot and ankle', 'forearm and finger strength'):
         BLOCKS[k]['tip'] = tip(W, 'Do one set of any core, hip flexor, foot or forearm exercise that is new to you.', 'Do one set of anything that is new to you.')
 
+first = {t: x for t, x in steps(section(W, 'Walking and stairs'))}['First four weeks']
+BLOCKS['stairs']['tip'] = tip(first, 'in weeks 1 and 2, do 2 climbs', 'Do 2 climbs. In weeks 3 and 4, do 3.')
+BLOCKS['incline walk']['tip'] = tip(first, 'keep the Tuesday and Friday walks to 25 minutes', 'Keep the Tuesday and Friday walks to 25 minutes.')
+
 assert 'If you bench press alone with no safety bars, use the chest press machine instead of the barbell.' in MD['chest']
 bench = BLOCKS['chest and triceps, session a']['items'][0]
 assert bench['name'] == 'Bench press'
 bench['alt'] = ['Chest press machine', 'use this if you bench press alone with no safety bars']
+
+# Tips and heart-rate targets: shown inside each routine and in the tips section
+TIPS = {}
+for l in section(W, 'Tips for each workout').splitlines():
+    m = re.match(r'- \*\*(.+?):\*\* (.*)', l)
+    if m:
+        TIPS[m.group(1)] = re.split(r'(?<=\.) (?=[A-Z])', m.group(2))
+GENERAL = ['Every strength session', 'Rest and recovery', 'Desk days']
+
+
+def tips_for(k):
+    if BLOCKS[k]['kind'] == 'stretch':
+        return 'Stretches'
+    for start, t in [('back', 'Back and biceps'), ('chest', 'Chest and triceps'), ('legs', 'Legs and knees'), ('shoulder', 'Shoulders'), ('neck', 'Neck'),
+                     ('forearm', 'Forearms and fingers'), ('core', 'Core and hip flexors'), ('hip', 'Core and hip flexors'), ('foot', 'Foot and ankle'), ('stairs', 'Stairs')]:
+        if k.startswith(start):
+            return t
+    return 'Walking' if BLOCKS[k]['kind'] == 'walk' else ''
+
+
+for k in BLOCKS:
+    BLOCKS[k]['tips'] = tips_for(k)
+assert {b['tips'] for b in BLOCKS.values()} - {''} | set(GENERAL) == set(TIPS), 'a tips group and a routine no longer match'
+
+for names, _, bpm, feel in rows(section(W, 'Heart health'))[1]:
+    for name in names.lower().split(' and '):
+        BLOCKS[name]['heart'] = [bpm, feel]
+assert all('heart' in b for b in BLOCKS.values() if b['kind'] == 'walk')
 
 used, days, blocks = set(), [], {}
 
@@ -191,32 +233,37 @@ def parts(day, cell):
             title = 'Core' if name.lower() == 'core' else name[0].upper() + name[1:]
             gname, gurl = GUIDE[b['g']]
             blocks[k] = dict(title=title, kind=b['kind'], guide=gname, url=gurl + b.get('a', ''),
-                             warm=b.get('warm', []), order=b.get('order', []), tip=b.get('tip', ''), items=b['items'])
+                             warm=b.get('warm', []), order=b.get('order', []), tip=b.get('tip', ''), tips=b['tips'], heart=b.get('heart', []), items=b['items'])
         out.append([k, int(mins)])
     return out
 
 
-for d, gym, gt, home, ht in rows(section(W, 'Week at a glance'))[1]:
-    g, h = parts(d, gym), parts(d, home)
+for d, gym, gt, home, ht, walks in rows(section(W, 'Week at a glance'))[1]:
+    g, h, w = parts(d, gym), parts(d, home), parts(d, walks)
+    for k, m in w:      # the minutes must agree with the Walking and stairs table
+        assert re.search(re.escape(d) + r'[^.:]*: ' + str(m) + r'\b', WALK[blocks[k]['title']][1]), (d, k, m)
     assert sum(m for _, m in g) == int(gt.split()[0]) and sum(m for _, m in h) == int(ht.split()[0]), d
-    days.append(dict(day=d, title=TITLE[d], gym=g, home=h))
+    days.append(dict(day=d, title=TITLE[d], gym=g, home=h, walk=w))
 assert len(days) == 7 and used == set(BLOCKS), set(BLOCKS) - used
 
 # Questions people type that are not an exercise: answered in the words of the schedule
 M = {t: x for t, x in steps(section(W, 'Making it work'))}
 URL = GUIDE['week'][1]
-walk = re.search(r'walk briskly for 150 minutes a week.*?the day before them\.', section(W, 'Week at a glance')).group(0)
+T = {t: x for t, x in steps(section(W, 'Walking and stairs'))}
+heart = [l for l in section(W, 'Heart health').splitlines() if l and not l.startswith('|')]
 answers = [
-    dict(words=['cardio', 'walk', 'walking', 'run', 'runs', 'running', 'jog', 'jogging', 'cycling', 'cycle', 'treadmill', 'steps'], title='Walking and running', text=walk[0].upper() + walk[1:], url=URL + '#week-at-a-glance'),
+    dict(words=['heart', 'pulse', 'bpm', 'zone', 'cholesterol', 'resting'], title='Heart health', text=heart[0] + ' ' + heart[2], url=URL + '#heart-health'),
+    dict(words=['run', 'runs', 'running', 'jog', 'jogging', 'cycling', 'cycle', 'bike'], title='Running or cycling', text=T['Running or cycling'], url=URL + '#walking-and-stairs'),
+    dict(words=['speed', 'effort', 'pace', 'faster'], title='How hard to walk', text=T['Effort'] + ' ' + T['Moving up'][0].upper() + T['Moving up'][1:], url=URL + '#walking-and-stairs'),
     dict(words=['deload', 'easy', 'lighter'], title='Easy week', text=M['Easy week'], url=URL + '#making-it-work'),
     dict(words=['missed', 'miss', 'skip', 'skipped'], title='Missed a day or a routine', text=M['Missed day'] + ' ' + M['Missed small routine'][0].upper() + M['Missed small routine'][1:], url=URL + '#making-it-work'),
     dict(words=['short', 'busy', 'quick'], title='Short of time', text=M['Short of time'], url=URL + '#making-it-work'),
     dict(words=['pain', 'sore', 'soreness', 'hurt', 'hurts', 'injury'], title='Pain or soreness', text='Check the signs under When to cut back in the weekly schedule, and under When to stop in each guide.', url=URL + '#when-to-cut-back')]
 assert re.search(r'^## When to cut back', W, re.M)
 
-date = re.search(r'^(\w+ \d+, \d+) ·', W, re.M).group(1)
+date = re.search(r'^(\w+ \d+, \d+)\b', W, re.M).group(1)
 with open(f'{HERE}/plan-data.js', 'w', encoding='utf8') as f:
     f.write('// Generated by build_data.py from the training guides. Edit the guides, not this file.\n')
-    f.write('window.WEEKLY_PLAN = ' + json.dumps(dict(updated=date, days=days, blocks=blocks, answers=answers), ensure_ascii=False, indent=1) + ';\n')
-n = sum(len(blocks[k]['items']) for d in days for k, _ in d['gym'] + d['home'])
+    f.write('window.WEEKLY_PLAN = ' + json.dumps(dict(updated=date, days=days, blocks=blocks, answers=answers, tips=TIPS), ensure_ascii=False, indent=1) + ';\n')
+n = sum(len(blocks[k]['items']) for d in days for k, _ in d['gym'] + d['home'] + d['walk'])
 print(len(blocks), 'routines,', n, 'entries across the week,', sum('video' in i for b in blocks.values() for i in b['items']), 'linked videos')
