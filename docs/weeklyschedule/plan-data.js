@@ -21,10 +21,6 @@ window.WEEKLY_PLAN = {
    ],
    "home": [
     [
-     "neck stretches",
-     5
-    ],
-    [
      "back and arm stretches",
      5
     ]
@@ -41,10 +37,6 @@ window.WEEKLY_PLAN = {
     [
      "neck strength",
      12
-    ],
-    [
-     "forearm stretches",
-     6
     ]
    ],
    "home": [
@@ -104,10 +96,6 @@ window.WEEKLY_PLAN = {
     ]
    ],
    "home": [
-    [
-     "neck stretches",
-     5
-    ],
     [
      "back and arm stretches",
      5
@@ -350,62 +338,6 @@ window.WEEKLY_PLAN = {
     }
    ]
   },
-  "neck stretches": {
-   "title": "Neck stretches",
-   "kind": "stretch",
-   "guide": "Neck training guide",
-   "url": "docs/neckworkout/training-guide.html#stretch-routine",
-   "warm": [],
-   "order": [],
-   "tip": "",
-   "items": [
-    {
-     "name": "Tennis-ball skull-base release",
-     "how": "lie face up with the ball just under the back of the skull, to one side of the spine; let the head rest on it and nod slowly",
-     "muscles": "Suboccipitals, neck extensors",
-     "dose": "1 × 30 s per side",
-     "rest": "",
-     "alt": [
-      "Fingertip massage",
-      "small circles on the same spot; use this at work"
-     ]
-    },
-    {
-     "name": "Upper trap stretch",
-     "how": "sit tall and hold the seat with one hand; tilt the head away from that hand, ear towards the shoulder",
-     "muscles": "Upper traps, scalenes",
-     "dose": "1 × 30 s per side",
-     "rest": "",
-     "alt": [
-      "Standing version",
-      "hold a light dumbbell at your side and tilt the head away from it"
-     ]
-    },
-    {
-     "name": "Levator scapulae stretch",
-     "how": "sit tall and hold the seat with one hand; turn the head about 45° away from that hand, then look down towards the armpit on the side you turned to",
-     "muscles": "Levator scapulae",
-     "dose": "1 × 30 s per side",
-     "rest": "",
-     "alt": [
-      "Tennis-ball wall press",
-      "ball between a wall and the top inner corner of the shoulder blade; lean in gently"
-     ]
-    },
-    {
-     "name": "Seated chin tuck",
-     "how": "sit tall, eyes level; draw the head straight back as if making a double chin",
-     "muscles": "Deep neck flexors, suboccipitals",
-     "dose": "1 × 10, 3 s hold each",
-     "rest": "",
-     "alt": [
-      "Wall chin tuck",
-      "stand with your back to a wall and a folded towel behind the head; press the head back lightly"
-     ],
-     "video": "https://www.youtube.com/shorts/IWrjp_B4ZgI"
-    }
-   ]
-  },
   "back and arm stretches": {
    "title": "Back and arm stretches",
    "kind": "stretch",
@@ -567,6 +499,62 @@ window.WEEKLY_PLAN = {
       "Post turn hold",
       "stand with a post beside your forehead and a folded towel between them; try to turn the head into the post; same sets and holds"
      ]
+    }
+   ]
+  },
+  "neck stretches": {
+   "title": "Neck stretches",
+   "kind": "stretch",
+   "guide": "Neck training guide",
+   "url": "docs/neckworkout/training-guide.html#stretch-routine",
+   "warm": [],
+   "order": [],
+   "tip": "",
+   "items": [
+    {
+     "name": "Tennis-ball skull-base release",
+     "how": "lie face up with the ball just under the back of the skull, to one side of the spine; let the head rest on it and nod slowly",
+     "muscles": "Suboccipitals, neck extensors",
+     "dose": "1 × 30 s per side",
+     "rest": "",
+     "alt": [
+      "Fingertip massage",
+      "small circles on the same spot; use this at work"
+     ]
+    },
+    {
+     "name": "Upper trap stretch",
+     "how": "sit tall and hold the seat with one hand; tilt the head away from that hand, ear towards the shoulder",
+     "muscles": "Upper traps, scalenes",
+     "dose": "1 × 30 s per side",
+     "rest": "",
+     "alt": [
+      "Standing version",
+      "hold a light dumbbell at your side and tilt the head away from it"
+     ]
+    },
+    {
+     "name": "Levator scapulae stretch",
+     "how": "sit tall and hold the seat with one hand; turn the head about 45° away from that hand, then look down towards the armpit on the side you turned to",
+     "muscles": "Levator scapulae",
+     "dose": "1 × 30 s per side",
+     "rest": "",
+     "alt": [
+      "Tennis-ball wall press",
+      "ball between a wall and the top inner corner of the shoulder blade; lean in gently"
+     ]
+    },
+    {
+     "name": "Seated chin tuck",
+     "how": "sit tall, eyes level; draw the head straight back as if making a double chin",
+     "muscles": "Deep neck flexors, suboccipitals",
+     "dose": "1 × 10, 3 s hold each",
+     "rest": "",
+     "alt": [
+      "Wall chin tuck",
+      "stand with your back to a wall and a folded towel behind the head; press the head back lightly"
+     ],
+     "video": "https://www.youtube.com/shorts/IWrjp_B4ZgI"
     }
    ]
   },

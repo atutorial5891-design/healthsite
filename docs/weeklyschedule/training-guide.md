@@ -12,10 +12,10 @@ Do the gym work in the order shown. Numbers in brackets are minutes, including w
 
 | Day | At the gym, in this order | Gym total | At home | Home total |
 |---|---|---|---|---|
-| Monday | Back and biceps, Session A (50), core (5), forearm stretches (6) | 61 min | Neck stretches (5), back and arm stretches (5) | 10 min |
-| Tuesday | Chest and triceps, Session A (45), neck strength (12), forearm stretches (6) | 63 min | Neck stretches (5) | 5 min |
+| Monday | Back and biceps, Session A (50), core (5), forearm stretches (6) | 61 min | Back and arm stretches (5) | 5 min |
+| Tuesday | Chest and triceps, Session A (45), neck strength (12) | 57 min | Neck stretches (5) | 5 min |
 | Wednesday | Legs A with knee work (50), hip flexors (3), foot and ankle (8), leg and hip stretches (10) | 71 min | Shoulder stretches (5), face (5) | 10 min |
-| Thursday | Back and biceps, Session B (50), core (5), forearm stretches (6) | 61 min | Neck stretches (5), back and arm stretches (5) | 10 min |
+| Thursday | Back and biceps, Session B (50), core (5), forearm stretches (6) | 61 min | Back and arm stretches (5) | 5 min |
 | Friday | Chest and triceps, Session B (45), forearm and finger strength (15), forearm stretches (6) | 66 min | Neck stretches (5) | 5 min |
 | Saturday | Legs B with knee work (45), shoulder strength (16), leg and hip stretches (10) | 71 min | Shoulder stretches (5) | 5 min |
 | Sunday | Rest from the gym | 0 min | Shoulder stretches (5), neck stretches (5), foot and ankle (5), face (5) | 20 min |
@@ -25,6 +25,8 @@ The week adds up to about 6½ hours at the gym and 1 hour at home. On top of tha
 ## How many times a week
 
 Muscles need about two days before you train them hard again, so each main group gets at least two days off between sessions. Most small muscles also work during the main lifts, so one or two short routines a week are enough for them.
+
+If a routine is listed on more than one day, do it on each of those days. Stretches repeat on two or three days a week because one session is too little to keep you flexible. Back, chest and leg days also repeat, but with different exercises each time.
 
 | Area | Times a week | Days | Minutes each time | Where to find the exercises |
 |---|---|---|---|---|
@@ -38,8 +40,8 @@ Muscles need about two days before you train them hard again, so each main group
 | Core | 2 | Monday, Thursday | 5 | Small routines, below |
 | Foot and ankle | 2 | Wednesday, Sunday | 8 and 5 | Small routines, below |
 | Face | 2 | Wednesday, Sunday | 5 | Small routines, below |
-| Neck stretches | 5 | Monday, Tuesday, Thursday, Friday, Sunday | 5 | Neck training guide |
-| Forearm stretches | 4 | Monday, Tuesday, Thursday, Friday | 6 | Forearm and finger training guide |
+| Neck stretches | 3 | Tuesday, Friday, Sunday | 5 | Neck training guide |
+| Forearm stretches | 3 | Monday, Thursday, Friday | 6 | Forearm and finger training guide |
 | Shoulder stretches | 3 | Wednesday, Saturday, Sunday | 5 | Shoulder training guide |
 | Leg and hip stretches | 2 | Wednesday, Saturday | 10 | Stretches, below |
 | Back and arm stretches | 2 | Monday, Thursday | 5 | Stretches, below |
@@ -122,7 +124,7 @@ On screen days, look at something about 6 m away for 20 seconds every 20 minutes
 
 ## Stretches
 
-Five short routines cover the whole body, and each is done at least twice a week. The neck, shoulder and forearm stretches are in your guides; the other two are below. Stretch while you are warm, and never just before heavy lifts: straight after training, or at home after 5 minutes of easy walking. Stop at a gentle pull. In the two routines below, keep each hold at 30 s so they stay within their time.
+Five short routines cover the whole body, and each is done two or three times a week. The neck, shoulder and forearm stretches are in your guides; the other two are below. Stretch while you are warm, and never just before heavy lifts: straight after training, or at home after 5 minutes of easy walking. Stop at a gentle pull. In the two routines below, keep each hold at 30 s so they stay within their time. If a muscle still feels tight, do its stretch once more.
 
 ### Leg and hip stretches (10 min, Wednesday and Saturday)
 

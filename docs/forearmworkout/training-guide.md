@@ -2,7 +2,7 @@
 
 Dec 21, 2026 · Manas
 
-Train your forearms and fingers with one short strength routine a week and a stretch routine after every back and chest session. Besides dumbbells and a barbell, you need a finger extensor band (a small rubber loop that goes round the fingertips, sold as a “hand extensor band” or “finger stretcher”; a thick rubber band works too) and a tennis ball. The strength routine takes about 15 minutes and the stretches about 6.
+Train your forearms and fingers with one short strength routine a week and a stretch routine three days a week. Besides dumbbells and a barbell, you need a finger extensor band (a small rubber loop that goes round the fingertips, sold as a “hand extensor band” or “finger stretcher”; a thick rubber band works too) and a tennis ball. The strength routine takes about 15 minutes and the stretches about 6.
 
 ## Muscles to train
 
@@ -24,7 +24,7 @@ This guide is part of your [Weekly training schedule](https://claude.ai/artifact
 
 Do the strength routine once a week, at the end of chest Session B on Friday; it adds about 15 minutes. Chest days barely use your grip, so your forearms are fresh, and Friday leaves three days before Monday’s back session, which needs a strong grip. If Friday runs too long, do the stretches at home instead. Avoid Wednesday and Sunday, the day before a back session.
 
-If you miss a Friday, skip the routine until the next Friday; your back sessions already train your grip. Do the stretch routine after each back and chest session, on Monday, Tuesday, Thursday and Friday.
+If you miss a Friday, skip the routine until the next Friday; your back sessions already train your grip. Do the stretch routine three days a week, at the end of the gym session: on Monday and Thursday, when back training has tired your grip, and on Friday, after the strength routine. Tuesday’s chest session barely uses your grip, so it doesn’t need them.
 
 ### Strength routine
 
@@ -92,7 +92,7 @@ If you already have a wrist, elbow or finger problem, get it assessed before you
 
 ## What to expect
 
-With the strength routine once a week and the stretches after every back and chest session, most people see these changes:
+With the strength routine once a week and the stretches three days a week, most people see these changes:
 
 - **Weeks 4–8:** a firmer grip and pinch; wrists feel steadier on the bench press and rows.
 - **Weeks 8–12:** carries and dead hangs last longer; fingers and wrists feel looser in the morning and after typing.

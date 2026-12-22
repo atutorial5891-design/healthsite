@@ -178,13 +178,27 @@
       <div class="wp-more">${it.how ? `<p>${esc(cap(it.how))}.</p>` : ''}${alt}${face ? '' : `<p>${video(it, b.kind)}</p>`}</div></details>`;
   }
 
+  // Which days a routine is on, so a repeat reads as part of the plan
+  const daysOf = k => P.days.filter(d => d.gym.concat(d.home).some(x => x[0] === k)).map(d => d.day);
+  const join = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
+  const TIMES = ['', 'Once', 'Twice', 'Three times', 'Four times', 'Five times', 'Six times', 'Every day'];
+  const family = k => k.includes('|') ? k.split('|')[0] : P.blocks[k].kind === 'main' ? k.split(/ (?:a|b) with|, session/)[0] : k;
+  function when(k) {
+    const on = daysOf(k), kin = Object.keys(P.blocks).filter(x => x !== k && family(x) === family(k));
+    if (kin.length) {
+      const names = P.blocks[k].items.map(i => i.name), shared = P.blocks[kin[0]].items.some(i => names.includes(i.name));
+      return `${join(on)} only. ${join(kin.flatMap(daysOf))} has ${shared ? 'a slightly different set' : 'different exercises'}.`;
+    }
+    return on.length === 1 ? `Once a week, on ${on[0]}.` : `${TIMES[on.length]} a week: ${join(on)}.`;
+  }
+
   function block([k, mins]) {
     const b = P.blocks[k];
     const warm = b.warm.length ? `<details class="wp-note${state.hit && state.hit[0] === k && state.hit[1] === 'w' ? ' is-hit" open' : '"'}><summary>Warm-up first</summary><ol>${b.warm.map(([t, x]) => `<li>${t ? `<b>${esc(t)}:</b> ` : ''}${esc(cap(x))}</li>`).join('')}</ol></details>` : '';
     const order = b.order.length ? `<div class="wp-note"><b>Order:</b><ol>${b.order.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : '';
     const tip = b.tip ? `<div class="wp-note"><b>First two weeks:</b> ${esc(b.tip)}</div>` : '';
     return `<section class="wp-block${b.kind === 'stretch' ? ' is-stretch' : ''}"><div class="wp-bh"><h4>${esc(b.title)}<small>${b.kind === 'stretch' ? 'Stretch' : 'Workout'}</small></h4>
-      <span>${mins} min</span><a href="${esc(b.url)}" title="${esc(b.guide)}">Open guide</a></div>${tip}${warm}${order}${b.items.map((it, i) => row(k, it, i)).join('')}</section>`;
+      <span>${mins} min</span><a href="${esc(b.url)}" title="${esc(b.guide)}">Open guide</a><p class="wp-when">${esc(when(k))}</p></div>${tip}${warm}${order}${b.items.map((it, i) => row(k, it, i)).join('')}</section>`;
   }
 
   function place(label, list) {
