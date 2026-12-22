@@ -34,7 +34,20 @@ window.WEEKLY_PLAN = {
      "incline walk",
      20
     ]
-   ]
+   ],
+   "mind": {
+    "time": "6:30–6:50 am",
+    "items": [
+     [
+      "pranayama",
+      10
+     ],
+     [
+      "breath meditation",
+      10
+     ]
+    ]
+   }
   },
   {
    "day": "Tuesday",
@@ -60,7 +73,8 @@ window.WEEKLY_PLAN = {
      "incline walk",
      30
     ]
-   ]
+   ],
+   "mind": null
   },
   {
    "day": "Wednesday",
@@ -98,7 +112,20 @@ window.WEEKLY_PLAN = {
      "easy walk",
      20
     ]
-   ]
+   ],
+   "mind": {
+    "time": "6:30–6:50 am",
+    "items": [
+     [
+      "pranayama",
+      10
+     ],
+     [
+      "breath meditation",
+      10
+     ]
+    ]
+   }
   },
   {
    "day": "Thursday",
@@ -132,7 +159,8 @@ window.WEEKLY_PLAN = {
      "incline walk",
      20
     ]
-   ]
+   ],
+   "mind": null
   },
   {
    "day": "Friday",
@@ -162,7 +190,20 @@ window.WEEKLY_PLAN = {
      "incline walk",
      30
     ]
-   ]
+   ],
+   "mind": {
+    "time": "6:30–6:50 am",
+    "items": [
+     [
+      "pranayama",
+      10
+     ],
+     [
+      "breath meditation",
+      10
+     ]
+    ]
+   }
   },
   {
    "day": "Saturday",
@@ -192,7 +233,8 @@ window.WEEKLY_PLAN = {
      "easy walk",
      20
     ]
-   ]
+   ],
+   "mind": null
   },
   {
    "day": "Sunday",
@@ -221,10 +263,140 @@ window.WEEKLY_PLAN = {
      "long walk",
      40
     ]
-   ]
+   ],
+   "mind": {
+    "time": "6:30–7:00 pm",
+    "items": [
+     [
+      "pranayama",
+      10
+     ],
+     [
+      "yoga nidra",
+      20
+     ]
+    ]
+   }
   }
  ],
  "blocks": {
+  "pranayama": {
+   "title": "Pranayama",
+   "kind": "mind",
+   "guide": "Weekly training schedule",
+   "url": "docs/weeklyschedule/training-guide.html#pranayama-and-meditation",
+   "warm": [],
+   "order": [],
+   "tip": "In belly breathing and Anulom Vilom, breathe out for 4 s instead of 6 s. In Bhramari, hum only for as long as is comfortable.",
+   "tips": "Pranayama and meditation",
+   "heart": [],
+   "items": [
+    {
+     "name": "Belly breathing",
+     "how": "Sit tall on a chair or cross-legged, right hand on the belly; breathe in through the nose for 4 s so the belly rises, then out through the nose for 6 s; about 12 breaths",
+     "muscles": "",
+     "dose": "2 min",
+     "rest": "",
+     "videos": [
+      [
+       "How to do it",
+       "https://www.youtube.com/watch?v=svOT2TFcE-0"
+      ]
+     ],
+     "lib": "library/#ex-belly-breathing"
+    },
+    {
+     "name": "Anulom Vilom",
+     "how": "Sit tall and use the right hand; close the right nostril with the thumb and breathe in through the left for 4 s; close the left with the ring finger, open the right and breathe out for 6 s; breathe in through the right for 4 s, close it, then breathe out through the left for 6 s; that is one round; about 15 rounds",
+     "muscles": "Alternate nostril breathing",
+     "dose": "5 min",
+     "rest": "",
+     "videos": [
+      [
+       "Technique, 1 min",
+       "https://www.youtube.com/watch?v=vlMaBtm_UCA"
+      ],
+      [
+       "guided, 6 min",
+       "https://www.youtube.com/watch?v=TKNITh99roA"
+      ]
+     ],
+     "lib": "library/#ex-anulom-vilom"
+    },
+    {
+     "name": "Bhramari",
+     "how": "Close both ears gently with the thumbs; breathe in through the nose for 4 s, then hum softly with the lips closed for about 8 s as you breathe out; about 15 breaths",
+     "muscles": "Humming bee breath",
+     "dose": "3 min",
+     "rest": "",
+     "videos": [
+      [
+       "Technique, 1 min",
+       "https://www.youtube.com/watch?v=hR2ewXJIZSo"
+      ]
+     ],
+     "lib": "library/#ex-bhramari"
+    }
+   ]
+  },
+  "breath meditation": {
+   "title": "Breath meditation",
+   "kind": "mind",
+   "guide": "Weekly training schedule",
+   "url": "docs/weeklyschedule/training-guide.html#pranayama-and-meditation",
+   "warm": [],
+   "order": [],
+   "tip": "Meditate for 5 minutes and stop the video there.",
+   "tips": "Pranayama and meditation",
+   "heart": [],
+   "items": [
+    {
+     "name": "Breath meditation",
+     "how": "Sit still with your eyes closed and notice each natural breath at the nostrils, without changing it; when the mind wanders, bring it back gently",
+     "muscles": "Anapana",
+     "dose": "10 min",
+     "rest": "",
+     "videos": [
+      [
+       "English, 10 min",
+       "https://www.youtube.com/watch?v=Oh5ii6R6LTM"
+      ],
+      [
+       "Hindi, 10 min",
+       "https://www.youtube.com/watch?v=mAtSIuTSx90"
+      ]
+     ],
+     "lib": "library/#ex-breath-meditation"
+    }
+   ]
+  },
+  "yoga nidra": {
+   "title": "Yoga nidra",
+   "kind": "mind",
+   "guide": "Weekly training schedule",
+   "url": "docs/weeklyschedule/training-guide.html#pranayama-and-meditation",
+   "warm": [],
+   "order": [],
+   "tip": "",
+   "tips": "Pranayama and meditation",
+   "heart": [],
+   "items": [
+    {
+     "name": "Yoga nidra",
+     "how": "Lie face up with your eyes closed and follow the voice as it moves your attention through the body; it’s fine if you fall asleep",
+     "muscles": "Guided deep relaxation",
+     "dose": "20 min",
+     "rest": "",
+     "videos": [
+      [
+       "Guided, 20 min",
+       "https://www.youtube.com/watch?v=9r8jXUvsi3w"
+      ]
+     ],
+     "lib": "library/#ex-yoga-nidra"
+    }
+   ]
+  },
   "back and biceps, session a": {
    "title": "Back and biceps, Session A",
    "kind": "main",
@@ -1478,6 +1650,34 @@ window.WEEKLY_PLAN = {
   },
   {
    "words": [
+    "kapalbhati",
+    "kapalabhati",
+    "bhastrika",
+    "kumbhaka",
+    "dizzy",
+    "dizziness"
+   ],
+   "title": "Keep the breathing gentle",
+   "text": "never force or hold the breath, even if a video adds a hold. If you feel dizzy or short of breath, stop and breathe normally. If your nose is blocked, do only belly breathing. Leave out Bhramari if you have an ear or nose infection. Kapalbhati and Bhastrika are left out on purpose, because slow breathing has better evidence for calming the mind.",
+   "url": "docs/weeklyschedule/training-guide.html#pranayama-and-meditation"
+  },
+  {
+   "words": [
+    "mood",
+    "sad",
+    "depressed",
+    "depression",
+    "worry",
+    "worried",
+    "panic",
+    "counsellor"
+   ],
+   "title": "When to get help",
+   "text": "studies link these practices to less stress and anxiety, but they don’t replace care. If meditation makes you feel more anxious or low, shorten it or stop. If low mood, worry or poor sleep lasts more than two weeks, talk to a doctor or counsellor.",
+   "url": "docs/weeklyschedule/training-guide.html#pranayama-and-meditation"
+  },
+  {
+   "words": [
     "deload",
     "easy",
     "lighter"
@@ -1581,6 +1781,11 @@ window.WEEKLY_PLAN = {
    "Start the first climb slower than you want to, so the last one is just as steady.",
    "Take the lift down to spare your knees.",
    "Climb when you come home anyway, so you don’t need a separate trip."
+  ],
+  "Pranayama and meditation": [
+   "Use the same quiet spot at the same time, with your phone on silent.",
+   "A wandering mind is normal; bringing it back is the practice.",
+   "Judge it by how you feel after a month, not after one session."
   ],
   "Rest and recovery": [
    "Keep Sunday free of weights.",

@@ -10,7 +10,7 @@
   const DAYS = P.days.map(d => d.day);
   const todayName = () => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date().getDay()];
   const tomorrowName = () => DAYS[(DAYS.indexOf(todayName()) + 1) % 7];
-  const parts = d => d.gym.concat(d.home, d.walk);
+  const parts = d => d.gym.concat(d.home, d.walk, d.mind ? d.mind.items : []);
   const state = { days: [todayName()], view: 'all', hit: null, showing: true };
 
   // ── search ──────────────────────────────────────────────────────────────
@@ -31,8 +31,14 @@
     arm: ['biceps', 'brachialis', 'brachioradialis', 'triceps'], arms: ['biceps', 'brachialis', 'brachioradialis', 'triceps'],
     pec: ['pec-deck', 'chest'], pecs: ['chest'], adductor: ['inner thighs'], adductors: ['inner thighs'], abductor: ['side glutes'], abductors: ['side glutes'],
     obliques: ['obliques', 'ql', 'side of the trunk'], oblique: ['obliques', 'ql', 'side of the trunk'], waist: ['obliques', 'ql', 'side of the trunk'],
+    pranayam: ['pranayama'], meditate: ['meditation', 'nidra'], meditating: ['meditation', 'nidra'], meditation: ['meditation', 'nidra'], meditations: ['meditation', 'nidra'], dhyana: ['meditation'], dhyan: ['meditation'],
+    vipassana: ['anapana'], nadi: ['anulom'], shodhana: ['anulom'], nadishodhana: ['anulom'], anuloma: ['anulom'], viloma: ['vilom'], sleep: ['nidra', 'bhramari'],
     posture: ['middle back', 'lower traps', 'middle and lower traps', 'deep neck flexors'], mobility: ['stretch'], spine: ['erector', 'lower back']
   };
+  // Words about the mind: every pranayama and meditation practice
+  'mindful mindfulness mind mental stress stressed anxiety anxious calm calming relax relaxing peace yoga'.split(' ').forEach(w => { SAME[w] = ['pranayama', 'meditation', 'nidra']; });
+  SAME.morning = ['pranayama', 'breath meditation'];
+  SAME.evening = ['pranayama', 'nidra'];
   SAME.lowerbody = SAME.legs.concat('foot', 'hip');
   SAME.upperbody = SAME.back.concat(SAME.arm, 'chest', 'delts', 'shoulder');
   const singular = w => w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? [w.slice(0, -1)].concat(w.endsWith('es') ? w.slice(0, -2) : []) : [];
@@ -65,7 +71,7 @@
       const id = P.blocks[k].title.replace(/, Session.*/, '') + '|' + it.name + '|' + it.dose;
       if (!seen[id]) {
         const b = P.blocks[k];
-        seen[id] = { it, block: b.title, name: norm(it.name), strong: norm(it.name + ' ' + it.muscles + ' ' + (b.kind === 'main' || b.kind === 'walk' ? '' : b.title) + (b.kind === 'stretch' ? ' stretch' : '')), weak: norm(it.how + ' ' + (it.alt || []).join(' ')), at: [] };
+        seen[id] = { n: index.length, it, block: b.title, name: norm(it.name), strong: norm(it.name + ' ' + it.muscles + ' ' + (b.kind === 'main' || b.kind === 'walk' ? '' : b.title) + (b.kind === 'stretch' ? ' stretch' : '')), weak: norm(it.how + ' ' + (it.alt || []).join(' ')), at: [] };
         index.push(seen[id]);
       }
       seen[id].at.push([d.day, k, i]);
@@ -101,7 +107,7 @@
   const FILLER = new Set('plan plans workout workouts exercise exercises day days for and the my on show list a of training gym at home what whats is are should i do to in every each all which when how me give with week weekly schedule routine routines session sessions it or need today tonight tomorrow please'.split(' '));
 
   function parse(raw) {
-    const q = norm(raw).replace(/\b(lower|upper) (back|body)\b/g, '$1$2').replace(/\bwarm[ -]?ups?\b/g, 'warmup').replace(/\b(overhead|military) press\b|\bohp\b/, 'shoulder press').replace(/\beasy weeks?\b/, 'deload').replace(/\brdl\b/, 'romanian deadlift').replace(/\btke\b/, 'terminal knee extension'), all = q.split(' ').filter(Boolean);
+    const q = norm(raw).replace(/\b(lower|upper) (back|body)\b/g, '$1$2').replace(/\bwarm[ -]?ups?\b/g, 'warmup').replace(/\b(overhead|military) press\b|\bohp\b/, 'shoulder press').replace(/\beasy weeks?\b/, 'deload').replace(/\b(pranayama?|breathing) (and )?meditations?\b|\bmeditations? (and )?(pranayama?|breathing)\b|\bmental health\b/, 'mindful').replace(/\brdl\b/, 'romanian deadlift').replace(/\btke\b/, 'terminal knee extension'), all = q.split(' ').filter(Boolean);
     const days = [], words = [];
     // "monday to friday", "mon-fri": every day in between
     const span = q.match(/([a-z]+)(?:-| to | till | through )([a-z]+)/), ends = span ? [dayOf(span[1])[0], dayOf(span[2])[0]].map(d => DAYS.indexOf(d)) : [-1];
@@ -169,7 +175,7 @@
   let sayTimer;
   const say = t => { clearTimeout(sayTimer); sayTimer = setTimeout(() => { $say.textContent = t; }, 500); };
 
-  const viewOf = k => ({ stretch: 'stretch', walk: 'walk' })[P.blocks[k].kind] || 'work';
+  const viewOf = k => ({ stretch: 'stretch', walk: 'walk', mind: 'mind' })[P.blocks[k].kind] || 'work';
   const shown = list => list.filter(([k]) => state.view === 'all' || state.view === viewOf(k));
   const total = list => list.reduce((s, [, m]) => s + m, 0);
 
@@ -183,6 +189,8 @@
     return `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.name + (kind === 'stretch' ? '' : ' exercise') + ' how to')}" target="_blank" rel="noopener">Find a video on YouTube</a>`;
   }
 
+  const links = it => it.videos.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">Video: ${esc(t[0].toLowerCase() === t[0] || /^(English|Hindi)/.test(t) ? t : t[0].toLowerCase() + t.slice(1))}</a>`).concat(`<a href="${esc(it.lib)}">More videos in the library</a>`).join('<br>');
+
   function row(k, it, i) {
     const b = P.blocks[k], hit = state.hit && state.hit[0] === k && state.hit[1] === i;
     const alt = it.alt ? `<p><b>Instead:</b> ${esc(it.alt[0])}${it.alt[1] ? ' (' + esc(it.alt[1]) + ')' : ''}</p>` : '';
@@ -190,7 +198,7 @@
     return `<details class="wp-ex${hit ? ' is-hit' : ''}"${hit || face ? ' open' : ''}><summary><span class="wp-n">${i + 1}</span>
       <span class="wp-name">${esc(it.name)}${it.muscles ? `<small>${esc(it.muscles)}</small>` : ''}</span>
       <span class="wp-dose">${esc(it.dose)}</span><span class="wp-rest">${it.rest ? esc(/^\d/.test(it.rest) ? 'Rest ' + it.rest : it.rest.replace(/^None; /, 'No rest; ')) : ''}</span></summary>
-      <div class="wp-more">${it.how ? `<p>${esc(cap(it.how))}.</p>` : ''}${alt}${face || b.kind === 'walk' ? '' : `<p>${video(it, b.kind)}</p>`}</div></details>`;
+      <div class="wp-more">${it.how ? `<p>${esc(cap(it.how))}.</p>` : ''}${alt}${face || b.kind === 'walk' ? '' : `<p>${it.videos ? links(it) : video(it, b.kind)}</p>`}</div></details>`;
   }
 
   // Which days a routine is on, so a repeat reads as part of the plan
@@ -214,7 +222,7 @@
     const tip = b.tip ? `<div class="wp-note"><b>First two weeks:</b> ${esc(b.tip)}</div>` : '';
     const heart = b.heart.length ? `<div class="wp-note"><b>Heart rate:</b> ${esc(b.heart[0])}. ${esc(b.heart[1])}.</div>` : '';
     const tips = b.tips ? `<details class="wp-note"><summary>Tips</summary>${tipList(b.tips)}</details>` : '';
-    return `<section class="wp-block${b.kind === 'stretch' ? ' is-stretch' : b.kind === 'walk' ? ' is-walk' : ''}"><div class="wp-bh"><h4>${esc(b.title)}<small>${{ stretch: 'Stretch', walk: 'Cardio' }[b.kind] || 'Workout'}</small></h4>
+    return `<section class="wp-block${b.kind === 'stretch' ? ' is-stretch' : b.kind === 'walk' ? ' is-walk' : b.kind === 'mind' ? ' is-mind' : ''}"><div class="wp-bh"><h4>${esc(b.title)}<small>${{ stretch: 'Stretch', walk: 'Cardio', mind: 'Mind' }[b.kind] || 'Workout'}</small></h4>
       <span>${mins} min</span><a href="${esc(b.url)}" title="${esc(b.guide)}">Open guide</a><p class="wp-when">${esc(when(k))}</p></div>${tip}${heart}${warm}${order}${b.items.map((it, i) => row(k, it, i)).join('')}${tips}</section>`;
   }
 
@@ -225,10 +233,11 @@
 
   function drawDay() {
     state.showing = true;
-    const views = [['all', 'Everything'], ['work', 'Workout'], ['stretch', 'Stretches'], ['walk', 'Walking']];
+    const views = [['all', 'Everything'], ['work', 'Workout'], ['stretch', 'Stretches'], ['walk', 'Walking'], ['mind', 'Meditation']];
     $out.innerHTML = P.days.filter(d => state.days.includes(d.day)).map((d, n) => {
-      const g = total(d.gym), h = total(d.home), w = total(d.walk), body = place('At the gym, in this order', d.gym) + place('At home', d.home) + place('Walking and stairs, after the weights or at another time', d.walk);
-      return `<div class="wp-bar"><div><h3>${d.day}: ${esc(d.title)}</h3><p>${g ? `${g} min at the gym, ` : 'No gym, '}${h} min at home, ${w} min of walking${d.walk.length > 1 ? ' and stairs' : ''}. Tap an exercise for how to do it.</p></div>
+      const g = total(d.gym), h = total(d.home), w = total(d.walk), body = place('At the gym, in this order', d.gym) + place('At home', d.home) + place('Walking and stairs, after the weights or at another time', d.walk)
+        + (d.mind ? place(`Pranayama and meditation, ${esc(d.mind.time)}`, d.mind.items) : state.view === 'mind' ? `<p class="wp-empty">Nothing on ${d.day}. Pranayama and meditation are on ${join(P.days.filter(x => x.mind).map(x => `${x.day} (${esc(x.mind.time)})`))}.</p>` : '');
+      return `<div class="wp-bar"><div><h3>${d.day}: ${esc(d.title)}</h3><p>${g ? `${g} min at the gym, ` : 'No gym, '}${h} min at home, ${w} min of walking${d.walk.length > 1 ? ' and stairs' : ''}. Tap an exercise for how to do it.</p>${d.mind ? `<p><a href="#plan-meditation" class="wp-tomind" data-of="${d.day}">Pranayama and meditation, ${esc(d.mind.time)}</a></p>` : ''}</div>
       ${n ? '' : `<div class="wp-view" role="group" aria-label="Show">${views.map(([v, t]) => `<button type="button" data-view="${v}" aria-pressed="${state.view === v}">${t}</button>`).join('')}</div>`}</div>${body}`;
     }).join('');
     say('Showing ' + state.days.join(' and '));
@@ -250,10 +259,10 @@
       return;
     }
     const go = at => `<div>${at.map(([d, k, i]) => `<button type="button" class="wp-go" data-go="${esc(d)}" data-k="${esc(k)}" data-i="${i}">${d}</button>`).join('')}</div>`;
-    const group = (t, l) => l.length ? `<h3>${t} (${l.length})</h3>` + l.map(e => `<div class="wp-hit"><div><b>${esc(e.it.name)}</b>${e.it.dose ? ' · ' + esc(e.it.dose) : ''}<small>${esc(e.block === e.it.name ? 'Cardio' : e.block.replace(/, Session.*/, ''))}${e.it.muscles ? ' · ' + esc(e.it.muscles) : ''}</small></div>${go(e.at)}</div>`).join('') : '';
+    const group = (t, l) => l.length ? `<h3>${t} (${l.length})</h3>` + l.map(e => `<div class="wp-hit"><div><b>${esc(e.it.name)}</b>${e.it.dose ? ' · ' + esc(e.it.dose) : ''}<small>${esc(e.block === e.it.name ? (viewOf(e.at[0][1]) === 'mind' ? 'Meditation' : 'Cardio') : e.block.replace(/, Session.*/, ''))}${e.it.muscles ? ' · ' + esc(e.it.muscles) : ''}</small></div>${go(e.at)}</div>`).join('') : '';
     const warm = r.warm.length ? `<h3>In the warm-up (${r.warm.length})</h3>` + r.warm.map(e => `<div class="wp-hit"><div><b>${esc(e.name)}</b><small>${esc(cap(e.text))}</small></div>${go(e.at)}</div>`).join('') : '';
     const is = v => e => viewOf(e.at[0][1]) === v;
-    $out.innerHTML = `<div class="wp-res">${r.fixed ? `<p>Showing results for “${esc(r.fixed.replace(/(lower|upper)(back|body)/g, '$1 $2'))}”.</p>` : ''}${group('Workout', r.hits.filter(is('work')))}${group('Stretches', r.hits.filter(is('stretch')))}${group('Walking and stairs', r.hits.filter(is('walk')))}${warm}</div>`;
+    $out.innerHTML = `<div class="wp-res">${r.fixed ? `<p>Showing results for “${esc(r.fixed.replace(/(lower|upper)(back|body)/g, '$1 $2'))}”.</p>` : ''}${group('Workout', r.hits.filter(is('work')))}${group('Stretches', r.hits.filter(is('stretch')))}${group('Walking and stairs', r.hits.filter(is('walk')))}${group('Pranayama and meditation', r.hits.filter(is('mind')).sort((a, b) => a.n - b.n))}${warm}</div>`;
     say(n + (n === 1 ? ' match' : ' matches'));
   }
 
@@ -296,6 +305,11 @@
     }
   }
 
+  // Pranayama and meditation of one day, on its own
+  function openMind(day) {
+    open(day); state.view = 'mind'; drawDay();
+  }
+
   $q.addEventListener('input', () => { state.view = 'all'; state.hit = null; draw(); });
   // A page left open overnight moves on to the new day
   let lastToday = todayName();
@@ -307,6 +321,8 @@
   });
   root.addEventListener('click', e => {
     if (e.target.closest('.wp-totips')) { e.preventDefault(); showTips(); return; }
+    const m = e.target.closest('.wp-tomind');
+    if (m) { e.preventDefault(); openMind(m.dataset.of); root.querySelector('[data-view="mind"]').focus(); return; }
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.day) { open(b.dataset.day); root.querySelector(`[data-day="${b.dataset.day}"]`).focus(); }
@@ -320,12 +336,21 @@
     if (!m) return;
     const tab = document.querySelector('#tab-bar [onclick*="exercise"]');
     if (tab && window.showTab) window.showTab('exercise', tab);
+    if (/^meditation$/i.test(m[1] || '')) {       // the next day that has it, starting today
+      const i = DAYS.indexOf(todayName());
+      openMind([...DAYS.slice(i), ...DAYS.slice(0, i)].find(d => P.days[DAYS.indexOf(d)].mind));
+    }
     const day = m[1] && dayOf(m[1].toLowerCase())[0];
     if (day) open(day);
     root.scrollIntoView();
     if (m[1] && m[1].toLowerCase() === 'tips') showTips();
   }
   window.addEventListener('hashchange', fromHash);
+  // The same plan link clicked again: the address doesn't change, so there is no hashchange
+  document.addEventListener('click', e => {
+    const l = e.target.closest('a[href^="#plan-"], a[href="#weekly-plan"]');
+    if (l && !e.defaultPrevented && l.getAttribute('href') === location.hash) fromHash();
+  });
   draw();
   fromHash();
 })();

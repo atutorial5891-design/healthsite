@@ -22,6 +22,8 @@ Do the gym work in the order shown. Numbers in brackets are minutes, including w
 
 The week adds up to about 6½ hours at the gym, 1 hour at home and 3½ hours of walking and stairs. Walk after your weights or at another time of day, not just before them. Most days take about 1½ to 1¾ hours in all, and you can split them into two parts. Shoulder strength takes 16 minutes instead of 20 here, because the leg session has already warmed you up.
 
+Pranayama and meditation are extra and separate from training: 20 minutes on Monday, Wednesday and Friday mornings, and 30 minutes on Sunday evening. Times and steps are under Pranayama and meditation, below.
+
 ## How many times a week
 
 Muscles need about two days before you train them hard again, so each main group gets at least two days off between sessions. Most small muscles also work during the main lifts, so one or two short routines a week are enough for them.
@@ -47,6 +49,8 @@ If a routine is listed on more than one day, do it on each of those days. Stretc
 | Back and arm stretches | 2 | Monday, Thursday | 5 | Stretches, below |
 | Walking | 7 | Every day | 20–40 | Walking and stairs, below |
 | Stairs | 2 | Monday, Thursday | 15 | Walking and stairs, below |
+| Pranayama | 4 | Monday, Wednesday, Friday, Sunday | 10 | Pranayama and meditation, below |
+| Meditation | 4 | Monday, Wednesday, Friday, Sunday | 10 and 20 | Pranayama and meditation, below |
 
 ## Leg days
 
@@ -163,6 +167,34 @@ Check your progress once a month:
 
 Training can’t show you your blood pressure, cholesterol or blood sugar, so have all three checked once a year.
 
+## Pranayama and meditation
+
+This part is for a calm and steady mind, not for fitness. It is separate from your training, so it isn’t counted in the gym, home or walking minutes. Four days a week is enough to build the habit, and there is never more than one day between two sessions.
+
+| Days | Time | Practice, in this order | Total |
+|---|---|---|---|
+| Monday, Wednesday, Friday | 6:30–6:50 am | Pranayama (10), breath meditation (10) | 20 min |
+| Sunday | 6:30–7:00 pm | Pranayama (10), yoga nidra (20) | 30 min |
+
+The morning is quiet and your stomach is empty, which suits breathing practice. If you get up at another time, do it soon after waking, before breakfast and before the gym. On Sunday, do it before dinner and at least 2 hours after your last snack.
+
+### How to do each practice
+
+| Practice | Minutes | What to do | Guided video |
+|---|---|---|---|
+| Belly breathing | 2 | Sit tall on a chair or cross-legged, right hand on the belly; breathe in through the nose for 4 s so the belly rises, then out through the nose for 6 s; about 12 breaths | [How to do it](https://www.youtube.com/watch?v=svOT2TFcE-0) |
+| Anulom Vilom (alternate nostril breathing) | 5 | Sit tall and use the right hand; close the right nostril with the thumb and breathe in through the left for 4 s; close the left with the ring finger, open the right and breathe out for 6 s; breathe in through the right for 4 s, close it, then breathe out through the left for 6 s; that is one round; about 15 rounds | [Technique, 1 min](https://www.youtube.com/watch?v=vlMaBtm_UCA), [guided, 6 min](https://www.youtube.com/watch?v=TKNITh99roA) |
+| Bhramari (humming bee breath) | 3 | Close both ears gently with the thumbs; breathe in through the nose for 4 s, then hum softly with the lips closed for about 8 s as you breathe out; about 15 breaths | [Technique, 1 min](https://www.youtube.com/watch?v=hR2ewXJIZSo) |
+| Breath meditation (Anapana) | 10 | Sit still with your eyes closed and notice each natural breath at the nostrils, without changing it; when the mind wanders, bring it back gently | [English, 10 min](https://www.youtube.com/watch?v=Oh5ii6R6LTM), [Hindi, 10 min](https://www.youtube.com/watch?v=mAtSIuTSx90) |
+| Yoga nidra (guided deep relaxation) | 20 | Lie face up with your eyes closed and follow the voice as it moves your attention through the body; it’s fine if you fall asleep | [Guided, 20 min](https://www.youtube.com/watch?v=9r8jXUvsi3w) |
+
+1. **First two weeks:** in belly breathing and Anulom Vilom, breathe out for 4 s instead of 6 s. In Bhramari, hum only for as long as is comfortable. Meditate for 5 minutes and stop the video there. From week 3, use the full times.
+2. **Keep it gentle:** never force or hold the breath, even if a video adds a hold. If you feel dizzy or short of breath, stop and breathe normally. If your nose is blocked, do only belly breathing. Leave out Bhramari if you have an ear or nose infection.
+3. **Fast breathing:** Kapalbhati and Bhastrika are left out on purpose, because slow breathing has better evidence for calming the mind.
+4. **Missed session:** let it go and carry on with the next one. On a stressful day, 5 minutes of Anulom Vilom at any time can help.
+5. **Moving up:** after four weeks, add 5 minutes of meditation. After that, add Saturday morning if you want a fifth day.
+6. **When to get help:** studies link these practices to less stress and anxiety, but they don’t replace care. If meditation makes you feel more anxious or low, shorten it or stop. If low mood, worry or poor sleep lasts more than two weeks, talk to a doctor or counsellor.
+
 ## Stretches
 
 Five short routines cover the whole body, and each is done two or three times a week. The neck, shoulder and forearm stretches are in your guides; the other two are below. Stretch while you are warm, and never just before heavy lifts: straight after training, or at home after 5 minutes of easy walking. Stop at a gentle pull. In the two routines below, keep each hold at 30 s so they stay within their time. If a muscle still feels tight, do its stretch once more.
@@ -216,6 +248,7 @@ The same tips are on your dashboard, next to each workout.
 - **Stretches:** Stretch after training, never just before heavy lifts. Stop at a gentle pull, not pain. If your gym time runs long, stretch at home.
 - **Walking:** Keep your hands off the rails, because holding on cuts the calories you burn. Walk after your weights, not just before them. Raise the speed first, then the time.
 - **Stairs:** Start the first climb slower than you want to, so the last one is just as steady. Take the lift down to spare your knees. Climb when you come home anyway, so you don’t need a separate trip.
+- **Pranayama and meditation:** Use the same quiet spot at the same time, with your phone on silent. A wandering mind is normal; bringing it back is the practice. Judge it by how you feel after a month, not after one session.
 - **Rest and recovery:** Keep Sunday free of weights. Take the easy week even if you feel good. Aim for at least 7 hours of sleep, because poor sleep slows recovery.
 - **Desk days:** Stand up and walk for a few minutes every hour. Long sitting is linked to worse heart health, even in people who train.
 

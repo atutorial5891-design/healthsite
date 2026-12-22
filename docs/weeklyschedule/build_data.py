@@ -139,6 +139,22 @@ def walk(name):
     return dict(kind='walk', g='week', a='#walking-and-stairs', items=[item(name, how, '', setting)])
 
 
+# Pranayama and meditation: not gym time. The videos come from the schedule; every one must also be on its library card.
+LIB = read(f'{SITE}/library/index.html')
+MIND = {}
+for r in rows(section(W, 'How to do each practice'))[1]:
+    n, sub = split(r[0])
+    slug = re.sub(r'[^a-z0-9]+', '-', n.lower()).strip('-')
+    links = re.findall(r'\[([^\]]+)\]\(([^)]+)\)', r[3])
+    card = re.search(r"name: '" + re.escape(n) + r"', group: 'mind'.*?\n    \},?\n", LIB, re.S)
+    assert links and card and all(u in card.group(0) for _, u in links), n
+    MIND[n] = dict(item(n, r[2], sub[:1].upper() + sub[1:], r[1] + ' min'), videos=[list(x) for x in links], lib='library/#ex-' + slug)
+
+
+def mind(*names):
+    return dict(kind='mind', g='week', a='#pranayama-and-meditation', items=[MIND[n] for n in names])
+
+
 BLOCKS = {
     'back and biceps, session a': dict(kind='main', g='back', items=table(MD['back'], 'Session A'), warm=steps(section(MD['back'], 'How to run each session'))[:3]),
     'back and biceps, session b': dict(kind='main', g='back', items=table(MD['back'], 'Session B'), warm=steps(section(MD['back'], 'How to run each session'))[:3]),
@@ -156,6 +172,7 @@ BLOCKS = {
     'foot and ankle|Sunday': dict(kind='small', g='week', a='#small-routines', items=[short_foot, balance, toe]),
     'face': dict(kind='small', g='week', a='#face', items=[item(r[0], r[1]) for r in rows(section(W, 'Face'))[1]]),
     'stairs': walk('Stairs'), 'incline walk': walk('Incline walk'), 'easy walk': walk('Easy walk'), 'long walk': walk('Long walk'),
+    'pranayama': mind('Belly breathing', 'Anulom Vilom', 'Bhramari'), 'breath meditation': mind('Breath meditation'), 'yoga nidra': mind('Yoga nidra'),
     'neck stretches': dict(kind='stretch', g='neck', a='#stretch-routine', items=table(MD['neck'], 'Stretch routine')),
     'forearm stretches': dict(kind='stretch', g='forearm', a='#stretch-routine', items=table(MD['forearm'], 'Stretch routine')),
     'shoulder stretches': dict(kind='stretch', g='shoulder', a='#stretch-routine', items=table(MD['shoulder'], 'Stretch routine')),
@@ -184,6 +201,10 @@ first = {t: x for t, x in steps(section(W, 'Walking and stairs'))}['First four w
 BLOCKS['stairs']['tip'] = tip(first, 'in weeks 1 and 2, do 2 climbs', 'Do 2 climbs. In weeks 3 and 4, do 3.')
 BLOCKS['incline walk']['tip'] = tip(first, 'keep the Tuesday and Friday walks to 25 minutes', 'Keep the Tuesday and Friday walks to 25 minutes.')
 
+soft = {t: x for t, x in steps(section(W, 'How to do each practice'))}
+BLOCKS['pranayama']['tip'] = tip(soft['First two weeks'], 'breathe out for 4 s instead of 6 s. In Bhramari, hum only for as long as is comfortable', 'In belly breathing and Anulom Vilom, breathe out for 4 s instead of 6 s. In Bhramari, hum only for as long as is comfortable.')
+BLOCKS['breath meditation']['tip'] = tip(soft['First two weeks'], 'Meditate for 5 minutes and stop the video there', 'Meditate for 5 minutes and stop the video there.')
+
 assert 'If you bench press alone with no safety bars, use the chest press machine instead of the barbell.' in MD['chest']
 bench = BLOCKS['chest and triceps, session a']['items'][0]
 assert bench['name'] == 'Bench press'
@@ -201,6 +222,8 @@ GENERAL = ['Every strength session', 'Rest and recovery', 'Desk days']
 def tips_for(k):
     if BLOCKS[k]['kind'] == 'stretch':
         return 'Stretches'
+    if BLOCKS[k]['kind'] == 'mind':
+        return 'Pranayama and meditation'
     for start, t in [('back', 'Back and biceps'), ('chest', 'Chest and triceps'), ('legs', 'Legs and knees'), ('shoulder', 'Shoulders'), ('neck', 'Neck'),
                      ('forearm', 'Forearms and fingers'), ('core', 'Core and hip flexors'), ('hip', 'Core and hip flexors'), ('foot', 'Foot and ankle'), ('stairs', 'Stairs')]:
         if k.startswith(start):
@@ -238,12 +261,32 @@ def parts(day, cell):
     return out
 
 
+calm, starts = {}, {}
+for ds, time, practice, tot in rows(section(W, 'Pranayama and meditation'))[1]:
+    a, b = [int(h) * 60 + int(m) for h, m in re.findall(r'(\d+):(\d+)', time)]
+    for d in ds.split(', '):
+        p = parts(d, practice)
+        assert b - a == int(tot.split()[0]) == sum(m for _, m in p), (d, time, tot)
+        t = a
+        for k, m in p:
+            assert m == sum(int(i['dose'].split()[0]) for i in blocks[k]['items']), (d, k)
+            starts.setdefault(k, {}).setdefault(f'{t // 60}:{t % 60:02d} {time[-2:]}', []).append(d[:3])
+            t += m
+        calm[d] = dict(time=time, items=p)
+
 for d, gym, gt, home, ht, walks in rows(section(W, 'Week at a glance'))[1]:
     g, h, w = parts(d, gym), parts(d, home), parts(d, walks)
     for k, m in w:      # the minutes must agree with the Walking and stairs table
         assert re.search(re.escape(d) + r'[^.:]*: ' + str(m) + r'\b', WALK[blocks[k]['title']][1]), (d, k, m)
     assert sum(m for _, m in g) == int(gt.split()[0]) and sum(m for _, m in h) == int(ht.split()[0]), d
-    days.append(dict(day=d, title=TITLE[d], gym=g, home=h, walk=w))
+    days.append(dict(day=d, title=TITLE[d], gym=g, home=h, walk=w, mind=calm.get(d)))
+# The library cards show the same times and minutes
+for k, at in starts.items():
+    when = ' · '.join(', '.join(ds) + ' ' + t for t, ds in at.items())
+    for i in blocks[k]['items']:
+        card = re.search(r"name: '" + re.escape(i['name']) + r"', group: 'mind'.*", LIB).group(0)
+        assert f"dose: '{i['dose']}', when: '{when}'" in card, (i['name'], when, 'differs in library/index.html')
+assert set(calm) <= {d['day'] for d in days}
 assert len(days) == 7 and used == set(BLOCKS), set(BLOCKS) - used
 
 # Questions people type that are not an exercise: answered in the words of the schedule
@@ -255,6 +298,8 @@ answers = [
     dict(words=['heart', 'pulse', 'bpm', 'zone', 'cholesterol', 'resting'], title='Heart health', text=heart[0] + ' ' + heart[2], url=URL + '#heart-health'),
     dict(words=['run', 'runs', 'running', 'jog', 'jogging', 'cycling', 'cycle', 'bike'], title='Running or cycling', text=T['Running or cycling'], url=URL + '#walking-and-stairs'),
     dict(words=['speed', 'effort', 'pace', 'faster'], title='How hard to walk', text=T['Effort'] + ' ' + T['Moving up'][0].upper() + T['Moving up'][1:], url=URL + '#walking-and-stairs'),
+    dict(words=['kapalbhati', 'kapalabhati', 'bhastrika', 'kumbhaka', 'dizzy', 'dizziness'], title='Keep the breathing gentle', text=soft['Keep it gentle'] + ' ' + soft['Fast breathing'], url=URL + '#pranayama-and-meditation'),
+    dict(words=['mood', 'sad', 'depressed', 'depression', 'worry', 'worried', 'panic', 'counsellor'], title='When to get help', text=soft['When to get help'], url=URL + '#pranayama-and-meditation'),
     dict(words=['deload', 'easy', 'lighter'], title='Easy week', text=M['Easy week'], url=URL + '#making-it-work'),
     dict(words=['missed', 'miss', 'skip', 'skipped'], title='Missed a day or a routine', text=M['Missed day'] + ' ' + M['Missed small routine'][0].upper() + M['Missed small routine'][1:], url=URL + '#making-it-work'),
     dict(words=['short', 'busy', 'quick'], title='Short of time', text=M['Short of time'], url=URL + '#making-it-work'),
@@ -265,5 +310,5 @@ date = re.search(r'^(\w+ \d+, \d+)\b', W, re.M).group(1)
 with open(f'{HERE}/plan-data.js', 'w', encoding='utf8') as f:
     f.write('// Generated by build_data.py from the training guides. Edit the guides, not this file.\n')
     f.write('window.WEEKLY_PLAN = ' + json.dumps(dict(updated=date, days=days, blocks=blocks, answers=answers, tips=TIPS), ensure_ascii=False, indent=1) + ';\n')
-n = sum(len(blocks[k]['items']) for d in days for k, _ in d['gym'] + d['home'] + d['walk'])
+n = sum(len(blocks[k]['items']) for d in days for k, _ in d['gym'] + d['home'] + d['walk'] + (d['mind'] or {'items': []})['items'])
 print(len(blocks), 'routines,', n, 'entries across the week,', sum('video' in i for b in blocks.values() for i in b['items']), 'linked videos')

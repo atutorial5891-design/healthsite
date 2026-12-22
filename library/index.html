@@ -125,6 +125,7 @@
 
     ::-webkit-scrollbar { width: 4px; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+    #library section, #library article { scroll-margin-top:var(--lib-top, 90px); }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen overflow-x-hidden">
@@ -182,6 +183,7 @@
       <p class="text-sm text-slate-500 mb-2">The <strong class="text-slate-700">Muscle focus list</strong> at the top ranks <span id="n-focus-b">27</span> specific muscles (forearms first), grouped upper body, lower body and core. Each has its own <strong class="text-slate-700">Videos</strong> list, showing <em>NA</em> until a good video is added. Below it, the nine functional groups hold the full exercise menu.</p>
       <p class="text-sm text-slate-500">You don't need to isolate every muscle. Train these nine functional groups, with extra attention to running muscles and joints. <strong class="text-slate-700">Required</strong> = in the older 6-day plan. <strong class="text-slate-700">Good to have</strong> = proven swaps and progressions for when equipment is busy or you want variety.</p>
       <p class="text-sm text-slate-500 mt-2">Every exercise in the older plan has <span class="or-badge">OR</span> <strong class="text-red-700">alternatives in red</strong>, tagged <span class="tag t-machine">⚙️ Machine</span> <span class="tag t-dumbbell">🏋️ Dumbbell</span> <span class="tag t-bodyweight">🧍 Bodyweight</span> <span class="tag t-band">➰ Band</span>. Do the main exercise <em>or</em> one swap, never both.</p>
+      <p class="text-sm text-slate-500 mt-2">For your mind: <a href="?group=mind#mind" class="font-semibold text-emerald-700 underline">🧘 Pranayama and meditation videos</a>.</p>
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-4" id="stats"></div>
       <div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800">
         <strong>Difficulty</strong> is rated for a returning lifter at 45: <span class="tag t-easy">Easy</span> stable, low-skill, safe to start · <span class="tag t-medium">Medium</span> needs balance or technique · <span class="tag t-hard">Hard</span> high skill or load — add only after 8–12 weeks of consistent training. Stop any movement that causes knee pain.
@@ -244,7 +246,7 @@
       <ul class="text-xs text-slate-600 space-y-1.5" id="removed"></ul>
     </section>
 
-    <p class="text-[11px] text-slate-400 text-center pb-6">Videos are YouTube Shorts from established coaches and physio channels; each was checked to exist and to show the same exercise and equipment as its card (audited 15 Oct 2026). The 🏆 tier lists on the Triceps, Biceps, Chest and Abs cards summarise four "Ranking … exercises" Shorts by disciplinewithpriyansh (added 23 Oct 2026); they rank muscle-building value, not running benefit. Knee-support and hip-rotation Shorts (physio and coaching channels) were added and checked on 26 Nov 2026. Add or swap a video in <code class="bg-slate-200 px-1 rounded">LIBRARY</code> inside this page's &lt;script&gt;.</p>
+    <p class="text-[11px] text-slate-400 text-center pb-6">Videos are YouTube Shorts from established coaches and physio channels; each was checked to exist and to show the same exercise and equipment as its card (audited 15 Oct 2026). The 🏆 tier lists on the Triceps, Biceps, Chest and Abs cards summarise four "Ranking … exercises" Shorts by disciplinewithpriyansh (added 23 Oct 2026); they rank muscle-building value, not running benefit. Knee-support and hip-rotation Shorts (physio and coaching channels) were added and checked on 26 Nov 2026. The pranayama and meditation videos are longer YouTube videos, added on 22 Dec 2026 and checked only to be online. Add or swap a video in <code class="bg-slate-200 px-1 rounded">LIBRARY</code> inside this page's &lt;script&gt;.</p>
   </main>
 
   <!-- Floating PiP YouTube player -->
@@ -287,6 +289,7 @@
     { id: 'calves',    icon: '🦶', name: 'Calves, ankles & feet',         why: 'Calf endurance, ankle control and repeated push-off.' },
     { id: 'core',      icon: '🎯', name: 'Core',                          why: 'Abdominals, obliques and trunk stability.' },
     { id: 'stability', icon: '🛡️', name: 'Hip stabilizers & knee support', why: 'Abductors, adductors and the muscles that control your knees on one leg.' },
+    { id: 'mind',      icon: '🧘', name: 'Pranayama & meditation',        why: 'For a calm and steady mind, not gym time. Do them in this order. Never force or hold the breath, even if a video adds a hold. First two weeks: breathe out for 4 s instead of 6 s, hum only as long as is comfortable, and meditate for 5 minutes. <a href="../index.html#plan-meditation" class="font-semibold text-emerald-700 underline">See it in the weekly plan</a>' },
   ];
 
   //  Muscle focus entries (group:'focus') also use:
@@ -991,6 +994,51 @@
       cue: 'High skill and spinal load — optional later progression. Prefer Leg Press / Box Squat / Goblet while running mileage.',
       swap: 'Leg Press', video: 'https://www.youtube.com/shorts/W6o1A0bEnmU' },
 
+    // ── 10. PRANAYAMA & MEDITATION (for the mind, not gym time; days and times come from the weekly schedule) ──
+    { name: 'Belly breathing', group: 'mind', diff: 'easy', equip: 'free', kit: 'Chair or cushion', tier: 'good', aka: 'Slow breathing from the belly', dose: '2 min', when: 'Mon, Wed, Fri 6:30 am · Sun 6:30 pm',
+      cue: 'Sit tall with your right hand on the belly. Breathe in through the nose for 4 s so the belly rises, then out through the nose for 6 s. About 12 breaths.',
+      videos: [
+        { url: 'https://www.youtube.com/watch?v=svOT2TFcE-0', title: 'How to do it', by: 'Dr. Matthew Goodman' },
+        { url: 'https://www.youtube.com/watch?v=Rld5XFBpGJ8', title: 'Belly breathing to cope with stress', by: 'Nationwide Children\'s Hospital' },
+      ],
+      find: 'diaphragmatic belly breathing how to',
+    },
+    { name: 'Anulom Vilom', group: 'mind', diff: 'easy', equip: 'free', kit: 'Chair or cushion', tier: 'good', aka: 'Alternate nostril breathing, Nadi Shodhana', dose: '5 min', when: 'Mon, Wed, Fri 6:30 am · Sun 6:30 pm',
+      cue: 'Right hand: thumb closes the right nostril, ring finger closes the left. In through the left for 4 s, out through the right for 6 s, in through the right for 4 s, out through the left for 6 s. That is one round; do about 15.',
+      videos: [
+        { url: 'https://www.youtube.com/watch?v=vlMaBtm_UCA', title: 'Technique (1 min)', by: 'National Institute of Yoga, India' },
+        { url: 'https://www.youtube.com/watch?v=TKNITh99roA', title: 'Guided practice (6 min)', by: 'Feeling Healing' },
+        { url: 'https://www.youtube.com/watch?v=Biry04x7rFM', title: 'Beginner guide (2 min)', by: 'The Art of Living' },
+      ],
+      find: 'anulom vilom pranayama for beginners without breath hold',
+    },
+    { name: 'Bhramari', group: 'mind', diff: 'easy', equip: 'free', kit: 'Chair or cushion', tier: 'good', aka: 'Humming bee breath', dose: '3 min', when: 'Mon, Wed, Fri 6:30 am · Sun 6:30 pm',
+      cue: 'Close both ears gently with your thumbs. Breathe in through the nose for 4 s, then hum softly with the lips closed for about 8 s. About 15 breaths. Leave it out if you have an ear or nose infection.',
+      videos: [
+        { url: 'https://www.youtube.com/watch?v=hR2ewXJIZSo', title: 'Technique (1 min)', by: 'National Institute of Yoga, India' },
+        { url: 'https://www.youtube.com/watch?v=KkurfEQrg94', title: 'Step by step (2 min)', by: 'SIKANA English' },
+        { url: 'https://www.youtube.com/watch?v=jHAa1B0XctU', title: 'Guided practice (11 min)', by: 'Yoga With Adriene' },
+      ],
+      find: 'bhramari pranayama humming bee breath',
+    },
+    { name: 'Breath meditation', group: 'mind', diff: 'easy', equip: 'free', kit: 'Chair or cushion', tier: 'good', aka: 'Anapana, dhyana', dose: '10 min', when: 'Mon, Wed, Fri 6:40 am',
+      cue: 'Sit still with your eyes closed and notice each natural breath at the nostrils, without changing it. When the mind wanders, bring it back gently.',
+      videos: [
+        { url: 'https://www.youtube.com/watch?v=Oh5ii6R6LTM', title: 'Guided, English (10 min)', by: 'Vipassana Meditation' },
+        { url: 'https://www.youtube.com/watch?v=mAtSIuTSx90', title: 'Guided, Hindi (10 min)', by: 'Vipassana Meditation' },
+        { url: 'https://www.youtube.com/watch?v=eyM_c3wSh8s', title: 'Introduction, watch once first (16 min)', by: 'Vipassana Meditation' },
+        { url: 'https://www.youtube.com/watch?v=S-W1GFBJbt0', title: 'For complete beginners (10 min)', by: 'Jess Yoga' },
+      ],
+      find: '10 minute guided breath meditation',
+    },
+    { name: 'Yoga nidra', group: 'mind', diff: 'easy', equip: 'free', kit: 'Mat or bed, light blanket', tier: 'good', aka: 'Guided deep relaxation', dose: '20 min', when: 'Sun 6:40 pm',
+      cue: 'Lie face up with your eyes closed and follow the voice as it moves your attention through the body. It is fine if you fall asleep.',
+      videos: [
+        { url: 'https://www.youtube.com/watch?v=9r8jXUvsi3w', title: 'Guided (20 min)', by: 'Ally Boothroyd' },
+        { url: 'https://www.youtube.com/watch?v=PvX6vmMNB6Q', title: 'Beginner friendly (20 min)', by: 'breathewithbel' },
+      ],
+      find: 'yoga nidra 20 minutes guided',
+    },
   ];
 
   // ── OR alternatives for every exercise in the weekly plan ──
@@ -1066,6 +1114,7 @@
     { name: '🎯 Core', muscles: ['Abs (rectus & deep core)', 'Obliques & side core'] },
   ];
 
+  const MIND_N = LIBRARY.filter(e => e.group === 'mind').length;
   const FOCUS_ORDER = LIBRARY.filter(e => e.group === 'focus').map(e => e.name);
   // Exercise card name → [{ muscle, rank, total }] from the tier-list videos on the muscle cards.
   const RANK_INDEX = {};
@@ -1113,7 +1162,7 @@
     if (state.group !== 'all' && ex.group !== state.group) return false;
     if (state.day !== 'all' && !(ex.days || []).some(x => x.d === state.day)) return false;
     if (state.q) {
-      const hay = (ex.name + ' ' + ex.kit + ' ' + ex.cue + ' ' + (ex.muscles || '') + ' ' + (ex.alts || []).map(a => a.name + ' ' + a.tag).join(' ') + ' ' + GROUPS.find(g => g.id === ex.group).name
+      const hay = (ex.name + ' ' + ex.kit + ' ' + ex.cue + ' ' + (ex.muscles || '') + ' ' + (ex.aka || '') + ' ' + (ex.alts || []).map(a => a.name + ' ' + a.tag).join(' ') + ' ' + GROUPS.find(g => g.id === ex.group).name
         + ' ' + (ex.ranking ? ex.ranking.list.map(i => i.n).join(' ') : '')).toLowerCase();
       if (!hay.includes(state.q)) return false;
     }
@@ -1134,10 +1183,11 @@
     const alts = (ex.alts || []).length
       ? `<div class="rounded-xl border border-red-200 bg-red-50 px-2.5 py-2 text-xs"><div class="text-[11px] font-bold uppercase tracking-wide text-red-700 mb-1">Alternatives — do the main one OR a swap</div><ul class="space-y-1">${ex.alts.map(altLine).join('')}</ul></div>` : '';
     const swap = ex.swap && !alts ? `<button class="swap-link" data-jump="${slug(ex.swap)}">↪ No-machine / easier swap: ${esc(ex.swap)}</button>` : '';
-    const isFocus = ex.group === 'focus';
+    const isFocus = ex.group === 'focus', isMind = ex.group === 'mind';
     const rank = isFocus ? FOCUS_ORDER.indexOf(ex.name) + 1 : 0;
     const tierTag = isFocus
       ? '<span class="tag t-req">🎯 Target muscle</span>'
+      : isMind ? '<span class="tag t-req">🧘 For the mind</span>'
       : `<span class="tag ${ex.tier === 'required' ? 't-req' : 't-good'}">${ex.tier === 'required' ? '★ Required' : 'Good to have'}</span>`;
     const muscles = ex.muscles ? `<p class="text-xs text-slate-700"><span class="font-semibold">Muscles:</span> ${esc(ex.muscles)}</p>` : '';
     const see = (ex.see || []).length
@@ -1145,13 +1195,13 @@
     const findUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.find || ex.name + ' exercise shorts');
     const vids = videosOf(ex);
     // Focus cards: a dedicated VIDEOS list (shows NA when empty). Other cards: single Watch button.
-    const videoBox = isFocus ? `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
+    const videoBox = isFocus || isMind ? `<div class="rounded-xl bg-slate-50 border border-slate-200 p-2.5">
         <div class="flex items-center justify-between gap-2 mb-1.5">
           <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Videos (${vids.length})</span>
           <a class="swap-link" href="${findUrl}" target="_blank" rel="noopener noreferrer">🔍 Find more ↗</a>
         </div>
         ${vids.length
-          ? `<div class="flex flex-col gap-1.5">${vids.map(v => `<button class="play-btn w-full" style="justify-content:flex-start" data-vurl="${esc(v.url)}" data-vtitle="${esc(ex.name + ' — ' + v.title)}">${PLAY} <span class="truncate">${esc(v.title)}</span>${v.by ? `<span class="ml-auto pl-2 text-[10px] font-medium opacity-70 truncate">${esc(v.by)}</span>` : ''}</button>`).join('')}</div>`
+          ? `<div class="flex flex-col gap-1.5">${vids.map(v => `<button class="play-btn w-full" style="justify-content:flex-start" data-vurl="${esc(v.url)}" data-vtitle="${esc(ex.name + ' — ' + v.title)}">${PLAY} <span class="${isMind ? 'text-left' : 'truncate'}">${esc(v.title)}${isMind ? `<span class="block text-[10px] font-medium opacity-80">${esc(v.by)}</span>` : ''}</span>${v.by && !isMind ? `<span class="ml-auto pl-2 text-[10px] font-medium opacity-70 truncate">${esc(v.by)}</span>` : ''}</button>`).join('')}</div>`
           : '<p class="text-xs font-semibold text-slate-400">NA — no video added yet</p>'}
       </div>` : '';
     // Tier-list video summary (muscle-focus cards only): ranked list, one-line verdicts, and how it fits our plan.
@@ -1176,7 +1226,7 @@
       ? `<button class="play-btn" data-play="${esc(ex.name)}">${PLAY} ${/\/shorts\//.test(ex.video) ? 'Watch short' : 'Watch video'}</button>`
       : `<a class="play-btn" href="${findUrl}" target="_blank" rel="noopener noreferrer">🔍 Find a video</a>`;
     const search = ex.video ? `<a class="yt-search" href="${ytUrl(ex.name)}" ${ytAttrs} title="Search YouTube for ${esc(ex.name)}">🔍 Search YouTube ↗</a>` : '';
-    const footer = isFocus ? '' : `<div class="mt-auto pt-1 flex items-center flex-wrap gap-x-3 gap-y-1.5">
+    const footer = isFocus || isMind ? '' : `<div class="mt-auto pt-1 flex items-center flex-wrap gap-x-3 gap-y-1.5">
         ${action}
         ${search}
         ${ex.by ? `<span class="text-[10px] text-slate-400 truncate ml-auto">${esc(ex.by)}</span>` : ''}
@@ -1188,12 +1238,13 @@
       </div>
       <div class="flex flex-wrap gap-1.5">
         ${ex.region ? `<span class="tag t-either">${esc(ex.region)}</span>` : ''}
-        <span class="tag t-${ex.diff}">${DIFF_LABEL[ex.diff]}</span>
-        <span class="tag t-${ex.equip}">${EQUIP_LABEL[ex.equip]}</span>
+        ${isMind ? `<span class="tag t-either">${esc(ex.dose)}</span><span class="tag t-day">${esc(ex.when)}</span>` : `<span class="tag t-${ex.diff}">${DIFF_LABEL[ex.diff]}</span>
+        <span class="tag t-${ex.equip}">${EQUIP_LABEL[ex.equip]}</span>`}
         ${dayTags}
         ${rankTags}
       </div>
       <p class="text-xs text-slate-500"><span class="font-semibold text-slate-600">Kit:</span> ${esc(ex.kit)}</p>
+      ${ex.aka ? `<p class="text-xs text-slate-700"><span class="font-semibold">Also called:</span> ${esc(ex.aka)}</p>` : ''}
       ${muscles}
       <p class="text-xs text-slate-600 leading-relaxed">${esc(ex.cue)}</p>
       ${alts}
@@ -1216,7 +1267,7 @@
       shown += items.length;
       return `<section id="${g.id}">
         <div class="flex items-baseline gap-2 mb-2.5 px-1">
-          <h3 class="font-black text-lg text-slate-900">${g.id === 'focus' ? '' : i + '. '}${g.icon} ${g.name}</h3>
+          <h3 class="font-black text-lg text-slate-900">${g.id === 'focus' || g.id === 'mind' ? '' : i + '. '}${g.icon} ${g.name}</h3>
           <span class="text-xs text-slate-400">${items.length}${g.id === 'focus' ? ' muscles · ' + items.filter(x => videosOf(x).length).length + ' with video · ' + items.filter(x => !videosOf(x).length).length + ' NA' : ''}</span>
         </div>
         <p class="text-xs text-slate-500 mb-3 px-1">${g.why}</p>
@@ -1224,11 +1275,11 @@
       </section>`;
     }).join('');
     document.getElementById('empty').classList.toggle('hidden', shown > 0);
-    document.getElementById('count').textContent = `Showing ${shown} of ${LIBRARY.length} cards (${FOCUS_ORDER.length} muscles + ${LIBRARY.length - FOCUS_ORDER.length} exercises)`;
+    document.getElementById('count').textContent = `Showing ${shown} of ${LIBRARY.length} cards (${FOCUS_ORDER.length} muscles + ${LIBRARY.length - FOCUS_ORDER.length - MIND_N} exercises + ${MIND_N} for the mind)`;
   }
 
   function renderStatic() {
-    const n = f => LIBRARY.filter(e => e.group !== 'focus').filter(f).length; // real exercises only
+    const n = f => LIBRARY.filter(e => e.group !== 'focus' && e.group !== 'mind').filter(f).length; // real exercises only
     const nf = FOCUS_ORDER.length;
     document.getElementById('n-focus-a').textContent = nf;
     document.getElementById('n-focus-b').textContent = nf;
@@ -1381,7 +1432,13 @@
   })();
   renderStatic();
   render();
-  if (location.hash) setTimeout(() => { const el = document.querySelector(location.hash); if (el) el.scrollIntoView({ block: 'center' }); }, 50);
+  // Links to a card or section stop below the header and the filter bar
+  function setTop() {
+    const bar = document.getElementById('f-equip').parentElement;
+    document.documentElement.style.setProperty('--lib-top', (getComputedStyle(bar).position === 'sticky' ? 74 + bar.offsetHeight : 90) + 'px');
+  }
+  setTop(); window.addEventListener('resize', setTop); window.addEventListener('load', setTop);
+  if (location.hash) setTimeout(() => { const el = document.querySelector(location.hash); if (el) el.scrollIntoView({ block: 'start' }); }, 50);
   </script>
 </body>
 </html>
