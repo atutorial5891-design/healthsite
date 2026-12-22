@@ -1,0 +1,278 @@
+/* Day planner on the landing page: pick or search a day, muscle, exercise or stretch.
+   Data comes from plan-data.js, which build_data.py generates from the training guides. */
+(function () {
+  const root = document.getElementById('weekly-plan');
+  const P = window.WEEKLY_PLAN;
+  if (!root || !P) return;
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const DAYS = P.days.map(d => d.day);
+  const todayName = () => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date().getDay()];
+  const tomorrowName = () => DAYS[(DAYS.indexOf(todayName()) + 1) % 7];
+  const state = { days: [todayName()], view: 'all', hit: null, showing: true };
+
+  // ── search ──────────────────────────────────────────────────────────────
+  // Words people type → words used in the guides. Matching is by word start, so "calves" and "calf" need a pair.
+  const SAME = {
+    abs: ['abs', 'abdominals', 'core'], ab: ['abs', 'abdominals', 'core'], belly: ['abs', 'abdominals', 'core'], stomach: ['abs', 'abdominals'],
+    calves: ['calf', 'calves'], calf: ['calf', 'calves'], shoulders: ['shoulder', 'delts'], shoulder: ['shoulder', 'delts'],
+    delts: ['delts', 'shoulder'], tricep: ['triceps'], bicep: ['biceps'], thigh: ['quads', 'hamstrings', 'inner thighs'], thighs: ['quads', 'hamstrings', 'inner thighs'],
+    leg: ['leg', 'quads', 'glutes', 'hamstrings', 'calf', 'shins', 'inner thighs'], legs: ['leg', 'quads', 'glutes', 'hamstrings', 'calf', 'shins', 'inner thighs'],
+    back: ['back', 'lats', 'traps', 'erector'], lowerback: ['lower back', 'erector', 'ql'], upperback: ['middle back', 'middle and lower traps', 'lower traps'], feet: ['foot', 'feet', 'toe'], foot: ['foot', 'feet', 'toe'], toes: ['toe'],
+    knee: ['knee', 'quads'], knees: ['knee', 'quads'], hips: ['hip'], eye: ['eyes'], ear: ['ears'], groin: ['inner thighs', 'hip adduction'], butt: ['glutes'], glute: ['glutes'],
+    hand: ['finger', 'thumb', 'wrist', 'hand'], hands: ['finger', 'thumb', 'wrist', 'hand'], grip: ['grip', 'finger', 'thumb'],
+    fingers: ['finger'], wrists: ['wrist'], forearms: ['forearm', 'wrist', 'finger'], forearm: ['forearm', 'wrist', 'finger'], traps: ['trap'], trap: ['trap'],
+    lat: ['lats'], stretching: ['stretch'], stretches: ['stretch'], quad: ['quads'], hamstring: ['hamstrings'], shin: ['shins'], ankles: ['ankle'],
+    db: ['dumbbell'], pushup: ['push-up'], pullup: ['pull-up'], squat: ['squat', 'leg press'], squats: ['squat', 'leg press'],
+    arm: ['biceps', 'brachialis', 'brachioradialis', 'triceps'], arms: ['biceps', 'brachialis', 'brachioradialis', 'triceps'],
+    pec: ['pec-deck', 'chest'], pecs: ['chest'], adductor: ['inner thighs'], adductors: ['inner thighs'], abductor: ['side glutes'], abductors: ['side glutes'],
+    obliques: ['obliques', 'ql', 'side of the trunk'], oblique: ['obliques', 'ql', 'side of the trunk'], waist: ['obliques', 'ql', 'side of the trunk'],
+    posture: ['middle back', 'lower traps', 'middle and lower traps', 'deep neck flexors'], mobility: ['stretch'], spine: ['erector', 'lower back']
+  };
+  SAME.lowerbody = SAME.legs.concat('foot', 'hip');
+  SAME.upperbody = SAME.back.concat(SAME.arm, 'chest', 'delts', 'shoulder');
+  const singular = w => w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? [w.slice(0, -1)].concat(w.endsWith('es') ? w.slice(0, -2) : []) : [];
+  const forms = w => SAME[w] || [w, ...singular(w)];
+  const norm = s => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9/-]+/g, ' ').trim();
+  const has = (text, word) => (' ' + text).includes(' ' + word) || (' ' + text.replace(/-/g, ' ')).includes(' ' + word);
+
+  // Edit distance with swapped letters counted once, for typing slips ("tuesady", "puldown")
+  function dist(a, b) {
+    const d = [...Array(a.length + 1)].map((_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1]));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  function nearest(w, list) {
+    const max = w.length >= 7 ? 2 : w.length >= 4 ? 1 : 0;
+    let best = null, n = max + 1;
+    list.forEach(x => { if (Math.abs(x.length - w.length) <= max) { const k = dist(w, x); if (k < n) { n = k; best = x; } } });
+    return best;
+  }
+
+  // One entry per exercise and routine, with every day it falls on
+  const index = [];
+  const seen = {};
+  P.days.forEach(d => d.gym.concat(d.home).forEach(([k]) => {
+    P.blocks[k].items.forEach((it, i) => {
+      const id = P.blocks[k].title.replace(/, Session.*/, '') + '|' + it.name + '|' + it.dose;
+      if (!seen[id]) {
+        const b = P.blocks[k];
+        seen[id] = { it, block: b.title, name: norm(it.name), strong: norm(it.name + ' ' + it.muscles + ' ' + (b.kind === 'main' ? '' : b.title) + (b.kind === 'stretch' ? ' stretch' : '')), weak: norm(it.how + ' ' + (it.alt || []).join(' ')), at: [] };
+        index.push(seen[id]);
+      }
+      seen[id].at.push([d.day, k, i]);
+    });
+  }));
+
+  // Warm-up moves are not in the exercise tables, so they get their own small index
+  const warmIndex = [], warmSeen = {};
+  P.days.forEach(d => d.gym.forEach(([k]) => P.blocks[k].warm.forEach(([t, x]) => {
+    if (!warmSeen[t + x]) {
+      const bare = x.replace(/\(.*?\)/g, '');
+      const main = t ? t + ' ' + bare : bare.split(', ').filter((p, i) => !i || /^then/.test(p)).join(' ');
+      warmIndex.push(warmSeen[t + x] = { name: t || cap(bare.split(',')[0].trim()), text: x, find: norm(main.replace(/per \w+/g, '')), general: /^(General warm-up|Warm-up sets)/.test(t) || /^(One set of|Easy cycling)/.test(x), at: [] });
+    }
+    warmSeen[t + x].at.push([d.day, k, 'w']);
+  })));
+  const VOCAB = [...new Set(index.flatMap(e => e.strong.split(' ')).concat(Object.keys(SAME), warmIndex.flatMap(e => e.general ? [] : e.find.split(' '))))].filter(w => w.length > 3);
+
+  function dayOf(w) {
+    if (w === 'today' || w === 'tonight') return [todayName()];
+    if (w === 'tomorrow') return [tomorrowName()];
+    if (/^weekends?$/.test(w)) return ['Saturday', 'Sunday'];
+    if (w === 'tues' || w === 'thurs' || w === 'weds') return [DAYS.find(d => d.toLowerCase().startsWith(w.slice(0, 3)))];
+    const one = w.length > 6 ? w.replace(/s$/, '') : w, low = DAYS.map(d => d.toLowerCase());
+    if (one.length >= 3) {
+      const i = low.findIndex(d => d.startsWith(one));
+      if (i >= 0) return [DAYS[i]];
+    }
+    if (one.length < 5) return [];
+    const near = nearest(one, low.concat('tomorrow'));
+    return !near || near[0] !== one[0] ? [] : near === 'tomorrow' ? [tomorrowName()] : [DAYS[low.indexOf(near)]];
+  }
+  const FILLER = new Set('plan plans workout workouts exercise exercises day days for and the my on show list a of training gym at home what whats is are should i do to in every each all which when how me give with week weekly schedule routine routines session sessions it or need today tonight tomorrow please'.split(' '));
+
+  function parse(raw) {
+    const q = norm(raw).replace(/\b(lower|upper) (back|body)\b/g, '$1$2').replace(/\bwarm[ -]?ups?\b/g, 'warmup').replace(/\b(overhead|military) press\b|\bohp\b/, 'shoulder press').replace(/\brdl\b/, 'romanian deadlift').replace(/\btke\b/, 'terminal knee extension'), all = q.split(' ').filter(Boolean);
+    const days = [], words = [];
+    // "monday to friday", "mon-fri": every day in between
+    const span = q.match(/([a-z]+)(?:-| to | till | through )([a-z]+)/), ends = span ? [dayOf(span[1])[0], dayOf(span[2])[0]].map(d => DAYS.indexOf(d)) : [-1];
+    if (ends.every(i => i >= 0) && ends[0] < ends[1]) { days.push(...DAYS.slice(ends[0], ends[1] + 1)); all.splice(0, all.length, ...q.replace(span[0], '').split(' ').filter(Boolean)); }
+    all.forEach(w => {
+      const d = all.length === 1 && w.length === 2 ? DAYS.filter(x => x.toLowerCase().startsWith(w)) : dayOf(w);
+      if (d.length) days.push(...d); else if (!FILLER.has(w)) words.push(w);
+    });
+    // "leg day", "chest days", "rest day": the days with that name
+    if (!days.length && words.length && (all.includes('day') || all.includes('days') || words.join() === 'rest')) {
+      const named = P.days.filter(d => words.every(w => [w, ...singular(w)].some(x => has(norm(d.title), x)))).map(d => d.day);
+      if (named.length) return { days: named, words: [], work: all.includes('workout') };
+    }
+    return { days: DAYS.filter(d => days.includes(d)), words, work: /\bworkouts?\b/.test(q) };
+  }
+
+  function find(words, days) {
+    const on = l => !days.length ? l : l.map(e => ({ ...e, at: e.at.filter(a => days.includes(a[0])) })).filter(e => e.at.length);
+    const ok = (e, field, ws) => ws.every(w => forms(w).some(x => has(e[field], norm(x))));
+    const strong = ws => {
+      // Two or more words that all sit in an exercise name mean that exercise, not everything related
+      let h = ws.length > 1 ? index.filter(e => ws.every(w => (w === 'db' ? ['dumbbell'] : [w, ...singular(w)]).some(x => has(e.name, x)))) : [];
+      if (!h.length) h = index.filter(e => ok(e, 'strong', ws));
+      return h.sort((a, b) => ok(b, 'name', ws) - ok(a, 'name', ws));
+    };
+    const warmHits = ws => ws.includes('warmup') ? warmIndex.filter(e => ws.every(w => w === 'warmup' || has(e.find, w)))
+      : warmIndex.filter(e => !e.general && ws.every(w => [w, ...singular(w), ...(/^knees?$/.test(w) ? ['wall sit'] : [])].some(x => has(e.find, x))));
+    let hits = strong(words), warm = warmHits(words), answer = null, fixed = '';
+    if (!hits.length && !warm.length) {
+      answer = P.answers.find(a => words.some(w => a.words.includes(w)));
+      if (!answer) hits = index.filter(e => words.every(w => forms(w).some(x => has(e.strong + ' ' + e.weak, norm(x)))));
+    }
+    if (!hits.length && !warm.length && !answer) {
+      const ws = words.map(w => index.some(e => ok(e, 'strong', [w])) ? w : nearest(w, VOCAB) || w);
+      if (ws.join() !== words.join()) { hits = strong(ws); warm = warmHits(ws); if (hits.length || warm.length) fixed = ws.join(' '); }
+    }
+    return { hits: on(hits), warm: on(warm), answer, fixed, elsewhere: days.length > 0 && hits.length + warm.length > 0 };
+  }
+
+  // ── rendering ───────────────────────────────────────────────────────────
+  root.innerHTML = `
+    <div class="wp-head"><h2>Weekly training plan</h2>
+      <p>Master plan, updated ${esc(P.updated)} · <a href="docs/weeklyschedule/training-guide.html">Full schedule</a></p></div>
+    <div class="wp-search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="wp-q" type="search" autocomplete="off" aria-label="Search the weekly plan" placeholder="Search a day, muscle or exercise">
+    </div>
+    <div class="wp-days" role="group" aria-label="Choose a day"></div>
+    <p class="wp-sr" role="status"></p>
+    <div class="wp-out"></div>
+    <p class="wp-foot">Also walk briskly for 150 minutes a week, for example 25 minutes on six days. For chest pressure, unusual breathlessness or fainting, stop at once and call an ambulance.</p>`;
+  const $q = root.querySelector('#wp-q'), $days = root.querySelector('.wp-days'), $out = root.querySelector('.wp-out'), $say = root.querySelector('.wp-sr');
+  let sayTimer;
+  const say = t => { clearTimeout(sayTimer); sayTimer = setTimeout(() => { $say.textContent = t; }, 500); };
+
+  const isStretch = k => P.blocks[k].kind === 'stretch';
+  const shown = list => list.filter(([k]) => state.view === 'all' || (state.view === 'stretch') === isStretch(k));
+  const total = list => list.reduce((s, [, m]) => s + m, 0);
+
+  function drawDays() {
+    $days.innerHTML = P.days.map(d => `<button type="button" class="wp-day" data-day="${d.day}" aria-pressed="${state.showing && state.days.includes(d.day)}">
+      <b>${d.day.slice(0, 3)}${d.day === todayName() ? '<em>Today</em>' : ''}</b><span>${esc(d.day === 'Sunday' ? 'Rest' : d.title)}</span></button>`).join('');
+  }
+
+  function video(it, kind) {
+    if (it.video) return `<a href="${esc(it.video)}" target="_blank" rel="noopener">Watch demo video</a>`;
+    return `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(it.name + (kind === 'stretch' ? '' : ' exercise') + ' how to')}" target="_blank" rel="noopener">Find a video on YouTube</a>`;
+  }
+
+  function row(k, it, i) {
+    const b = P.blocks[k], hit = state.hit && state.hit[0] === k && state.hit[1] === i;
+    const alt = it.alt ? `<p><b>Instead:</b> ${esc(it.alt[0])}${it.alt[1] ? ' (' + esc(it.alt[1]) + ')' : ''}</p>` : '';
+    const face = !it.dose;
+    return `<details class="wp-ex${hit ? ' is-hit' : ''}"${hit || face ? ' open' : ''}><summary><span class="wp-n">${i + 1}</span>
+      <span class="wp-name">${esc(it.name)}${it.muscles ? `<small>${esc(it.muscles)}</small>` : ''}</span>
+      <span class="wp-dose">${esc(it.dose)}</span><span class="wp-rest">${it.rest ? esc(/^\d/.test(it.rest) ? 'Rest ' + it.rest : it.rest.replace(/^None; /, 'No rest; ')) : ''}</span></summary>
+      <div class="wp-more">${it.how ? `<p>${esc(cap(it.how))}.</p>` : ''}${alt}${face ? '' : `<p>${video(it, b.kind)}</p>`}</div></details>`;
+  }
+
+  function block([k, mins]) {
+    const b = P.blocks[k];
+    const warm = b.warm.length ? `<details class="wp-note${state.hit && state.hit[0] === k && state.hit[1] === 'w' ? ' is-hit" open' : '"'}><summary>Warm-up first</summary><ol>${b.warm.map(([t, x]) => `<li>${t ? `<b>${esc(t)}:</b> ` : ''}${esc(cap(x))}</li>`).join('')}</ol></details>` : '';
+    const order = b.order.length ? `<div class="wp-note"><b>Order:</b><ol>${b.order.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : '';
+    const tip = b.tip ? `<div class="wp-note"><b>First two weeks:</b> ${esc(b.tip)}</div>` : '';
+    return `<section class="wp-block${b.kind === 'stretch' ? ' is-stretch' : ''}"><div class="wp-bh"><h4>${esc(b.title)}<small>${b.kind === 'stretch' ? 'Stretch' : 'Workout'}</small></h4>
+      <span>${mins} min</span><a href="${esc(b.url)}" title="${esc(b.guide)}">Open guide</a></div>${tip}${warm}${order}${b.items.map((it, i) => row(k, it, i)).join('')}</section>`;
+  }
+
+  function place(label, list) {
+    const s = shown(list);
+    return s.length ? `<div class="wp-place">${label}<span>${total(s)} min</span></div>${s.map(block).join('')}` : '';
+  }
+
+  function drawDay() {
+    state.showing = true;
+    const views = [['all', 'Everything'], ['work', 'Workout'], ['stretch', 'Stretches']];
+    $out.innerHTML = P.days.filter(d => state.days.includes(d.day)).map((d, n) => {
+      const g = total(d.gym), h = total(d.home), body = place('At the gym, in this order', d.gym) + place('At home', d.home);
+      return `<div class="wp-bar"><div><h3>${d.day}: ${esc(d.title)}</h3><p>${g ? `${g} min at the gym, ${h} min at home` : `No gym, ${h} min at home`}. Tap an exercise for how to do it.</p></div>
+      ${n ? '' : `<div class="wp-view" role="group" aria-label="Show">${views.map(([v, t]) => `<button type="button" data-view="${v}" aria-pressed="${state.view === v}">${t}</button>`).join('')}</div>`}</div>${body}`;
+    }).join('');
+    say('Showing ' + state.days.join(' and '));
+  }
+
+  function drawResults(r, raw, days) {
+    state.showing = false;
+    const n = r.hits.length + r.warm.length;
+    if (r.answer && !n) {
+      $out.innerHTML = `<div class="wp-answer"><h4>${esc(r.answer.title)}</h4><p>${esc(cap(r.answer.text))}</p><p><a href="${esc(r.answer.url)}">Open in the weekly schedule</a></p></div>`;
+      say(r.answer.title);
+      return;
+    }
+    if (!n) {
+      $out.innerHTML = r.elsewhere
+        ? `<p class="wp-empty">Nothing for that on ${esc(days.join(' or '))}. Search without the day to see when you do it.</p>`
+        : `<p class="wp-empty">Nothing in the weekly plan matches “${esc(raw)}”. Try a day (Monday), a muscle (calves) or an exercise (row), or look in the <a href="library/">Exercise Library</a>.</p>`;
+      say('No matches');
+      return;
+    }
+    const go = at => `<div>${at.map(([d, k, i]) => `<button type="button" class="wp-go" data-go="${esc(d)}" data-k="${esc(k)}" data-i="${i}">${d}</button>`).join('')}</div>`;
+    const group = (t, l) => l.length ? `<h4>${t} (${l.length})</h4>` + l.map(e => `<div class="wp-hit"><div><b>${esc(e.it.name)}</b>${e.it.dose ? ' · ' + esc(e.it.dose) : ''}<small>${esc(e.block.replace(/, Session.*/, ''))}${e.it.muscles ? ' · ' + esc(e.it.muscles) : ''}</small></div>${go(e.at)}</div>`).join('') : '';
+    const warm = r.warm.length ? `<h4>In the warm-up (${r.warm.length})</h4>` + r.warm.map(e => `<div class="wp-hit"><div><b>${esc(e.name)}</b><small>${esc(cap(e.text))}</small></div>${go(e.at)}</div>`).join('') : '';
+    const st = e => P.blocks[e.at[0][1]].kind === 'stretch';
+    $out.innerHTML = `<div class="wp-res">${r.fixed ? `<p>Showing results for “${esc(r.fixed.replace(/(lower|upper)(back|body)/g, '$1 $2'))}”.</p>` : ''}${group('Workout', r.hits.filter(e => !st(e)))}${group('Stretches', r.hits.filter(st))}${warm}</div>`;
+    say(n + (n === 1 ? ' match' : ' matches'));
+  }
+
+  function draw() {
+    const raw = $q.value.trim();
+    if (norm(raw)) {
+      const { days, words, work } = parse(raw);
+      const onlyStretch = words.length && words.every(w => /^stretch(es|ing)?$/.test(w));
+      if ((days.length && (!words.length || onlyStretch)) || (!words.length && !days.length)) {
+        state.days = days.length ? days : [todayName()];
+        state.view = onlyStretch ? 'stretch' : work ? 'work' : 'all'; state.hit = null; drawDay();
+      } else drawResults(find(words, days), raw, days);
+    } else drawDay();
+    drawDays();
+  }
+
+  function open(day, hit) {
+    $q.value = ''; state.days = [day]; state.view = 'all'; state.hit = hit || null; draw();
+    const el = $out.querySelector('.is-hit');
+    if (el) el.scrollIntoView({ block: 'center' });
+  }
+
+  $q.addEventListener('input', () => { state.view = 'all'; state.hit = null; draw(); });
+  // A page left open overnight moves on to the new day
+  let lastToday = todayName();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || todayName() === lastToday) return;
+    const follow = !$q.value && state.days.join() === lastToday;
+    lastToday = todayName();
+    if (follow) open(lastToday); else drawDays();
+  });
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.day) { open(b.dataset.day); root.querySelector(`[data-day="${b.dataset.day}"]`).focus(); }
+    else if (b.dataset.view) { state.view = b.dataset.view; state.hit = null; drawDay(); root.querySelector(`[data-view="${state.view}"]`).focus(); }
+    else if (b.dataset.go) open(b.dataset.go, [b.dataset.k, b.dataset.i === 'w' ? 'w' : +b.dataset.i]);
+  });
+
+  // Links such as index.html#plan-friday open that day; any plan link also switches back to the Exercise tab.
+  function fromHash() {
+    const m = location.hash.match(/^#(?:weekly-plan|plan-([a-z]+))$/i);
+    if (!m) return;
+    const tab = document.querySelector('#tab-bar [onclick*="exercise"]');
+    if (tab && window.showTab) window.showTab('exercise', tab);
+    const day = m[1] && dayOf(m[1].toLowerCase())[0];
+    if (day) open(day);
+    root.scrollIntoView();
+  }
+  window.addEventListener('hashchange', fromHash);
+  draw();
+  fromHash();
+})();

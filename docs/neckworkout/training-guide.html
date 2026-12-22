@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Neck training guide — Manas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#059669; --accent-soft:#ecfdf5; --head:#f1f5f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.6; }
+  .top { background:#0f172a; color:#fff; padding:28px 16px 24px; }
+  .top .wrap { max-width:1080px; margin:0 auto; }
+  .top a { color:#a7f3d0; text-decoration:none; font-size:.8rem; font-weight:600; }
+  .top a:hover { color:#fff; }
+  .top-nav { display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:center; margin:0 0 .35rem; }
+  .top-nav .sep { color:#475569; }
+  .top-dd { position:relative; }
+  .top-dd > summary {
+    list-style:none; cursor:pointer; color:#a7f3d0; font-size:.8rem; font-weight:600;
+  }
+  .top-dd > summary::-webkit-details-marker { display:none; }
+  .top-dd > summary::after { content:" ▾"; opacity:.7; font-size:.7rem; }
+  .top-dd > summary:hover { color:#fff; }
+  .top-dd.is-active > summary { color:#fff; }
+  .top-dd-menu {
+    position:absolute; top:calc(100% + 6px); left:0; z-index:40;
+    min-width:11rem; padding:.35rem; background:#1e293b; border:1px solid #475569;
+    border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  .top-dd-menu a { display:block; padding:.4rem .65rem; border-radius:6px; }
+  .top-dd-menu a:hover { background:#334155; color:#fff; }
+  .top-dd-menu a[aria-current="page"] { background:#059669; color:#fff; }
+  .top h1 { border-top:none; padding-top:0; margin:.5rem 0 .25rem; font-size:1.9rem; font-weight:900; letter-spacing:-.02em; }
+  .top .sub { color:#cbd5e1; margin:0; }
+  .top .date { color:#94a3b8; font-size:.8rem; margin-top:.5rem; }
+  .layout { max-width:1080px; margin:0 auto; padding:20px 16px 60px; display:grid; grid-template-columns:240px minmax(0,1fr); gap:28px; }
+  nav#TOC { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto; font-size:.8rem; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  nav#TOC ul { list-style:none; margin:0; padding-left:0; }
+  nav#TOC ul ul { padding-left:12px; display:none; }
+  nav#TOC a { color:var(--muted); text-decoration:none; display:block; padding:3px 0; }
+  nav#TOC a:hover { color:var(--accent); }
+  main { min-width:0; }
+  h1 { font-size:1.45rem; font-weight:800; margin:2.2rem 0 .8rem; padding-top:.6rem; border-top:2px solid var(--line); letter-spacing:-.01em; }
+  main > h1:first-of-type { border-top:none; margin-top:0; }
+  h2 { font-size:1.12rem; font-weight:700; margin:1.6rem 0 .6rem; }
+  a { color:#047857; }
+  blockquote { margin:1rem 0; padding:.9rem 1.1rem; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:10px; }
+  blockquote p { margin:.3rem 0; }
+  .tbl { overflow-x:auto; margin:1rem 0 1.4rem; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  table { border-collapse:collapse; width:100%; font-size:.8rem; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+  th { background:var(--head); font-weight:700; white-space:nowrap; position:sticky; top:0; }
+  tr:last-child td { border-bottom:none; }
+  td strong { color:#065f46; }
+  code { background:var(--head); padding:1px 5px; border-radius:4px; }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav#TOC { position:static; max-height:none; } }
+  @media print { nav#TOC, .top a { display:none; } .layout { display:block; } }
+</style>
+<style>nav#TOC ul ul { display:block; } td { min-width:3.2rem; } td:first-child:has(+ td + td + td + td) { min-width:0; width:2rem; } td:nth-child(2) { min-width:11rem; } td:first-child:not(:has(+ td + td + td + td)) { min-width:8rem; }</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="top-nav">
+    <a href="../../index.html">← Health site home</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a href="../../index.html#weekly-plan">Weekly plan</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Library</summary>
+      <div class="top-dd-menu">
+        <a href="../../library/">Exercise Library</a>
+        <a href="../muscle-targets/">Muscle Targets</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Encyclopedia</summary>
+      <div class="top-dd-menu">
+        <a href="../legworkout/">Leg Encyclopedia</a>
+        <a href="../chestworkout/">Chest Encyclopedia</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd is-active">
+      <summary>Training guides</summary>
+      <div class="top-dd-menu">
+        <a href="../weeklyschedule/training-guide.html">Weekly schedule (master)</a>
+        <a href="../backworkout/training-guide.html">Back</a>
+        <a href="../chestworkout/training-guide.html">Chest and triceps</a>
+        <a href="../forearmworkout/training-guide.html">Forearm and finger</a>
+        <a href="../neckworkout/training-guide.html" aria-current="page">Neck</a>
+        <a href="../shoulderworkout/training-guide.html">Shoulder</a>
+      </div>
+    </details>
+  </div>
+  <h1>Neck training guide</h1>
+  <p class="date">Dec 22, 2026 · Markdown version: <a href="training-guide.md">training-guide.md</a> · <a href="https://claude.ai/artifact/BKB1cSm7WWgNS449dWGog8">Editable original in Claude Docs</a></p>
+</div></header>
+<div class="layout">
+<nav id="TOC"><ul>
+<li><a href="#muscles-to-train" id="toc-muscles-to-train">Muscles to
+train</a></li>
+<li><a href="#weekly-plan" id="toc-weekly-plan">Weekly plan</a>
+<ul>
+<li><a href="#strength-routine" id="toc-strength-routine">Strength
+routine</a></li>
+<li><a href="#stretch-routine" id="toc-stretch-routine">Stretch
+routine</a></li>
+</ul></li>
+<li><a href="#how-to-run-it" id="toc-how-to-run-it">How to run
+it</a></li>
+<li><a href="#progression" id="toc-progression">Progression</a></li>
+<li><a href="#when-to-stop" id="toc-when-to-stop">When to stop</a></li>
+<li><a href="#what-to-expect" id="toc-what-to-expect">What to
+expect</a></li>
+</ul></nav>
+<main>
+<p>Train your neck with one short strength routine a week and a stretch routine on most days. Besides a bench, a post and your own hands, you need your light resistance band, a towel and a tennis ball. The strength routine takes about 12 minutes and the stretches about 5.</p>
+<h1 id="muscles-to-train">Muscles to train</h1>
+<p>Your back plan already strengthens the upper traps, rear delts and rotator cuff. This guide adds the neck muscles it misses; the upper traps are only stretched here.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 22%" />
+<col style="width: 30%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Muscle</th>
+<th>Where</th>
+<th>Why it matters</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Deep neck flexors (longus colli, longus capitis)</td>
+<td>Front of the neck, deep against the spine</td>
+<td>Hold the head over the shoulders; often weaker in people with neck pain</td>
+<td>Chin-tuck head lift, seated chin tuck</td>
+</tr>
+<tr class="even">
+<td>Sternocleidomastoid (SCM)</td>
+<td>From behind the ear down to the breastbone and collarbone</td>
+<td>Bends and turns the head; the main muscle you can see at the front of the neck</td>
+<td>Chin-tuck head lift, hand-resisted side hold, hand-resisted turn hold</td>
+</tr>
+<tr class="odd">
+<td>Scalenes</td>
+<td>Side of the neck, down to the top two ribs</td>
+<td>Bend the neck sideways; keep the head steady when you carry a load on one side</td>
+<td>Hand-resisted side hold, upper trap stretch</td>
+</tr>
+<tr class="even">
+<td>Neck extensors (splenius, semispinalis)</td>
+<td>Back of the neck, from the skull to the upper back</td>
+<td>Hold the head up when you look down at a phone or screen</td>
+<td>Band neck extension, hand-resisted turn hold, tennis-ball skull-base release</td>
+</tr>
+<tr class="odd">
+<td>Suboccipitals</td>
+<td>Just under the back of the skull</td>
+<td>Control small nods and turns; often tight after long screen time</td>
+<td>Tennis-ball skull-base release, seated chin tuck</td>
+</tr>
+<tr class="even">
+<td>Levator scapulae</td>
+<td>From the side of the upper neck to the top inner corner of the shoulder blade</td>
+<td>Lifts the shoulder blade; a common place for stiffness after desk work</td>
+<td>Levator scapulae stretch</td>
+</tr>
+</tbody>
+</table>
+<h1 id="weekly-plan">Weekly plan</h1>
+<p>This guide is part of your <a href="../weeklyschedule/training-guide.html">Weekly training schedule</a>, the master plan for what to do on each day.</p>
+<p>Do the strength routine once a week, at the end of chest Session A on Tuesday. The chest session takes about 45 minutes, so the neck work brings it to just under 60, or just over with the forearm stretches. Chest Session A barely works the neck, so it is still fresh. Friday is already full, so do no neck work in that session.</p>
+<p>If you miss Tuesday, or it runs too long, do the strength routine at the end of Thursday’s back session instead. Don’t do two in one week to catch up. Do the stretch routine on five days a week (every day except Wednesday and Saturday), at home or during a work break, so it adds nothing to your gym time.</p>
+<h2 id="strength-routine">Strength routine</h2>
+<p>Do all four exercises every week, in this order. For the first two weeks, do each pair only once:</p>
+<ol type="1">
+<li>Do exercise 1, then go straight to exercise 2. Rest 45 s. Do 1 and 2 once more.</li>
+<li>Do exercise 3, then go straight to exercise 4. Rest 45 s. Do 3 and 4 once more.</li>
+</ol>
+<p>The Alternative column is a swap, not an extra: use it only in place of an exercise when you don’t have its equipment or it hurts a joint.</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 31%" />
+<col style="width: 13%" />
+<col style="width: 8%" />
+<col style="width: 10%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Exercise</th>
+<th>Muscles</th>
+<th>Sets × reps</th>
+<th>Rest</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Chin-tuck head lift (lie face up on a flat bench, head resting on it; tuck the chin slightly, then lift the head about 2 cm and hold with the chin still tucked)</td>
+<td>Deep neck flexors, SCM</td>
+<td>2 × 6–10, 5 s hold each</td>
+<td>None; go straight to 2</td>
+<td>Hand-resisted front hold (sit tall, palm on your forehead; press the head into the hand without letting it move; 2 × 3–5, 5 s hold each)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Band neck extension (light resistance band looped round a post at head height; face the post with the band round the back of your head over a folded towel; keep both hands on the band beside your temples so it can’t slip; start with the chin slightly down and draw the head back until your eyes are level)</td>
+<td>Neck extensors</td>
+<td>2 × 12–15</td>
+<td>45 s, then repeat 1 and 2</td>
+<td>Towel neck hold (use this if the band is too short; towel round the back of the head, one end in each hand; pull forward and press the head back without letting it move; 2 × 3–5, 5 s hold each)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Hand-resisted side hold (sit tall, right palm on the right side of the head above the ear; press the head sideways into the hand without letting it move; then swap sides)</td>
+<td>Scalenes, SCM</td>
+<td>2 × 3–5 per side, 5 s hold each</td>
+<td>None; go straight to 4</td>
+<td>Band side hold (light resistance band looped round a post at head height; stand side-on with the band round your head above the ears, over a folded towel; keep one hand on the band so it can’t slip; step away and keep the head upright; 2 × 15–20 s per side)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Hand-resisted turn hold (sit tall, right palm on the right side of the forehead; try to turn the head to the right against the hand without letting it move; then swap sides)</td>
+<td>SCM, neck extensors</td>
+<td>2 × 3–5 per side, 5 s hold each</td>
+<td>45 s, then repeat 3 and 4</td>
+<td>Post turn hold (stand with a post beside your forehead and a folded towel between them; try to turn the head into the post; same sets and holds)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-routine">Stretch routine</h2>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 38%" />
+<col style="width: 18%" />
+<col style="width: 7%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Stretch</th>
+<th>Muscles</th>
+<th>Sets × hold</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Tennis-ball skull-base release (lie face up with the ball just under the back of the skull, to one side of the spine; let the head rest on it and nod slowly)</td>
+<td>Suboccipitals, neck extensors</td>
+<td>1 × 30 s per side</td>
+<td>Fingertip massage (small circles on the same spot; use this at work)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Upper trap stretch (sit tall and hold the seat with one hand; tilt the head away from that hand, ear towards the shoulder)</td>
+<td>Upper traps, scalenes</td>
+<td>1 × 30 s per side</td>
+<td>Standing version (hold a light dumbbell at your side and tilt the head away from it)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Levator scapulae stretch (sit tall and hold the seat with one hand; turn the head about 45° away from that hand, then look down towards the armpit on the side you turned to)</td>
+<td>Levator scapulae</td>
+<td>1 × 30 s per side</td>
+<td>Tennis-ball wall press (ball between a wall and the top inner corner of the shoulder blade; lean in gently)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Seated chin tuck (sit tall, eyes level; draw the head straight back as if making a double chin)</td>
+<td>Deep neck flexors, suboccipitals</td>
+<td>1 × 10, 3 s hold each</td>
+<td>Wall chin tuck (stand with your back to a wall and a folded towel behind the head; press the head back lightly)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="how-to-run-it">How to run it</h1>
+<p>Work the front and back of the neck first, then the sides and the turns; keep the stretches for home.</p>
+<ol type="1">
+<li><strong>General warm-up:</strong> none needed at the end of a chest or back session; on its own, do 3–5 min of brisk walking or cross-trainer first.</li>
+<li><strong>Neck activation:</strong> 5 slow nods, then 5 slow head turns and 5 ear-to-shoulder tilts per side. Skip full head circles.</li>
+<li><strong>Warm-up sets:</strong> one light set of 8 band neck extensions, standing closer to the post so the band pulls less. With the towel version, do 2 gentle holds instead.</li>
+<li><strong>Working sets:</strong> the two pairs in the strength routine table, in order. Use a bench close to the post so you can go straight from 1 to 2. Keep breathing during every hold.</li>
+<li><strong>Release and stretch:</strong> at home, the tennis-ball release, then the stretches in table order.</li>
+</ol>
+<h1 id="progression">Progression</h1>
+<p>Neck muscles are small and strain easily, so add reps and hold time first and resistance only rarely.</p>
+<ol type="1">
+<li><strong>Choose the resistance:</strong> end each set with 1–2 reps still in reserve. Never train to failure. For the band, start at a distance where 12 slow reps feel easy. For the first two weeks, do one set of each exercise at the bottom of the rep range, and press at about half your full effort in the hand-resisted holds. After that, build up to a firm press, never your maximum.</li>
+<li><strong>Band neck extension:</strong> once both sets reach 15 reps, stand half a step further from the post and drop back to 12.</li>
+<li><strong>Chin-tuck head lift:</strong> once 2 × 10 is easy, drop back to 6 reps and make each hold 1–2 s longer, up to 2 × 6 holds of 10 s. Stop there; no added weight is needed.</li>
+<li><strong>Side and turn holds:</strong> once 2 × 5 per side is easy, drop back to 3 and make each hold longer, up to 10 s, then press a little harder. Fewer, longer holds keep the routine under 15 minutes. The head should never move. Move up the front hold and towel hold in the Alternative column the same way.</li>
+<li><strong>Stretches:</strong> hold each one a little longer over time, up to 45 s; never pull the head with your hand. You should feel a gentle pull, not pain. Keep the tennis ball off the spine itself, and never press it into the front or side of the neck.</li>
+<li><strong>Easy week:</strong> take it in the same week as your back and chest plans’ easy week, with one set of each exercise.</li>
+<li><strong>Log every session:</strong> write down the reps, hold times and your distance from the post so you know when to move up.</li>
+</ol>
+<h1 id="when-to-stop">When to stop</h1>
+<p>Mild neck soreness for 1–2 days after the strength routine is normal. Stop and see a doctor or physiotherapist if you get any of these:</p>
+<ul>
+<li>Sharp pain in the neck during an exercise or stretch</li>
+<li>Pain that shoots into the shoulder blade or down an arm</li>
+<li>Numbness, tingling or weakness in an arm or hand</li>
+<li>Dizziness or a headache that comes on with the exercises</li>
+<li>Neck pain or stiffness that gets worse over several sessions instead of easing</li>
+<li>Clumsy hands, unsteady walking, or an electric-shock feeling down the back or limbs when you bend the neck: see a doctor promptly, even without pain</li>
+<li>Sudden severe neck pain or headache unlike any you have had, fainting, a drooping face or eyelid, weakness on one side, or trouble with vision, speech, swallowing or balance: stop at once and get urgent medical help</li>
+<li>Chest pressure, unusual breathlessness, or loss of bladder or bowel control: stop at once and get urgent medical help</li>
+</ul>
+<p>If you already have a neck problem (such as a disc problem, a recent or old whiplash injury, or past neck surgery), rheumatoid arthritis, or high blood pressure that isn’t under control, get it assessed before you start the strength routine.</p>
+<h1 id="what-to-expect">What to expect</h1>
+<p>With the strength routine once a week and the stretches on most days, most people see these changes:</p>
+<ul>
+<li><strong>Weeks 4–8:</strong> the holds feel steady and controlled; the neck feels looser after desk work.</li>
+<li><strong>Weeks 8–12:</strong> a little stronger, as gains come slowly at once a week; the neck tires less when you look down at a phone or screen.</li>
+<li><strong>Months 3–6:</strong> a stronger, steadier neck that holds the head up comfortably all day; expect strength and comfort more than a thicker neck.</li>
+</ul>
+</main>
+</div>
+<script>
+  document.querySelectorAll('main table').forEach(t=>{const w=document.createElement('div');w.className='tbl';t.parentNode.insertBefore(w,t);w.appendChild(t);});
+</script>
+</body>
+</html>

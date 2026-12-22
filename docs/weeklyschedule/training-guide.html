@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Weekly training schedule — Manas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#059669; --accent-soft:#ecfdf5; --head:#f1f5f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.6; }
+  .top { background:#0f172a; color:#fff; padding:28px 16px 24px; }
+  .top .wrap { max-width:1080px; margin:0 auto; }
+  .top a { color:#a7f3d0; text-decoration:none; font-size:.8rem; font-weight:600; }
+  .top a:hover { color:#fff; }
+  .top-nav { display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:center; margin:0 0 .35rem; }
+  .top-nav .sep { color:#475569; }
+  .top-dd { position:relative; }
+  .top-dd > summary {
+    list-style:none; cursor:pointer; color:#a7f3d0; font-size:.8rem; font-weight:600;
+  }
+  .top-dd > summary::-webkit-details-marker { display:none; }
+  .top-dd > summary::after { content:" ▾"; opacity:.7; font-size:.7rem; }
+  .top-dd > summary:hover { color:#fff; }
+  .top-dd.is-active > summary { color:#fff; }
+  .top-dd-menu {
+    position:absolute; top:calc(100% + 6px); left:0; z-index:40;
+    min-width:11rem; padding:.35rem; background:#1e293b; border:1px solid #475569;
+    border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  .top-dd-menu a { display:block; padding:.4rem .65rem; border-radius:6px; }
+  .top-dd-menu a:hover { background:#334155; color:#fff; }
+  .top-dd-menu a[aria-current="page"] { background:#059669; color:#fff; }
+  .top h1 { border-top:none; padding-top:0; margin:.5rem 0 .25rem; font-size:1.9rem; font-weight:900; letter-spacing:-.02em; }
+  .top .sub { color:#cbd5e1; margin:0; }
+  .top .date { color:#94a3b8; font-size:.8rem; margin-top:.5rem; }
+  .layout { max-width:1080px; margin:0 auto; padding:20px 16px 60px; display:grid; grid-template-columns:240px minmax(0,1fr); gap:28px; }
+  nav#TOC { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto; font-size:.8rem; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  nav#TOC ul { list-style:none; margin:0; padding-left:0; }
+  nav#TOC ul ul { padding-left:12px; display:none; }
+  nav#TOC a { color:var(--muted); text-decoration:none; display:block; padding:3px 0; }
+  nav#TOC a:hover { color:var(--accent); }
+  main { min-width:0; }
+  h1 { font-size:1.45rem; font-weight:800; margin:2.2rem 0 .8rem; padding-top:.6rem; border-top:2px solid var(--line); letter-spacing:-.01em; }
+  main > h1:first-of-type { border-top:none; margin-top:0; }
+  h2 { font-size:1.12rem; font-weight:700; margin:1.6rem 0 .6rem; }
+  a { color:#047857; }
+  blockquote { margin:1rem 0; padding:.9rem 1.1rem; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:10px; }
+  blockquote p { margin:.3rem 0; }
+  .tbl { overflow-x:auto; margin:1rem 0 1.4rem; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  table { border-collapse:collapse; width:100%; font-size:.8rem; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+  th { background:var(--head); font-weight:700; white-space:nowrap; position:sticky; top:0; }
+  tr:last-child td { border-bottom:none; }
+  td strong { color:#065f46; }
+  code { background:var(--head); padding:1px 5px; border-radius:4px; }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav#TOC { position:static; max-height:none; } }
+  @media print { nav#TOC, .top a { display:none; } .layout { display:block; } }
+</style>
+<style>nav#TOC ul ul { display:block; } td { min-width:3.2rem; } td:first-child:has(+ td + td + td + td) { min-width:0; width:2rem; } td:nth-child(2) { min-width:11rem; } td:first-child:not(:has(+ td + td + td + td)) { min-width:8rem; }</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="top-nav">
+    <a href="../../index.html">← Health site home</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a href="../../index.html#weekly-plan">Weekly plan</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Library</summary>
+      <div class="top-dd-menu">
+        <a href="../../library/">Exercise Library</a>
+        <a href="../muscle-targets/">Muscle Targets</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Encyclopedia</summary>
+      <div class="top-dd-menu">
+        <a href="../legworkout/">Leg Encyclopedia</a>
+        <a href="../chestworkout/">Chest Encyclopedia</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd is-active">
+      <summary>Training guides</summary>
+      <div class="top-dd-menu">
+        <a href="../weeklyschedule/training-guide.html" aria-current="page">Weekly schedule (master)</a>
+        <a href="../backworkout/training-guide.html">Back</a>
+        <a href="../chestworkout/training-guide.html">Chest and triceps</a>
+        <a href="../forearmworkout/training-guide.html">Forearm and finger</a>
+        <a href="../neckworkout/training-guide.html">Neck</a>
+        <a href="../shoulderworkout/training-guide.html">Shoulder</a>
+      </div>
+    </details>
+  </div>
+  <h1>Weekly training schedule</h1>
+  <p class="sub">Master plan: days, order and times · <a href="../../index.html#weekly-plan">Search it by day on the dashboard</a></p>
+  <p class="date">Dec 22, 2026 · Markdown version: <a href="training-guide.md">training-guide.md</a> · <a href="https://claude.ai/artifact/2gYsH4pyLVLKwcznqApPT9">Editable original in Claude Docs</a></p>
+</div></header>
+<div class="layout">
+<nav id="TOC"><ul>
+<li><a href="#week-at-a-glance" id="toc-week-at-a-glance">Week at a glance</a></li>
+<li><a href="#how-many-times-a-week" id="toc-how-many-times-a-week">How many times a week</a></li>
+<li><a href="#leg-days" id="toc-leg-days">Leg days</a>
+<ul>
+<li><a href="#legs-a-wednesday" id="toc-legs-a-wednesday">Legs A (Wednesday)</a></li>
+<li><a href="#legs-b-saturday" id="toc-legs-b-saturday">Legs B (Saturday)</a></li>
+</ul></li>
+<li><a href="#small-routines" id="toc-small-routines">Small routines</a>
+<ul>
+<li><a href="#core-hip-flexors-foot-and-ankle" id="toc-core-hip-flexors-foot-and-ankle">Core, hip flexors, foot and ankle</a></li>
+<li><a href="#face" id="toc-face">Face</a></li>
+</ul></li>
+<li><a href="#stretches" id="toc-stretches">Stretches</a>
+<ul>
+<li><a href="#leg-and-hip-stretches-10-min-wednesday-and-saturday" id="toc-leg-and-hip-stretches-10-min-wednesday-and-saturday">Leg and hip stretches (10 min, Wednesday and Saturday)</a></li>
+<li><a href="#back-and-arm-stretches-5-min-monday-and-thursday" id="toc-back-and-arm-stretches-5-min-monday-and-thursday">Back and arm stretches (5 min, Monday and Thursday)</a></li>
+<li><a href="#full-body-check" id="toc-full-body-check">Full-body check</a></li>
+</ul></li>
+<li><a href="#making-it-work" id="toc-making-it-work">Making it work</a></li>
+<li><a href="#when-to-cut-back" id="toc-when-to-cut-back">When to cut back</a></li>
+</ul></nav>
+<main>
+<p>Train six days and rest on Sunday. Each main muscle group is trained twice a week and each small strength routine once or twice. Gym sessions take about 60–70 minutes; if one is heading past 75, do its stretches at home.</p>
+<p>This is the master plan. It sets the days, order and times, and your five training guides hold the exercises. If another plan or page ever disagrees, follow this one.</p>
+<h1 id="week-at-a-glance">Week at a glance</h1>
+<p>Do the gym work in the order shown. Numbers in brackets are minutes, including warm-up and rest.</p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 40%" />
+<col style="width: 9%" />
+<col style="width: 29%" />
+<col style="width: 11%" />
+</colgroup>
+<thead>
+<tr>
+<th>Day</th>
+<th>At the gym, in this order</th>
+<th>Gym total</th>
+<th>At home</th>
+<th>Home total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monday</td>
+<td>Back and biceps, Session A (50), core (5), forearm stretches (6)</td>
+<td>61 min</td>
+<td>Neck stretches (5), back and arm stretches (5)</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Tuesday</td>
+<td>Chest and triceps, Session A (45), neck strength (12), forearm stretches (6)</td>
+<td>63 min</td>
+<td>Neck stretches (5)</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>Wednesday</td>
+<td>Legs A with knee work (50), hip flexors (3), foot and ankle (8), leg and hip stretches (10)</td>
+<td>71 min</td>
+<td>Shoulder stretches (5), face (5)</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Thursday</td>
+<td>Back and biceps, Session B (50), core (5), forearm stretches (6)</td>
+<td>61 min</td>
+<td>Neck stretches (5), back and arm stretches (5)</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>Friday</td>
+<td>Chest and triceps, Session B (45), forearm and finger strength (15), forearm stretches (6)</td>
+<td>66 min</td>
+<td>Neck stretches (5)</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>Saturday</td>
+<td>Legs B with knee work (45), shoulder strength (16), leg and hip stretches (10)</td>
+<td>71 min</td>
+<td>Shoulder stretches (5)</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>Sunday</td>
+<td>Rest from the gym</td>
+<td>0 min</td>
+<td>Shoulder stretches (5), neck stretches (5), foot and ankle (5), face (5)</td>
+<td>20 min</td>
+</tr>
+</tbody>
+</table>
+<p>The week adds up to about 6½ hours at the gym and 1 hour at home. On top of that, walk briskly for 150 minutes a week, for example 25 minutes on six days. If that is new to you, start with 10 minutes a day. Easy cycling or running counts too; if you run, avoid leg days and the day before them. Shoulder strength takes 16 minutes instead of 20 here, because the leg session has already warmed you up.</p>
+<h1 id="how-many-times-a-week">How many times a week</h1>
+<p>Muscles need about two days before you train them hard again, so each main group gets at least two days off between sessions. Most small muscles also work during the main lifts, so one or two short routines a week are enough for them.</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 10%" />
+<col style="width: 27%" />
+<col style="width: 13%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr>
+<th>Area</th>
+<th>Times a week</th>
+<th>Days</th>
+<th>Minutes each time</th>
+<th>Where to find the exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Back and biceps</td>
+<td>2</td>
+<td>Monday, Thursday</td>
+<td>50</td>
+<td><a href="../backworkout/training-guide.html">Back training guide</a></td>
+</tr>
+<tr>
+<td>Chest and triceps</td>
+<td>2</td>
+<td>Tuesday, Friday</td>
+<td>45</td>
+<td><a href="../chestworkout/training-guide.html">Chest and triceps training guide</a></td>
+</tr>
+<tr>
+<td>Legs, including knee support</td>
+<td>2</td>
+<td>Wednesday, Saturday</td>
+<td>45–50</td>
+<td>Leg days, below</td>
+</tr>
+<tr>
+<td>Shoulders</td>
+<td>1</td>
+<td>Saturday</td>
+<td>16</td>
+<td><a href="../shoulderworkout/training-guide.html">Shoulder training guide</a></td>
+</tr>
+<tr>
+<td>Neck</td>
+<td>1</td>
+<td>Tuesday</td>
+<td>12</td>
+<td><a href="../neckworkout/training-guide.html">Neck training guide</a></td>
+</tr>
+<tr>
+<td>Forearm and finger</td>
+<td>1</td>
+<td>Friday</td>
+<td>15</td>
+<td><a href="../forearmworkout/training-guide.html">Forearm and finger training guide</a></td>
+</tr>
+<tr>
+<td>Hip flexors</td>
+<td>1</td>
+<td>Wednesday</td>
+<td>3</td>
+<td>Small routines, below</td>
+</tr>
+<tr>
+<td>Core</td>
+<td>2</td>
+<td>Monday, Thursday</td>
+<td>5</td>
+<td>Small routines, below</td>
+</tr>
+<tr>
+<td>Foot and ankle</td>
+<td>2</td>
+<td>Wednesday, Sunday</td>
+<td>8 and 5</td>
+<td>Small routines, below</td>
+</tr>
+<tr>
+<td>Face</td>
+<td>2</td>
+<td>Wednesday, Sunday</td>
+<td>5</td>
+<td>Small routines, below</td>
+</tr>
+<tr>
+<td>Neck stretches</td>
+<td>5</td>
+<td>Monday, Tuesday, Thursday, Friday, Sunday</td>
+<td>5</td>
+<td>Neck training guide</td>
+</tr>
+<tr>
+<td>Forearm stretches</td>
+<td>4</td>
+<td>Monday, Tuesday, Thursday, Friday</td>
+<td>6</td>
+<td>Forearm and finger training guide</td>
+</tr>
+<tr>
+<td>Shoulder stretches</td>
+<td>3</td>
+<td>Wednesday, Saturday, Sunday</td>
+<td>5</td>
+<td>Shoulder training guide</td>
+</tr>
+<tr>
+<td>Leg and hip stretches</td>
+<td>2</td>
+<td>Wednesday, Saturday</td>
+<td>10</td>
+<td>Stretches, below</td>
+</tr>
+<tr>
+<td>Back and arm stretches</td>
+<td>2</td>
+<td>Monday, Thursday</td>
+<td>5</td>
+<td>Stretches, below</td>
+</tr>
+<tr>
+<td>Brisk walking</td>
+<td>6</td>
+<td>Any day</td>
+<td>25</td>
+<td>Outdoors or on a treadmill</td>
+</tr>
+</tbody>
+</table>
+<h1 id="leg-days">Leg days</h1>
+<p>Legs A works the front of the thighs and the knees. Legs B works the glutes and hips. Monday’s back session already includes the Romanian deadlift, so neither leg day repeats it. The leg, core and foot exercises use the names in your site’s exercise library and Leg Encyclopedia, so you can look them up there.</p>
+<p>Start both days with the same 10-minute warm-up, which also prepares the hips and trains the knees:</p>
+<ol type="1">
+<li>Easy cycling or brisk walking, 5 min.</li>
+<li>90/90 hip rotations, 5 per side (sit on the floor with both knees bent to 90° and hands behind you; swing both knees slowly from side to side), then 10 bodyweight squats to a comfortable depth.</li>
+<li>Terminal knee extension, 12 reps per leg (big loop band fixed to a post and looped behind the right knee; face the post, let the knee bend slightly, then straighten it fully; then swap legs).</li>
+<li>Wall sit, 1 × 30 s, back flat against a wall.</li>
+<li>One set of 8 reps of the first exercise at about half your working weight.</li>
+</ol>
+<h2 id="legs-a-wednesday">Legs A (Wednesday)</h2>
+<table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 48%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Exercise</th>
+<th>Muscles</th>
+<th>Sets × reps</th>
+<th>Rest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Leg press (machine; feet shoulder-width apart in the middle of the platform)</td>
+<td>Quads, glutes</td>
+<td>3 × 10–12</td>
+<td>2 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Seated hamstring curl (machine)</td>
+<td>Hamstrings</td>
+<td>3 × 10–12</td>
+<td>90 s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Leg extension (machine; light to moderate weight)</td>
+<td>Quads, knee support</td>
+<td>2 × 12–15</td>
+<td>90 s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Hip abduction (machine; push the knees apart)</td>
+<td>Side glutes</td>
+<td>2 × 15–20</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Standing calf raise (machine, or on a step with one dumbbell in one hand and the other hand on a support)</td>
+<td>Upper calf</td>
+<td>3 × 12–15</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tibialis raise (back against a wall, heels a foot-length in front; lift the toes towards the shins)</td>
+<td>Shins</td>
+<td>2 × 15–20</td>
+<td>45 s</td>
+</tr>
+</tbody>
+</table>
+<h2 id="legs-b-saturday">Legs B (Saturday)</h2>
+<table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 48%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+<col style="width: 13%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Exercise</th>
+<th>Muscles</th>
+<th>Sets × reps</th>
+<th>Rest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hip thrust (upper back on a flat bench, barbell or one dumbbell across the hips over a folded towel)</td>
+<td>Glutes, hamstrings</td>
+<td>3 × 8–12</td>
+<td>2 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Low step-up (step or box below knee height; bodyweight first, then one dumbbell in each hand; all reps on the right leg, then the left)</td>
+<td>Quads, glutes, knee support</td>
+<td>3 × 8–10 per leg</td>
+<td>90 s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hip adduction (machine; squeeze the knees together)</td>
+<td>Inner thighs</td>
+<td>2 × 12–15</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Seated calf raise (machine, or sitting on a bench with one dumbbell on each knee)</td>
+<td>Lower calf (soleus)</td>
+<td>3 × 12–15</td>
+<td>60 s</td>
+</tr>
+</tbody>
+</table>
+<p>Progress as in your other guides: keep 1–2 reps in reserve, and add the smallest weight step once every set reaches the top of the range. Log the weight and reps each time. If an exercise hurts your knee, use less weight and bend the knee less; if it still hurts, leave it out and check the signs under When to cut back.</p>
+<p>If your gym doesn’t have a machine, use one of these with the same sets and reps:</p>
+<ul>
+<li><strong>Leg press or leg extension:</strong> goblet squat (one dumbbell held upright at the chest)</li>
+<li><strong>Seated hamstring curl:</strong> Romanian deadlift (one light dumbbell in each hand)</li>
+<li><strong>Hip abduction:</strong> side-lying hip abduction (lie on the left side and lift the right leg, then swap)</li>
+<li><strong>Hip adduction:</strong> Copenhagen plank, short version (lie on the right side propped on the right forearm, left knee on a flat bench; lift the hips and hold; then swap), 2 × 10–15 s per side</li>
+</ul>
+<h1 id="small-routines">Small routines</h1>
+<p>The knee has no routine of its own, because the leg-day warm-up, leg press, leg extension and step-up already train the muscles that support it.</p>
+<h2 id="core-hip-flexors-foot-and-ankle">Core, hip flexors, foot and ankle</h2>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 15%" />
+<col style="width: 67%" />
+</colgroup>
+<thead>
+<tr>
+<th>Routine</th>
+<th>Day</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core (5 min)</td>
+<td>Monday</td>
+<td>Dead bug, 2 × 8–10 per side (lie face up, arms and knees up; lower the right arm and left leg slowly, then swap)</td>
+</tr>
+<tr>
+<td>Core (5 min)</td>
+<td>Thursday</td>
+<td>Pallof press, 2 × 10 per side (cable at chest height; stand with your right side to it and hold the handle in both hands; press it straight out without letting it turn you; then swap sides)</td>
+</tr>
+<tr>
+<td>Hip flexors (3 min)</td>
+<td>Wednesday</td>
+<td>Hip flexor march, 2 × 10 per leg (stand tall, lift one knee to hip height and hold for 2 s; for more effort, loop the light band round both feet)</td>
+</tr>
+<tr>
+<td>Foot and ankle (8 min)</td>
+<td>Wednesday</td>
+<td>Short-foot exercise, 2 × 10, 5 s hold (barefoot, both feet flat; draw the ball of the foot towards the heel without curling the toes). Single-leg balance, 2 × 30 s per leg. Banded ankle eversion (outwards) and inversion (inwards), 1 × 15 each per foot (light band fixed low on a post and looped round the front of the right foot; sit with the post on your left and turn the foot outwards, then with the post on your right and turn it inwards; then swap feet)</td>
+</tr>
+<tr>
+<td>Foot and ankle (5 min)</td>
+<td>Sunday, at home</td>
+<td>Short-foot exercise and single-leg balance as above, then toe yoga, 10 per foot (lift only the big toe, then only the other four)</td>
+</tr>
+</tbody>
+</table>
+<p>Move up only when a routine feels easy:</p>
+<ul>
+<li><strong>Core:</strong> build up to 2 × 12 per side. Then lower more slowly on the dead bug, or add the smallest weight step on the Pallof press.</li>
+<li><strong>Hip flexors:</strong> build up to 2 × 15 per leg, then add the light band and drop back to 10.</li>
+<li><strong>Foot and ankle:</strong> do the short-foot exercise sitting first, then standing, then on one leg. Build balance up to 45 s, then try it with your eyes closed next to a wall. For the banded ankle work, sit further from the post.</li>
+</ul>
+<h2 id="face">Face</h2>
+<p>Face exercises relax a tight jaw and tired eyes. There is little proof that they change how a face looks, so 5 minutes twice a week is enough. Do them sitting tall.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 86%" />
+</colgroup>
+<thead>
+<tr>
+<th>Area</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cheeks</td>
+<td>Puff the cheeks and move the air from side to side, 10 times; then smile wide with the lips closed, 5 × 5 s</td>
+</tr>
+<tr>
+<td>Mouth</td>
+<td>Push the lips forward into an “O”, then stretch them into a wide smile, 10 times</td>
+</tr>
+<tr>
+<td>Jaw</td>
+<td>Rest the tongue on the roof of the mouth, then open the mouth halfway and close it slowly, 6 times</td>
+</tr>
+<tr>
+<td>Eyes</td>
+<td>Without moving the head, look up, down, left and right, 5 times each; then close the eyes gently for 5 s, 5 times</td>
+</tr>
+<tr>
+<td>Ears</td>
+<td>No exercise needed; rub in small circles just in front of and above both ears for 30 s to relax the jaw muscles</td>
+</tr>
+</tbody>
+</table>
+<p>On screen days, look at something about 6 m away for 20 seconds every 20 minutes, and blink often. Stop the jaw exercise if the jaw hurts, clicks painfully or locks.</p>
+<h1 id="stretches">Stretches</h1>
+<p>Five short routines cover the whole body, and each is done at least twice a week. The neck, shoulder and forearm stretches are in your guides; the other two are below. Stretch while you are warm, and never just before heavy lifts: straight after training, or at home after 5 minutes of easy walking. Stop at a gentle pull. In the two routines below, keep each hold at 30 s so they stay within their time.</p>
+<h2 id="leg-and-hip-stretches-10-min-wednesday-and-saturday">Leg and hip stretches (10 min, Wednesday and Saturday)</h2>
+<table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 57%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Stretch</th>
+<th>Muscles</th>
+<th>Sets × hold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Half-kneeling hip flexor stretch (kneel on the right knee, left foot in front; tuck the hips under and shift forward; then swap)</td>
+<td>Hip flexors</td>
+<td>1 × 30 s per side</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Standing quad stretch (hold a support; pull the right heel to the buttock with the right hand; then swap)</td>
+<td>Quads</td>
+<td>1 × 30 s per side</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hamstring stretch (lie face up, towel round the right foot, raise the leg with the knee almost straight; then swap)</td>
+<td>Hamstrings</td>
+<td>1 × 30 s per side</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Figure-four stretch (lie face up, right ankle on the left knee, pull the left thigh towards you; then swap)</td>
+<td>Glutes, deep hip muscles</td>
+<td>1 × 30 s per side</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Butterfly stretch (sit with the soles of the feet together, knees out)</td>
+<td>Inner thighs</td>
+<td>1 × 30 s</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Straight-knee calf stretch (hands on a wall, right leg back, heel down; then swap)</td>
+<td>Upper calf</td>
+<td>1 × 30 s per side</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Bent-knee calf stretch (same position, back knee bent)</td>
+<td>Lower calf (soleus)</td>
+<td>1 × 30 s per side</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Toe and shin stretch (sit; pull the right toes back by hand for 15 s, then point the foot down for 15 s; then swap)</td>
+<td>Sole of the foot, shins</td>
+<td>1 × 30 s per side</td>
+</tr>
+</tbody>
+</table>
+<h2 id="back-and-arm-stretches-5-min-monday-and-thursday">Back and arm stretches (5 min, Monday and Thursday)</h2>
+<table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 57%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Stretch</th>
+<th>Muscles</th>
+<th>Sets × hold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Knees to chest (lie face up and hug both knees)</td>
+<td>Lower back</td>
+<td>1 × 30 s</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Open book (lie on the left side, knees bent, arms in front; open the right arm out behind you and follow it with your eyes; then swap)</td>
+<td>Middle back, side of the trunk</td>
+<td>1 × 30 s per side</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Prone press-up (lie face down, prop yourself on the forearms and let the hips stay on the floor)</td>
+<td>Abdominals</td>
+<td>1 × 30 s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Wall biceps stretch (right palm flat on a wall behind you at shoulder height, arm straight; turn the chest away; then swap)</td>
+<td>Biceps</td>
+<td>1 × 30 s per side</td>
+</tr>
+</tbody>
+</table>
+<h2 id="full-body-check">Full-body check</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup><thead>
+<tr>
+<th>Body area</th>
+<th>Stretch routine that covers it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neck, upper traps</td>
+<td>Neck stretches</td>
+</tr>
+<tr>
+<td>Chest, front and rear shoulders, lats, triceps</td>
+<td>Shoulder stretches</td>
+</tr>
+<tr>
+<td>Biceps, middle and lower back, trunk</td>
+<td>Back and arm stretches</td>
+</tr>
+<tr>
+<td>Forearms, wrists, fingers, thumbs</td>
+<td>Forearm stretches</td>
+</tr>
+<tr>
+<td>Hips, thighs, calves, shins, feet</td>
+<td>Leg and hip stretches</td>
+</tr>
+<tr>
+<td>Jaw, eyes</td>
+<td>Face routine</td>
+</tr>
+</tbody>
+</table>
+<h1 id="making-it-work">Making it work</h1>
+<ol type="1">
+<li><strong>First two weeks:</strong> the two leg days are new, so do two sets of every leg exercise with 3–4 reps in reserve. Do one set of any core, hip flexor, foot or forearm exercise that is new to you. The neck and shoulder guides have their own easier start. Move to the full plan in week 3.</li>
+<li><strong>Short of time:</strong> do the main session first, then that day’s strength add-on. Move the stretches to home. If the whole week is busy, skip the face routine first, then the foot routine.</li>
+<li><strong>Missed day:</strong> carry on with the next day as planned; don’t squeeze two main sessions into one day. That muscle group still gets one session that week. After two weeks or more off, come back with two sets of each exercise at a lighter weight for the first week.</li>
+<li><strong>Missed small routine:</strong> do missed neck work at the end of Thursday’s session. If you miss the shoulder routine, do only its lateral raise after Monday’s back session. Skip missed forearm work until the next Friday, because back days already train your grip.</li>
+<li><strong>Easy week:</strong> every 6–8 weeks, do half the sets of every strength exercise at slightly lighter weight, all in the same Monday–Saturday week. Keep the stretches and walking as normal.</li>
+<li><strong>If six days is too much:</strong> drop Wednesday’s gym session and do Legs A on Saturday in place of Legs B, with the hip thrust instead of the leg extension. Do the hip flexor march on Sunday and Saturday’s leg stretches at home. That gives you five gym days and two rest days.</li>
+</ol>
+<h1 id="when-to-cut-back">When to cut back</h1>
+<p>Take an extra rest day, or an early easy week, if you notice any of these:</p>
+<ul>
+<li>A joint is still sore 48 hours after a session</li>
+<li>Your weights or reps fall for two weeks in a row</li>
+<li>You sleep badly or feel tired all day</li>
+</ul>
+<p>Stop training and get help if you notice any of these; each guide lists more signs for its own area:</p>
+<ul>
+<li><strong>See a doctor or physiotherapist:</strong> sharp pain, pain that shoots down an arm or leg, numbness, a swollen joint, or a knee that locks or gives way</li>
+<li><strong>Get medical help the same day:</strong> throbbing pain and swelling in one calf or thigh, especially if the skin is warm; it can be a blood clot rather than muscle soreness</li>
+<li><strong>Call an ambulance:</strong> chest pressure, unusual breathlessness or fainting, with or without leg pain</li>
+</ul>
+<p>If you have a heart, blood pressure, knee or back problem, check with your doctor before you move to six days a week.</p>
+</main>
+</div>
+<script>
+  document.querySelectorAll('main table').forEach(t=>{const w=document.createElement('div');w.className='tbl';t.parentNode.insertBefore(w,t);w.appendChild(t);});
+</script>
+</body>
+</html>

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Manas — Health Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="docs/weeklyschedule/planner.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
     body { font-family: 'Inter', system-ui, sans-serif; }
@@ -113,9 +114,9 @@
       </div>
     </div>
     <div class="flex items-center gap-2 sm:gap-4 flex-shrink-0">
-      <a href="library/" class="flex items-center gap-1.5 bg-gradient-to-br from-emerald-400 to-teal-600 hover:from-emerald-300 hover:to-teal-500 rounded-full px-3 sm:px-4 py-1.5 shadow-md transition-colors">
+      <a href="#weekly-plan" class="flex items-center gap-1.5 bg-gradient-to-br from-emerald-400 to-teal-600 hover:from-emerald-300 hover:to-teal-500 rounded-full px-3 sm:px-4 py-1.5 shadow-md transition-colors">
         <span class="text-sm">💪</span>
-        <span class="text-[10px] sm:text-xs font-bold text-white">6-Day Plan</span>
+        <span class="text-[10px] sm:text-xs font-bold text-white">Weekly Plan</span>
       </a>
       <a href="fat-loss/" class="flex items-center gap-1.5 bg-gradient-to-br from-rose-500 to-orange-500 hover:from-rose-400 hover:to-orange-400 rounded-full px-3 sm:px-4 py-1.5 shadow-md transition-colors" title="Belly Fat Loss Videos">
         <span class="text-sm">🔥</span>
@@ -142,6 +143,18 @@
     <a href="index.html" aria-current="page" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors bg-emerald-600 text-white">🏠 Dashboard</a>
     <span class="text-slate-600 flex-shrink-0" aria-hidden="true">|</span>
     <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 flex-shrink-0">Train</span>
+    <a href="#weekly-plan" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">📅 Weekly Plan</a>
+    <details class="nav-dd">
+      <summary>📘 Training guides</summary>
+      <div class="nav-dd-menu">
+        <a href="docs/weeklyschedule/training-guide.html">Weekly schedule (master)</a>
+        <a href="docs/backworkout/training-guide.html">Back</a>
+        <a href="docs/chestworkout/training-guide.html">Chest and triceps</a>
+        <a href="docs/forearmworkout/training-guide.html">Forearm and finger</a>
+        <a href="docs/neckworkout/training-guide.html">Neck</a>
+        <a href="docs/shoulderworkout/training-guide.html">Shoulder</a>
+      </div>
+    </details>
     <a href="3-muscle-split/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">💪 3-Muscle Split</a>
     <a href="fat-loss/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">🔥 Belly Fat Videos</a>
     <a href="master-workout/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">📋 Master Workout</a>
@@ -346,18 +359,23 @@
       <!-- ═══════ EXERCISE ═══════ -->
       <div id="tab-exercise" class="tab-panel active">
 
+        <!-- WEEKLY PLAN: day planner. Data: docs/weeklyschedule/plan-data.js (generated from the training guides) -->
+        <section id="weekly-plan" aria-label="Weekly training plan">
+          <a href="docs/weeklyschedule/training-guide.html">Open the weekly training schedule</a>
+        </section>
+
         <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
           <div class="min-w-0">
-            <h2 class="font-black text-xl sm:text-2xl text-slate-900">Weekly Plan — 6 days</h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Gym Mon · Wed · Fri · Run + light session Tue · Thu · Sat · Rest Sun · Tap a day for sets, cues and demos</p>
+            <h2 class="font-black text-xl sm:text-2xl text-slate-900">More workout pages</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Exercise videos, muscle guides and other routines</p>
           </div>
           <div class="flex items-center gap-2 flex-shrink-0 flex-wrap justify-end">
             <a href="library/" class="bg-gradient-to-br from-indigo-500 to-violet-600 hover:from-indigo-400 hover:to-violet-500 text-white rounded-xl px-4 py-2 text-center shadow-sm transition-all">
-              <div class="text-[10px] font-medium text-indigo-100">6-day plan · 26 muscles · 58 exercises</div>
+              <div class="text-[10px] font-medium text-indigo-100">28 muscles · 64 exercises · videos</div>
               <div class="text-sm font-black">Exercise Library →</div>
             </a>
             <a href="docs/muscle-targets/" class="bg-gradient-to-br from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white rounded-xl px-4 py-2 text-center shadow-sm transition-all">
-              <div class="text-[10px] font-medium text-amber-100">Grouped muscles · Shorts · by day</div>
+              <div class="text-[10px] font-medium text-amber-100">Grouped muscles · Shorts</div>
               <div class="text-sm font-black">Muscle Targets →</div>
             </a>
             <a href="3-muscle-split/" class="bg-gradient-to-br from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-white rounded-xl px-4 py-2 text-center shadow-sm transition-all">
@@ -391,8 +409,10 @@
           </div>
         </div>
 
-        <!-- 6-DAY PLAN (details, sets and demos live in library/) -->
-        <div class="space-y-2.5 mb-5">
+        <!-- OLDER 6-DAY PLAN: replaced by the weekly plan above on 22 Dec 2026 -->
+        <details class="mb-5 bg-white rounded-2xl border border-slate-200 p-4">
+          <summary class="cursor-pointer text-sm font-bold text-slate-600">Older 6-day plan (replaced by the weekly plan on 22 Dec 2026)</summary>
+        <div class="space-y-2.5 mt-4">
           <a href="library/?day=mon" class="flex items-start gap-3 bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover-lift hover:border-emerald-400 transition">
             <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-black text-xs flex-shrink-0">MON</div>
             <div class="flex-1 min-w-0">
@@ -451,15 +471,16 @@
           </div>
           <p class="text-xs text-slate-400 px-1">Sets, form cues, swaps and demo videos for every exercise are in the <a href="library/" class="text-emerald-700 font-semibold hover:underline">Exercise Library</a>, which also shows all 24 muscles and the days that train them.</p>
         </div>
+        </details>
 
         <!-- Cardio + Substitutions -->
         <div class="grid md:grid-cols-2 gap-4">
           <div class="bg-gradient-to-br from-blue-50 to-teal-50 rounded-2xl p-4 border border-blue-100">
             <h4 class="font-bold text-blue-800 mb-2 text-sm">📍 Cardio Protocol</h4>
             <ul class="text-sm text-blue-700 space-y-1.5">
-              <li>3 runs a week — Tue · Thu · Sat — mostly Zone-2 (conversational pace)</li>
-              <li>Target 150 min/week Zone-2 — your runs <strong>count</strong> toward it</li>
-              <li>Keep Tuesday's run easy — it's the day after heavy legs</li>
+              <li>Brisk walk for 25 minutes on six days, at a pace where you can still talk</li>
+              <li>Target 150 min/week Zone-2 — easy cycling and running <strong>count</strong> toward it</li>
+              <li>If you run, choose Mon, Thu or Sun: avoid leg days (Wed · Sat) and the day before them</li>
               <li>Daily steps: 8,000–10,000 · Sunday: rest or an easy walk</li>
               <li>Optional 5–10 min belly/side finisher: <a href="fat-loss/" class="font-semibold underline decoration-blue-300 hover:decoration-blue-600">Fat Loss Videos →</a></li>
             </ul>
@@ -508,7 +529,7 @@
 
         <div class="bg-white rounded-2xl shadow-sm p-5 mb-4 border border-slate-200">
           <h3 class="font-bold text-slate-900 mb-1">Daily Meal Timing Template</h3>
-          <p class="text-xs text-slate-400 mb-4">Assumes training 6:00–7:00 PM. Shift all blocks if training at a different time.</p>
+          <p class="text-xs text-slate-400 mb-4">Assumes training 6:00–7:15 PM. Shift all blocks if training at a different time.</p>
           <div class="space-y-0">
             <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start">
               <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">On waking</span>
@@ -535,7 +556,7 @@
               <p class="text-sm font-medium">🍌 Pre-workout: Banana + 5–6 soaked almonds (training days only)</p>
             </div>
             <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start bg-green-50 rounded-xl px-2 -mx-2">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">6:00–7:00</span>
+              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">6:00–7:15</span>
               <p class="text-sm font-bold text-green-800">🏋️ Training Session</p>
             </div>
             <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start bg-blue-50 rounded-xl px-2 -mx-2">
@@ -561,12 +582,12 @@
                 <th class="pb-2 pr-3">Day</th><th class="pb-2 pr-3">Training</th><th class="pb-2 pr-3">Lunch Protein</th><th class="pb-2 pr-3">Dinner Protein</th><th class="pb-2 pr-3">Dal</th><th class="pb-2 pr-3">Sabzi</th><th class="pb-2">Fruit</th>
               </tr></thead>
               <tbody class="divide-y divide-slate-50 text-xs">
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Mon</td><td class="pr-3"><span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-medium">Gym · legs</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Moong Dal</td><td class="pr-3">Bhindi Masala</td><td>Apple 🍎</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Tue</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Run + light</span></td><td class="pr-3">Soya Chunks</td><td class="pr-3">Paneer Curry</td><td class="pr-3">Chana Dal</td><td class="pr-3">Palak Sabzi</td><td>Banana 🍌</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Wed</td><td class="pr-3"><span class="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-medium">Gym · upper A</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Toor Dal</td><td class="pr-3">Mixed Veg Curry</td><td>Guava 🍈</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Thu</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Run + light</span></td><td class="pr-3">Soya Chunks</td><td class="pr-3">Paneer Curry</td><td class="pr-3">Masoor Dal</td><td class="pr-3">Lauki Sabzi</td><td>Orange 🍊</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Fri</td><td class="pr-3"><span class="bg-violet-100 text-violet-700 px-1.5 py-0.5 rounded font-medium">Gym · upper B</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Rajma</td><td class="pr-3">Cauliflower-Peas</td><td>Papaya 🍈</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Sat</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Run + light</span></td><td class="pr-3">Soya Chunks</td><td class="pr-3">Paneer Curry</td><td class="pr-3">Chole</td><td class="pr-3">Baingan Bharta</td><td>Pomegranate 🍑</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Mon</td><td class="pr-3"><span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-medium">Gym · back + biceps</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Moong Dal</td><td class="pr-3">Bhindi Masala</td><td>Apple 🍎</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Tue</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Gym · chest + triceps</span></td><td class="pr-3">Soya Chunks</td><td class="pr-3">Paneer Curry</td><td class="pr-3">Chana Dal</td><td class="pr-3">Palak Sabzi</td><td>Banana 🍌</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Wed</td><td class="pr-3"><span class="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-medium">Gym · legs</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Toor Dal</td><td class="pr-3">Mixed Veg Curry</td><td>Guava 🍈</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Thu</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Gym · back + biceps</span></td><td class="pr-3">Soya Chunks</td><td class="pr-3">Paneer Curry</td><td class="pr-3">Masoor Dal</td><td class="pr-3">Lauki Sabzi</td><td>Orange 🍊</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Fri</td><td class="pr-3"><span class="bg-violet-100 text-violet-700 px-1.5 py-0.5 rounded font-medium">Gym · chest + triceps</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Rajma</td><td class="pr-3">Cauliflower-Peas</td><td>Papaya 🍈</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Sat</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Gym · legs + shoulders</span></td><td class="pr-3">Soya Chunks</td><td class="pr-3">Paneer Curry</td><td class="pr-3">Chole</td><td class="pr-3">Baingan Bharta</td><td>Pomegranate 🍑</td></tr>
                 <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Sun</td><td class="pr-3"><span class="bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-medium">Rest</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Mixed Dal</td><td class="pr-3">Seasonal Veg</td><td>Seasonal 🍇</td></tr>
               </tbody>
             </table>
@@ -668,11 +689,11 @@
           <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200 hover-lift">
             <h3 class="font-bold text-slate-900 mb-3">🧓 Age 45+ Must-Dos</h3>
             <ul class="space-y-2 text-sm text-slate-600">
-              <li class="flex gap-2"><span class="text-amber-500 mt-0.5">⚠</span>Warm-up ramp: 3–4 sets (not 2–3)</li>
-              <li class="flex gap-2"><span class="text-amber-500 mt-0.5">⚠</span>Light session after each run (Tue/Thu/Sat) is <strong>non-negotiable</strong></li>
+              <li class="flex gap-2"><span class="text-amber-500 mt-0.5">⚠</span>Never skip the warm-up: general, then activation, then 1–2 lighter sets, as in each guide</li>
+              <li class="flex gap-2"><span class="text-amber-500 mt-0.5">⚠</span>Do the small routines and stretches in the weekly plan, not only the main lifts</li>
               <li class="flex gap-2"><span class="text-amber-500 mt-0.5">⚠</span>Favor 12–15 reps if joint feels cranky</li>
               <li class="flex gap-2"><span class="text-amber-500 mt-0.5">⚠</span>Add rest day if joint (not muscle) sore 48h later</li>
-              <li class="flex gap-2"><span class="text-amber-500 mt-0.5">⚠</span>Deload every 4–6 weeks (not 6–8)</li>
+              <li class="flex gap-2"><span class="text-amber-500 mt-0.5">⚠</span>Easy week every 6 weeks, sooner if joints stay sore</li>
             </ul>
           </div>
 
@@ -681,7 +702,7 @@
             <h3 class="font-bold text-slate-900 mb-3">📊 Weekly Compliance Score</h3>
             <div class="space-y-2 text-sm">
               <div class="flex justify-between items-center py-1 border-b border-slate-50">
-                <span>Training — all 6 days (3 gym + 3 run)</span>
+                <span>Training — all 6 gym days</span>
                 <span class="font-black text-green-600 text-lg">30</span>
               </div>
               <div class="flex justify-between items-center py-1 border-b border-slate-50">
@@ -717,12 +738,12 @@
                 <p class="text-xs text-slate-500 mt-0.5">When ALL sets hit top of rep range with good form: +2.5–5% upper body, +5–10% lower body</p>
               </div>
               <div class="border-l-4 border-orange-400 pl-3">
-                <p class="font-bold">Deload Timing</p>
-                <p class="text-xs text-slate-500 mt-0.5">Every 4–6 weeks (at age 45). Reduce sets ~40% AND drop load ~10%.</p>
+                <p class="font-bold">Easy Week</p>
+                <p class="text-xs text-slate-500 mt-0.5">Every 6 weeks (at age 45): half the sets of every strength exercise, about 10% lighter. Keep the stretches and walking.</p>
               </div>
               <div class="border-l-4 border-red-400 pl-3">
                 <p class="font-bold">Strength Plateau Rule</p>
-                <p class="text-xs text-slate-500 mt-0.5">Lift fails to add a rep for 3 consecutive sessions (~3 weeks) → pull deload forward 1–2 weeks.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Lift fails to add a rep for 3 consecutive sessions (~3 weeks) → bring the easy week forward 1–2 weeks.</p>
               </div>
             </div>
           </div>
@@ -934,6 +955,8 @@
     }
   });
   </script>
+  <script src="docs/weeklyschedule/plan-data.js"></script>
+  <script src="docs/weeklyschedule/planner.js"></script>
 
 </body>
 </html>

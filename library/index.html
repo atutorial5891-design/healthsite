@@ -68,6 +68,7 @@
     .yt-name:hover { color: #b91c1c; text-decoration-color: #b91c1c; }
     .t-req    { background: #0f172a; color: #fff; }
     .t-good   { background: #fff; color: #475569; border: 1px solid #cbd5e1; }
+    .ex-card .tag { white-space: normal; }
     .t-day    { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
     .t-rank   { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; cursor: pointer; }
     .t-rank:hover { background: #fef08a; }
@@ -80,7 +81,7 @@
       font-size: 0.7rem; font-weight: 900; color: #fff; }
     .rank-top { background: #059669; } .rank-mid { background: #d97706; } .rank-low { background: #dc2626; }
 
-    .ex-card { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+    .ex-card { min-width: 0; transition: transform 0.18s ease, box-shadow 0.18s ease; }
     .ex-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
 
     .play-btn {
@@ -143,6 +144,7 @@
   <nav aria-label="Site pages" class="bg-slate-800 border-b border-slate-700 px-4 sm:px-6 py-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs">
     <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 flex-shrink-0">Home</span>
     <a href="../index.html" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">🏠 Dashboard</a>
+    <a href="../index.html#weekly-plan" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">📅 Weekly Plan</a>
     <span class="text-slate-600 flex-shrink-0" aria-hidden="true">|</span>
     <span class="text-[10px] font-bold uppercase tracking-wide text-slate-500 flex-shrink-0">Train</span>
     <a href="../3-muscle-split/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">💪 3-Muscle Split</a>
@@ -178,34 +180,46 @@
     <section class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
       <h2 class="font-black text-xl sm:text-2xl text-slate-900 mb-1">Your exercise library</h2>
       <p class="text-sm text-slate-500 mb-2">The <strong class="text-slate-700">Muscle focus list</strong> at the top ranks <span id="n-focus-b">27</span> specific muscles (forearms first), grouped upper body, lower body and core. Each has its own <strong class="text-slate-700">Videos</strong> list, showing <em>NA</em> until a good video is added. Below it, the nine functional groups hold the full exercise menu.</p>
-      <p class="text-sm text-slate-500">You don't need to isolate every muscle. Train these nine functional groups, with extra attention to running muscles and joints. <strong class="text-slate-700">Required</strong> = in your current weekly plan. <strong class="text-slate-700">Good to have</strong> = proven swaps and progressions for when equipment is busy or you want variety.</p>
-      <p class="text-sm text-slate-500 mt-2">Every exercise in the weekly plan has <span class="or-badge">OR</span> <strong class="text-red-700">alternatives in red</strong>, tagged <span class="tag t-machine">⚙️ Machine</span> <span class="tag t-dumbbell">🏋️ Dumbbell</span> <span class="tag t-bodyweight">🧍 Bodyweight</span> <span class="tag t-band">➰ Band</span>. Do the main exercise <em>or</em> one swap, never both.</p>
+      <p class="text-sm text-slate-500">You don't need to isolate every muscle. Train these nine functional groups, with extra attention to running muscles and joints. <strong class="text-slate-700">Required</strong> = in the older 6-day plan. <strong class="text-slate-700">Good to have</strong> = proven swaps and progressions for when equipment is busy or you want variety.</p>
+      <p class="text-sm text-slate-500 mt-2">Every exercise in the older plan has <span class="or-badge">OR</span> <strong class="text-red-700">alternatives in red</strong>, tagged <span class="tag t-machine">⚙️ Machine</span> <span class="tag t-dumbbell">🏋️ Dumbbell</span> <span class="tag t-bodyweight">🧍 Bodyweight</span> <span class="tag t-band">➰ Band</span>. Do the main exercise <em>or</em> one swap, never both.</p>
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-4" id="stats"></div>
       <div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800">
         <strong>Difficulty</strong> is rated for a returning lifter at 45: <span class="tag t-easy">Easy</span> stable, low-skill, safe to start · <span class="tag t-medium">Medium</span> needs balance or technique · <span class="tag t-hard">Hard</span> high skill or load — add only after 8–12 weeks of consistent training. Stop any movement that causes knee pain.
       </div>
     </section>
 
+    <!-- REPLACED NOTE (22 Dec 2026) -->
+    <section class="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-sm text-amber-900">
+      <strong>The 6-day plan on this page was replaced on 22 Dec 2026.</strong> Follow the <a href="../index.html#weekly-plan" class="font-bold underline">weekly plan on the dashboard</a> for what to do each day. The “Old plan” days and ★ Required labels on the cards below come from the older plan; the videos and cues still apply.
+    </section>
+
+    <!-- OLDER 6-DAY PLAN: week strip and muscle coverage -->
+    <details class="bg-white rounded-2xl p-4 border border-slate-200">
+    <summary class="cursor-pointer text-sm font-bold text-slate-600">Older 6-day plan (replaced on 22 Dec 2026)</summary>
+    <div class="space-y-6 mt-4">
     <!-- WEEK STRIP -->
     <section class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
       <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
-        <h3 class="font-bold text-slate-900">This week's 6-day plan</h3>
+        <h3 class="font-bold text-slate-900">Older 6-day plan</h3>
         <span class="text-xs text-slate-400">Tap a day to show only that session's cards below · tap an exercise name to search it on YouTube</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="week-strip"></div>
       <p class="text-xs text-slate-400 mt-3"><strong class="text-slate-500">Mon · Wed · Fri</strong> = gym strength days. <strong class="text-slate-500">Tue · Thu · Sat</strong> = run first, then a short light session (bodyweight, band or light dumbbells — home-friendly, nothing heavy for the legs). Sun = rest or an easy walk. Heavy legs sit on Monday so they've recovered by the weekend run — keep Tuesday's run easy, the day after legs. Friday has no leg work before Saturday's run. If fatigue builds, skip the light session after a run first — never add heavy legs to a run day.</p>
-      <p class="text-xs text-slate-400 mt-1.5"><strong class="text-slate-500">Gym days:</strong> warm up 5 min (easy bike or brisk walk) and do one light practice set of the first exercise. <strong class="text-slate-500">Getting stronger:</strong> when you hit the top of the rep range on every set with 2 reps still in the tank, add a little weight next week. <strong class="text-slate-500">Every 4–6 weeks:</strong> take an easy week — about 40% fewer sets and ~10% lighter weights. <strong class="text-slate-500">After every run:</strong> 5 min easy walk before the light session.</p>
+      <p class="text-xs text-slate-400 mt-1.5"><strong class="text-slate-500">Gym days:</strong> warm up 5 min (easy bike or brisk walk) and do one light practice set of the first exercise. <strong class="text-slate-500">Getting stronger:</strong> when you hit the top of the rep range on every set with 2 reps still in the tank, add a little weight next week. <strong class="text-slate-500">Every 6 weeks:</strong> take an easy week — about 40% fewer sets and ~10% lighter weights. <strong class="text-slate-500">After every run:</strong> 5 min easy walk before the light session.</p>
     </section>
 
     <!-- MUSCLE COVERAGE -->
     <section class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
       <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
-        <h3 class="font-bold text-slate-900">Every muscle, every week</h3>
+        <h3 class="font-bold text-slate-900">Muscles in the older plan</h3>
         <span class="text-xs font-semibold" id="coverage-count"></span>
       </div>
-      <p class="text-xs text-slate-500 mb-3">All <span id="n-focus-c">27</span> muscles from the Muscle focus list, grouped by body area, with the days and exercises that train each one in the 6-day plan.</p>
+      <p class="text-xs text-slate-500 mb-3">All <span id="n-focus-c">27</span> muscles from the Muscle focus list, grouped by body area, with the days and exercises that train each one in the older 6-day plan.</p>
       <div class="grid sm:grid-cols-2 gap-4" id="coverage"></div>
     </section>
+
+    </div>
+    </details>
 
     <!-- FILTERS -->
     <section class="bg-white rounded-2xl shadow-sm p-4 border border-slate-200 sm:sticky sm:top-[60px] z-20 space-y-2.5">
@@ -299,7 +313,7 @@
       ] },
     { name: 'Wrist & hand (fingers, grip)', group: 'focus', region: 'Upper body', diff: 'easy', equip: 'free', kit: 'Bodyweight / rubber bands', tier: 'good',
       muscles: 'Wrist joint, finger flexors & extensors, thumb, small hand muscles',
-      cue: 'Joint health and dexterity, not heavy loading: wrist stretches and mobility, then rubber-band finger work. Light effort, no pain. In the 3-Muscle Split this sits on Mon / Wed, away from Forearm and Pull days.',
+      cue: 'Joint health and dexterity, not heavy loading: wrist stretches and mobility, then rubber-band finger work. Light effort, no pain. In the weekly plan, forearm strength is on Friday and the stretches are on Mon, Tue, Thu and Fri.',
       see: ["Farmer's Carry"],
       find: 'wrist and hand finger strengthening mobility exercises shorts',
       videos: [
@@ -327,7 +341,7 @@
       ranking: {
         url: 'https://www.youtube.com/shorts/MTR0RHCX_cw', by: 'disciplinewithpriyansh', title: 'Ranking tricep exercises (1 = best)',
         summary: 'Judged on stretch, constant tension and how easily you can add load. Overhead work (long head) and cable work win. His advice: pick any 2 from the top 5.',
-        plan: 'Our plan already has Triceps Pushdown (#2, Wed) and Overhead DB Extension (#5, Fri). Cable overhead extension (#1) is the cable version of the Friday one. Skull crushers and JM press load the elbows hard, so start light.',
+        plan: 'The weekly plan has cable overhead extension (#1, Tue) and Triceps Pushdown (#2, Fri). Overhead DB Extension (#5) is the dumbbell version of the Tuesday one. Skull crushers and JM press load the elbows hard, so start light.',
         list: [
           { n: 'Cable overhead extension', note: 'Best of all. Stretches the long head under constant tension. His pick to do if you want fat triceps.' },
           { n: 'Cable pushdown (rope or bar)', note: 'Constant tension and very easy to overload.', ex: 'Triceps Pushdown' },
@@ -358,7 +372,7 @@
       ranking: {
         url: 'https://www.youtube.com/shorts/vSdq3MbvmlU', by: 'disciplinewithpriyansh', title: 'Ranking bicep exercises (1 = best)',
         summary: 'Judged on stretch, constant tension and how well the exercise isolates the biceps. His own routine: hammer curl, incline dumbbell curl and the #1 pick.',
-        plan: 'Our plan has Biceps Curl (Wed) and Hammer Curl (#4, Fri). Incline DB curl (#2) is already listed as the swap for Biceps Curl. Reverse curl ranks last for biceps because it mostly loads the forearms, so treat it as a forearm-leaning swap.',
+        plan: 'The weekly plan has EZ-bar curl (Mon) and Hammer Curl (#4, Thu). Incline DB curl (#2) is a good swap for the EZ-bar curl. Reverse curl ranks last for biceps because it mostly loads the forearms, so treat it as a forearm-leaning swap.',
         list: [
           { n: 'Preacher curl', note: 'Isolates the biceps best of the list.' },
           { n: 'Incline dumbbell curl', note: 'He wanted to put it first. Strong stretch on the biceps.' },
@@ -417,7 +431,7 @@
       ranking: {
         url: 'https://www.youtube.com/shorts/1nino-CA9EE', by: 'disciplinewithpriyansh', title: 'Ranking chest exercises (1 = best)',
         summary: 'Judged on muscle stretch, range of motion, tension and how easily you can progress the load.',
-        plan: 'Our plan has Incline DB Press (#1, Fri), Push-up (#6, Tue) and Machine Chest Press (#8, Wed). The machine press is a safe, stable choice and he says it suits people whose shoulders hurt with dumbbells. Pec deck fly (#3) is the machine option with more stretch.',
+        plan: 'The weekly plan has the bench press on Tue, and Incline DB Press (#1), Push-up plus (#6) and Pec deck fly (#3) on Fri. Machine Chest Press (#8) is the swap when you bench alone without safety bars, and he says it suits people whose shoulders hurt with dumbbells.',
         list: [
           { n: 'Incline dumbbell press', note: 'Good muscle stretch and range of motion. One of the best chest exercises.', ex: 'Incline DB Press' },
           { n: 'Incline Smith machine press', note: 'Very good. Add it to your plan with your eyes closed.' },
@@ -533,7 +547,7 @@
       ] },
     { name: 'Face & jaw', group: 'focus', region: 'Upper body', diff: 'easy', equip: 'free', kit: 'Bodyweight', tier: 'good',
       muscles: 'Cheek muscles (zygomaticus, buccinator), lips (orbicularis oris), jaw & under-chin muscles',
-      cue: 'Gentle face-yoga holds: cheek lift, cheek puff, jaw scoop. Evidence for looks changes is weak, so treat it as mobility and relaxation. Stop at any jaw pain or clicking (TMJ). Not in the 6-day plan: trained in the 3-Muscle Split on Thu / Sat.',
+      cue: 'Gentle face-yoga holds: cheek lift, cheek puff, jaw scoop. Evidence for looks changes is weak, so treat it as mobility and relaxation. Stop at any jaw pain or clicking (TMJ). In the weekly plan this is on Wednesday and Sunday.',
       see: [],
       elsewhere: '3-Muscle Split · Thu / Sat',
       find: 'face yoga cheek jaw exercises shorts',
@@ -688,7 +702,7 @@
       ranking: {
         url: 'https://www.youtube.com/shorts/SSPqp5VueEo', by: 'disciplinewithpriyansh', title: 'Ranking abs exercises (1 = best)',
         summary: 'Ranked for growing the abs. His logic: the abs bend the spine, so the best moves give a stretch, real load and easy progressive overload.',
-        plan: 'This ranks abs size, not running core stability. Plank (#10) and Dead Bug stay in our plan for trunk control, and Cable Crunch (#2) is the optional finisher. Hanging leg raises (#1) are advanced: build up with Dead Bug and reverse crunches first, and skip them if your lower back or shoulders complain.',
+        plan: 'This ranks abs size, not running core stability. The weekly plan uses Dead Bug (Mon), and Pallof Press and Side Plank (Thu), for trunk control. Plank (#10) and Cable Crunch (#2) are optional extras. Hanging leg raises (#1) are advanced: build up with Dead Bug and reverse crunches first, and skip them if your lower back or shoulders complain.',
         list: [
           { n: 'Hanging leg raises', note: 'King of the ab exercises. Grew his abs and his friends\u2019 in a few months.' },
           { n: 'Cable crunch', note: 'Proper tension on the abs and progressive overload is easy.', ex: 'Cable Crunch' },
@@ -863,7 +877,7 @@
         { d: 'tue', sets: '3 moves · 3 × 20' },
         { d: 'sat', sets: '3 moves · 2 × 20' }
       ],
-      cue: 'Standing circuit for hips, glutes and waist: (1) reverse leg raise + arm swing, (2) side leg raise each side, (3) step-back arm swing. Brace the core; 20 reps × 3 per move. Home-friendly — do after Tue and Sat runs.',
+      cue: 'Standing circuit for hips, glutes and waist: (1) reverse leg raise + arm swing, (2) side leg raise each side, (3) step-back arm swing. Brace the core; 20 reps × 3 per move. Home-friendly — do after a walk or an easy run.',
       video: 'https://www.youtube.com/shorts/5YLmdfxXEfs' },
     { name: 'Hip Flexor March & Lunge Stretch', group: 'glutes', diff: 'easy', equip: 'free', kit: 'Mat (+ mini band optional)', tier: 'required',
       days: [{ d: 'thu', sets: '2 × 10 marches + 30 s stretch each side' }, { d: 'sat', sets: '2 × 10 marches + 30 s stretch each side' }],
@@ -1108,8 +1122,8 @@
 
   function card(ex) {
     const dayTags = (ex.days || []).map(x => x.alt
-      ? `<span class="tag t-good">${x.d.toUpperCase()} · OR ${esc(x.or)} · ${esc(x.sets)}</span>`
-      : `<span class="tag t-day">${x.d.toUpperCase()} · ${esc(x.sets)}</span>`).join('');
+      ? `<span class="tag t-good">Old plan: ${x.d.toUpperCase()} · OR ${esc(x.or)} · ${esc(x.sets)}</span>`
+      : `<span class="tag t-day">Old plan: ${x.d.toUpperCase()} · ${esc(x.sets)}</span>`).join('');
     const altLine = a => {
       const inLib = LIBRARY.some(x => x.name === a.name);
       const name = inLib
@@ -1274,7 +1288,7 @@
       </div>`).join('');
     const listed = AREAS.flatMap(a => a.muscles).length;
     const cc = document.getElementById('coverage-count');
-    cc.textContent = `${covered} of ${focus.length} muscles trained this week` + (elsewhere ? ` · ${elsewhere} in the 3-Muscle Split only` : '') + (listed !== focus.length ? ` · ${focus.length - listed} not grouped` : '');
+    cc.textContent = `${covered} of ${focus.length} muscles in the older plan` + (elsewhere ? ` · ${elsewhere} in the 3-Muscle Split only` : '') + (listed !== focus.length ? ` · ${focus.length - listed} not grouped` : '');
     cc.className = 'text-xs font-semibold ' + (covered + elsewhere === focus.length && listed === focus.length ? 'text-emerald-700' : 'text-rose-700');
     document.getElementById('n-focus-c').textContent = focus.length;
 

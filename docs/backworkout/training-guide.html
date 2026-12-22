@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Back training guide — Manas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#059669; --accent-soft:#ecfdf5; --head:#f1f5f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.6; }
+  .top { background:#0f172a; color:#fff; padding:28px 16px 24px; }
+  .top .wrap { max-width:1080px; margin:0 auto; }
+  .top a { color:#a7f3d0; text-decoration:none; font-size:.8rem; font-weight:600; }
+  .top a:hover { color:#fff; }
+  .top-nav { display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:center; margin:0 0 .35rem; }
+  .top-nav .sep { color:#475569; }
+  .top-dd { position:relative; }
+  .top-dd > summary {
+    list-style:none; cursor:pointer; color:#a7f3d0; font-size:.8rem; font-weight:600;
+  }
+  .top-dd > summary::-webkit-details-marker { display:none; }
+  .top-dd > summary::after { content:" ▾"; opacity:.7; font-size:.7rem; }
+  .top-dd > summary:hover { color:#fff; }
+  .top-dd.is-active > summary { color:#fff; }
+  .top-dd-menu {
+    position:absolute; top:calc(100% + 6px); left:0; z-index:40;
+    min-width:11rem; padding:.35rem; background:#1e293b; border:1px solid #475569;
+    border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  .top-dd-menu a { display:block; padding:.4rem .65rem; border-radius:6px; }
+  .top-dd-menu a:hover { background:#334155; color:#fff; }
+  .top-dd-menu a[aria-current="page"] { background:#059669; color:#fff; }
+  .top h1 { border-top:none; padding-top:0; margin:.5rem 0 .25rem; font-size:1.9rem; font-weight:900; letter-spacing:-.02em; }
+  .top .sub { color:#cbd5e1; margin:0; }
+  .top .date { color:#94a3b8; font-size:.8rem; margin-top:.5rem; }
+  .layout { max-width:1080px; margin:0 auto; padding:20px 16px 60px; display:grid; grid-template-columns:240px minmax(0,1fr); gap:28px; }
+  nav#TOC { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto; font-size:.8rem; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  nav#TOC ul { list-style:none; margin:0; padding-left:0; }
+  nav#TOC ul ul { padding-left:12px; display:none; }
+  nav#TOC a { color:var(--muted); text-decoration:none; display:block; padding:3px 0; }
+  nav#TOC a:hover { color:var(--accent); }
+  main { min-width:0; }
+  h1 { font-size:1.45rem; font-weight:800; margin:2.2rem 0 .8rem; padding-top:.6rem; border-top:2px solid var(--line); letter-spacing:-.01em; }
+  main > h1:first-of-type { border-top:none; margin-top:0; }
+  h2 { font-size:1.12rem; font-weight:700; margin:1.6rem 0 .6rem; }
+  a { color:#047857; }
+  blockquote { margin:1rem 0; padding:.9rem 1.1rem; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:10px; }
+  blockquote p { margin:.3rem 0; }
+  .tbl { overflow-x:auto; margin:1rem 0 1.4rem; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  table { border-collapse:collapse; width:100%; font-size:.8rem; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+  th { background:var(--head); font-weight:700; white-space:nowrap; position:sticky; top:0; }
+  tr:last-child td { border-bottom:none; }
+  td strong { color:#065f46; }
+  code { background:var(--head); padding:1px 5px; border-radius:4px; }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav#TOC { position:static; max-height:none; } }
+  @media print { nav#TOC, .top a { display:none; } .layout { display:block; } }
+</style>
+<style>nav#TOC ul ul { display:block; } td { min-width:3.2rem; } td:first-child:has(+ td + td + td + td) { min-width:0; width:2rem; } td:nth-child(2) { min-width:11rem; } td:first-child:not(:has(+ td + td + td + td)) { min-width:8rem; }</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="top-nav">
+    <a href="../../index.html">← Health site home</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a href="../../index.html#weekly-plan">Weekly plan</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Library</summary>
+      <div class="top-dd-menu">
+        <a href="../../library/">Exercise Library</a>
+        <a href="../muscle-targets/">Muscle Targets</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Encyclopedia</summary>
+      <div class="top-dd-menu">
+        <a href="../legworkout/">Leg Encyclopedia</a>
+        <a href="../chestworkout/">Chest Encyclopedia</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd is-active">
+      <summary>Training guides</summary>
+      <div class="top-dd-menu">
+        <a href="../weeklyschedule/training-guide.html">Weekly schedule (master)</a>
+        <a href="../backworkout/training-guide.html" aria-current="page">Back</a>
+        <a href="../chestworkout/training-guide.html">Chest and triceps</a>
+        <a href="../forearmworkout/training-guide.html">Forearm and finger</a>
+        <a href="../neckworkout/training-guide.html">Neck</a>
+        <a href="../shoulderworkout/training-guide.html">Shoulder</a>
+      </div>
+    </details>
+  </div>
+  <h1>Back training guide</h1>
+  <p class="date">Dec 21, 2026 · Markdown version: <a href="training-guide.md">training-guide.md</a> · <a href="https://claude.ai/artifact/P7vTnz6RSvLDkdC4BU9jyJ">Editable original in Claude Docs</a></p>
+</div></header>
+<div class="layout">
+<nav id="TOC"><ul>
+<li><a href="#muscles-to-train" id="toc-muscles-to-train">Muscles to
+train</a>
+<ul>
+<li><a href="#main-muscles" id="toc-main-muscles">Main muscles</a></li>
+<li><a href="#small-muscles-that-need-their-own-exercises"
+id="toc-small-muscles-that-need-their-own-exercises">Small muscles that
+need their own exercises</a></li>
+<li><a href="#biceps" id="toc-biceps">Biceps</a></li>
+</ul></li>
+<li><a href="#weekly-plan" id="toc-weekly-plan">Weekly plan</a>
+<ul>
+<li><a href="#session-a" id="toc-session-a">Session A</a></li>
+<li><a href="#session-b" id="toc-session-b">Session B</a></li>
+</ul></li>
+<li><a href="#how-to-run-each-session"
+id="toc-how-to-run-each-session">How to run each session</a></li>
+<li><a href="#progression" id="toc-progression">Progression</a></li>
+<li><a href="#when-to-stop" id="toc-when-to-stop">When to stop</a></li>
+<li><a href="#what-to-expect" id="toc-what-to-expect">What to
+expect</a></li>
+</ul></nav>
+<main>
+<p>Train your back and biceps twice a week with two alternating sessions, A and B. Together they cover the eight back muscle groups that matter for strength, posture, and shoulder and lower-back health, plus all three biceps muscles. Each session takes about 50 minutes.</p>
+<h1 id="muscles-to-train">Muscles to train</h1>
+<p>In the back, four main muscle groups do most of the work. Four smaller ones need their own exercises because the big lifts barely reach them.</p>
+<h2 id="main-muscles">Main muscles</h2>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 25%" />
+<col style="width: 35%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Muscle</th>
+<th>Where</th>
+<th>Why it matters</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Latissimus dorsi (lats)</td>
+<td>From under the armpit down to the lower back</td>
+<td>Main pulling muscle; gives the back its width and strength</td>
+<td>Lat pulldown (A), assisted pull-up (B)</td>
+</tr>
+<tr class="even">
+<td>Middle back (middle traps, rhomboids)</td>
+<td>Between the shoulder blades</td>
+<td>Pulls the shoulder blades together; holds an upright posture</td>
+<td>Seated cable row (A), single-arm dumbbell row (B)</td>
+</tr>
+<tr class="odd">
+<td>Upper traps</td>
+<td>From the neck to the top of the shoulders</td>
+<td>Supports the shoulders and neck; carrying strength</td>
+<td>Suitcase carry (A)</td>
+</tr>
+<tr class="even">
+<td>Erector spinae</td>
+<td>One column of muscle on each side of the spine</td>
+<td>Keeps the spine upright; protects the lower back when lifting</td>
+<td>Romanian deadlift (A), back extension (B)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="small-muscles-that-need-their-own-exercises">Small muscles that need their own exercises</h2>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 20%" />
+<col style="width: 35%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Muscle</th>
+<th>Where</th>
+<th>Why it matters</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lower traps</td>
+<td>Lower part of the trapezius, below the shoulder blades</td>
+<td>Pulls the shoulder blades down; counters rounded shoulders</td>
+<td>Face pull (A), cable Y-raise (B)</td>
+</tr>
+<tr class="even">
+<td>Rear deltoids</td>
+<td>Back of the shoulder</td>
+<td>Balances the chest and front shoulders; keeps shoulders pulled back</td>
+<td>Face pull (A), reverse pec-deck fly (B)</td>
+</tr>
+<tr class="odd">
+<td>Rotator cuff (infraspinatus, teres minor)</td>
+<td>On the shoulder blade</td>
+<td>Stabilises the shoulder joint; prevents shoulder injuries</td>
+<td>External rotation (A), light external rotations in every warm-up</td>
+</tr>
+<tr class="even">
+<td>Quadratus lumborum (QL)</td>
+<td>Deep, on either side of the lower spine</td>
+<td>Stops the trunk bending sideways; stabilises the lower back</td>
+<td>Suitcase carry (A), side plank (B)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="biceps">Biceps</h2>
+<p>Every pull in both sessions already works the biceps. One curl per session adds dedicated work for the three muscles that bend the elbow.</p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 26%" />
+<col style="width: 37%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Muscle</th>
+<th>Where</th>
+<th>Why it matters</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Biceps brachii (long and short heads)</td>
+<td>Front of the upper arm</td>
+<td>Bends the elbow and turns the palm up; main arm-pulling strength</td>
+<td>EZ-bar curl (A), all pulls</td>
+</tr>
+<tr class="even">
+<td>Brachialis</td>
+<td>Under the biceps, lower half of the upper arm</td>
+<td>Strongest elbow bender; adds arm thickness</td>
+<td>Hammer curl (B)</td>
+</tr>
+<tr class="odd">
+<td>Brachioradialis</td>
+<td>Top of the forearm, from the elbow towards the thumb</td>
+<td>Bends the elbow with a neutral grip; forearm and grip strength</td>
+<td>Hammer curl (B), carries</td>
+</tr>
+</tbody>
+</table>
+<h1 id="weekly-plan">Weekly plan</h1>
+<p>This guide is part of your <a href="../weeklyschedule/training-guide.html">Weekly training schedule</a>, the master plan for what to do on each day.</p>
+<p>Do Session A on Monday and Session B on Thursday. Both sessions train the lats, middle back and lower back; between them they cover all eight back muscle groups. Each session also has one dedicated biceps exercise near the end.</p>
+<h2 id="session-a">Session A</h2>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 30%" />
+<col style="width: 28%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Exercise</th>
+<th>Muscles</th>
+<th>Sets × reps</th>
+<th>Rest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Lat pulldown</td>
+<td>Lats</td>
+<td>3 × 8–12</td>
+<td>90 s–2 min</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Seated cable row</td>
+<td>Middle back, lats</td>
+<td>3 × 8–12</td>
+<td>90 s–2 min</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Romanian deadlift (dumbbell or barbell)</td>
+<td>Erector spinae, glutes, hamstrings</td>
+<td>3 × 8–12</td>
+<td>2 min</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Face pull</td>
+<td>Rear delts, middle and lower traps</td>
+<td>3 × 12–15</td>
+<td>60 s</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Band or cable external rotation</td>
+<td>Rotator cuff</td>
+<td>2 × 12–15 per arm</td>
+<td>60 s</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>EZ-bar curl</td>
+<td>Biceps (both heads)</td>
+<td>3 × 8–12</td>
+<td>60–90 s</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Suitcase carry (weight in one hand)</td>
+<td>QL, upper traps, grip</td>
+<td>3 × 30–40 m per side</td>
+<td>60–90 s</td>
+</tr>
+</tbody>
+</table>
+<h2 id="session-b">Session B</h2>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 38%" />
+<col style="width: 20%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Exercise</th>
+<th>Muscles</th>
+<th>Sets × reps</th>
+<th>Rest</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Assisted pull-up (or pull-up)</td>
+<td>Lats</td>
+<td>3 × 8–12</td>
+<td>90 s–2 min</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Single-arm dumbbell row</td>
+<td>Middle back, lats</td>
+<td>3 × 8–12 per arm</td>
+<td>90 s</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Back extension</td>
+<td>Erector spinae</td>
+<td>3 × 10–15</td>
+<td>90 s</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Reverse pec-deck fly</td>
+<td>Rear delts</td>
+<td>3 × 12–15</td>
+<td>60 s</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Cable Y-raise (low pulleys, cables crossed, arms rise into a Y)</td>
+<td>Lower traps</td>
+<td>3 × 10–15</td>
+<td>60 s</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Hammer curl (dumbbells, palms facing in)</td>
+<td>Brachialis, brachioradialis, biceps</td>
+<td>3 × 10–12</td>
+<td>60–90 s</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Side plank</td>
+<td>QL</td>
+<td>3 × 20–40 s per side</td>
+<td>45–60 s</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Dead hang (feet lightly on a box at first)</td>
+<td>Grip, lats, shoulders</td>
+<td>2–3 × 20–30 s</td>
+<td>60 s</td>
+</tr>
+</tbody>
+</table>
+<h1 id="how-to-run-each-session">How to run each session</h1>
+<p>Warm up, then do the exercises in the order listed: heavy back lifts first while you are fresh, then the light shoulder-blade work, then biceps, with carries, core and hangs last.</p>
+<ol type="1">
+<li><strong>General warm-up (3–5 min):</strong> rowing machine, cross-trainer or brisk walk.</li>
+<li><strong>Back activation:</strong> 10–15 band pull-aparts, 10 light band external rotations per arm, and 5 bird-dogs per side.</li>
+<li><strong>Warm-up sets:</strong> 1–2 sets of the first exercise at about half your working weight.</li>
+<li><strong>Working sets:</strong> follow the sets, reps and rest in the session table.</li>
+</ol>
+<h1 id="progression">Progression</h1>
+<p>Add weight only when you hit the top of the rep range on every set with clean form; this is what builds strength safely over months.</p>
+<ol type="1">
+<li><strong>Choose the weight:</strong> end each set with 1–2 reps still in reserve. Never train to failure.</li>
+<li><strong>Move up:</strong> once all sets reach the top of the range (for example 3 × 12), add the smallest step available (about 2.5–5%, or the next dumbbell) and drop back to the bottom of the range. For assisted pull-ups, reduce the assistance instead; switch to unassisted pull-ups once you can do 3 × 8 with no help.</li>
+<li><strong>Small muscles:</strong> for face pulls, external rotations, Y-raises and reverse flies, add reps first and weight rarely. Keep them light.</li>
+<li><strong>Carries, side planks and dead hangs:</strong> add 10 m or 10 s before adding weight. For dead hangs, first take your feet off the box, then build up to 60 s; no added weight is needed.</li>
+<li><strong>Easy week:</strong> every 6–8 weeks, do one week with half the sets at slightly lighter weight.</li>
+<li><strong>Log every session:</strong> write down the weight and reps for each exercise so you know when to move up.</li>
+</ol>
+<h1 id="when-to-stop">When to stop</h1>
+<p>Muscle soreness for 1–2 days after a session is normal. Stop and see a doctor or physiotherapist if you get any of these:</p>
+<ul>
+<li>Sharp pain during a lift</li>
+<li>Pain that shoots down a leg or an arm</li>
+<li>Numbness or tingling</li>
+<li>Elbow, shoulder or other joint pain that gets worse over several sessions instead of easing</li>
+</ul>
+<p>If you already have a back, shoulder or elbow problem, get it assessed before you load the Romanian deadlift or back extension.</p>
+<h1 id="what-to-expect">What to expect</h1>
+<p>With two sessions every week, most people see these changes:</p>
+<ul>
+<li><strong>Weeks 4–8:</strong> noticeably stronger; the lifts feel steady and controlled.</li>
+<li><strong>Weeks 8–12:</strong> visible muscle change in the back and arms; shoulders sit further back.</li>
+<li><strong>Months 3–6:</strong> better posture, fewer back aches, and a strong, balanced back.</li>
+</ul>
+</main>
+</div>
+<script>
+  document.querySelectorAll('main table').forEach(t=>{const w=document.createElement('div');w.className='tbl';t.parentNode.insertBefore(w,t);w.appendChild(t);});
+</script>
+</body>
+</html>

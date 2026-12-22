@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Forearm and finger training guide — Manas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#059669; --accent-soft:#ecfdf5; --head:#f1f5f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.6; }
+  .top { background:#0f172a; color:#fff; padding:28px 16px 24px; }
+  .top .wrap { max-width:1080px; margin:0 auto; }
+  .top a { color:#a7f3d0; text-decoration:none; font-size:.8rem; font-weight:600; }
+  .top a:hover { color:#fff; }
+  .top-nav { display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:center; margin:0 0 .35rem; }
+  .top-nav .sep { color:#475569; }
+  .top-dd { position:relative; }
+  .top-dd > summary {
+    list-style:none; cursor:pointer; color:#a7f3d0; font-size:.8rem; font-weight:600;
+  }
+  .top-dd > summary::-webkit-details-marker { display:none; }
+  .top-dd > summary::after { content:" ▾"; opacity:.7; font-size:.7rem; }
+  .top-dd > summary:hover { color:#fff; }
+  .top-dd.is-active > summary { color:#fff; }
+  .top-dd-menu {
+    position:absolute; top:calc(100% + 6px); left:0; z-index:40;
+    min-width:11rem; padding:.35rem; background:#1e293b; border:1px solid #475569;
+    border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  .top-dd-menu a { display:block; padding:.4rem .65rem; border-radius:6px; }
+  .top-dd-menu a:hover { background:#334155; color:#fff; }
+  .top-dd-menu a[aria-current="page"] { background:#059669; color:#fff; }
+  .top h1 { border-top:none; padding-top:0; margin:.5rem 0 .25rem; font-size:1.9rem; font-weight:900; letter-spacing:-.02em; }
+  .top .sub { color:#cbd5e1; margin:0; }
+  .top .date { color:#94a3b8; font-size:.8rem; margin-top:.5rem; }
+  .layout { max-width:1080px; margin:0 auto; padding:20px 16px 60px; display:grid; grid-template-columns:240px minmax(0,1fr); gap:28px; }
+  nav#TOC { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto; font-size:.8rem; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  nav#TOC ul { list-style:none; margin:0; padding-left:0; }
+  nav#TOC ul ul { padding-left:12px; display:none; }
+  nav#TOC a { color:var(--muted); text-decoration:none; display:block; padding:3px 0; }
+  nav#TOC a:hover { color:var(--accent); }
+  main { min-width:0; }
+  h1 { font-size:1.45rem; font-weight:800; margin:2.2rem 0 .8rem; padding-top:.6rem; border-top:2px solid var(--line); letter-spacing:-.01em; }
+  main > h1:first-of-type { border-top:none; margin-top:0; }
+  h2 { font-size:1.12rem; font-weight:700; margin:1.6rem 0 .6rem; }
+  a { color:#047857; }
+  blockquote { margin:1rem 0; padding:.9rem 1.1rem; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:10px; }
+  blockquote p { margin:.3rem 0; }
+  .tbl { overflow-x:auto; margin:1rem 0 1.4rem; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  table { border-collapse:collapse; width:100%; font-size:.8rem; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+  th { background:var(--head); font-weight:700; white-space:nowrap; position:sticky; top:0; }
+  tr:last-child td { border-bottom:none; }
+  td strong { color:#065f46; }
+  code { background:var(--head); padding:1px 5px; border-radius:4px; }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav#TOC { position:static; max-height:none; } }
+  @media print { nav#TOC, .top a { display:none; } .layout { display:block; } }
+</style>
+<style>nav#TOC ul ul { display:block; } td { min-width:3.2rem; } td:first-child:has(+ td + td + td + td) { min-width:0; width:2rem; } td:nth-child(2) { min-width:11rem; } td:first-child:not(:has(+ td + td + td + td)) { min-width:8rem; }</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="top-nav">
+    <a href="../../index.html">← Health site home</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a href="../../index.html#weekly-plan">Weekly plan</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Library</summary>
+      <div class="top-dd-menu">
+        <a href="../../library/">Exercise Library</a>
+        <a href="../muscle-targets/">Muscle Targets</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Encyclopedia</summary>
+      <div class="top-dd-menu">
+        <a href="../legworkout/">Leg Encyclopedia</a>
+        <a href="../chestworkout/">Chest Encyclopedia</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd is-active">
+      <summary>Training guides</summary>
+      <div class="top-dd-menu">
+        <a href="../weeklyschedule/training-guide.html">Weekly schedule (master)</a>
+        <a href="../backworkout/training-guide.html">Back</a>
+        <a href="../chestworkout/training-guide.html">Chest and triceps</a>
+        <a href="../forearmworkout/training-guide.html" aria-current="page">Forearm and finger</a>
+        <a href="../neckworkout/training-guide.html">Neck</a>
+        <a href="../shoulderworkout/training-guide.html">Shoulder</a>
+      </div>
+    </details>
+  </div>
+  <h1>Forearm and finger training guide</h1>
+  <p class="date">Dec 21, 2026 · Markdown version: <a href="training-guide.md">training-guide.md</a> · <a href="https://claude.ai/artifact/9R33mKFBM6Dos4zuCGCJ1m">Editable original in Claude Docs</a></p>
+</div></header>
+<div class="layout">
+<nav id="TOC"><ul>
+<li><a href="#muscles-to-train" id="toc-muscles-to-train">Muscles to
+train</a></li>
+<li><a href="#weekly-plan" id="toc-weekly-plan">Weekly plan</a>
+<ul>
+<li><a href="#strength-routine" id="toc-strength-routine">Strength
+routine</a></li>
+<li><a href="#stretch-routine" id="toc-stretch-routine">Stretch
+routine</a></li>
+</ul></li>
+<li><a href="#how-to-run-it" id="toc-how-to-run-it">How to run
+it</a></li>
+<li><a href="#progression" id="toc-progression">Progression</a></li>
+<li><a href="#when-to-stop" id="toc-when-to-stop">When to stop</a></li>
+<li><a href="#what-to-expect" id="toc-what-to-expect">What to
+expect</a></li>
+</ul></nav>
+<main>
+<p>Train your forearms and fingers with one short strength routine a week and a stretch routine after every back and chest session. Besides dumbbells and a barbell, you need a finger extensor band (a small rubber loop that goes round the fingertips, sold as a “hand extensor band” or “finger stretcher”; a thick rubber band works too) and a tennis ball. The strength routine takes about 15 minutes and the stretches about 6.</p>
+<h1 id="muscles-to-train">Muscles to train</h1>
+<p>Your back plan already trains the brachioradialis and holding grip through hammer curls, carries and dead hangs. This guide adds the forearm and finger muscles those exercises miss.</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 26%" />
+<col style="width: 33%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Muscle</th>
+<th>Where</th>
+<th>Why it matters</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wrist flexors</td>
+<td>Inner side of the forearm, palm side</td>
+<td>Bend the wrist; hold the wrist firm when you grip and press</td>
+<td>Dumbbell wrist curl, tennis-ball forearm roll, wrist flexor stretch</td>
+</tr>
+<tr class="even">
+<td>Wrist extensors</td>
+<td>Outer side of the forearm, back-of-hand side</td>
+<td>Lift the back of the hand; balance the flexors and protect the outer elbow</td>
+<td>Dumbbell reverse wrist curl, tennis-ball forearm roll, wrist extensor stretch</td>
+</tr>
+<tr class="odd">
+<td>Finger flexors</td>
+<td>Deep in the inner forearm, with tendons running into the fingers</td>
+<td>Close the fingers; crushing grip for opening jars and carrying bags</td>
+<td>Barbell finger curl, tendon glides</td>
+</tr>
+<tr class="even">
+<td>Finger extensors</td>
+<td>Back of the forearm, with tendons over the back of the hand</td>
+<td>Open the hand; balance the gripping muscles, which are far stronger</td>
+<td>Band finger extension</td>
+</tr>
+<tr class="odd">
+<td>Forearm rotators (pronators and supinators)</td>
+<td>Near the elbow and wrist, wrapping around the forearm</td>
+<td>Turn the palm up and down; turning keys, door handles and screwdrivers</td>
+<td>Dumbbell rotation</td>
+</tr>
+<tr class="even">
+<td>Thumb muscles</td>
+<td>Fleshy pad at the base of the thumb</td>
+<td>Pinch grip; holding plates, books and a phone; opening lids</td>
+<td>Plate pinch hold, thumb stretch</td>
+</tr>
+<tr class="odd">
+<td>Small hand muscles</td>
+<td>Inside the hand, between the finger bones</td>
+<td>Spread and steady the fingers; fine control</td>
+<td>Band finger extension (fingers spread wide), finger spreads in the warm-up</td>
+</tr>
+</tbody>
+</table>
+<h1 id="weekly-plan">Weekly plan</h1>
+<p>This guide is part of your <a href="../weeklyschedule/training-guide.html">Weekly training schedule</a>, the master plan for what to do on each day.</p>
+<p>Do the strength routine once a week, at the end of chest Session B on Friday; it adds about 15 minutes. Chest days barely use your grip, so your forearms are fresh, and Friday leaves three days before Monday’s back session, which needs a strong grip. If Friday runs too long, do the stretches at home instead. Avoid Wednesday and Sunday, the day before a back session.</p>
+<p>If you miss a Friday, skip the routine until the next Friday; your back sessions already train your grip. Do the stretch routine after each back and chest session, on Monday, Tuesday, Thursday and Friday.</p>
+<h2 id="strength-routine">Strength routine</h2>
+<p>Do all six exercises every week, in this order:</p>
+<ol type="1">
+<li>Do exercise 1, then go straight to exercise 2. Rest 45 s. Do 1 and 2 once more.</li>
+<li>Do exercise 3, then go straight to exercise 4. Rest 45 s. Do 3 and 4 once more.</li>
+<li>Do exercise 5, then go straight to exercise 6. Rest 45 s. Do 5 and 6 once more.</li>
+</ol>
+<p>The Alternative column is a swap, not an extra: use it only in place of an exercise when you don’t have its equipment or it hurts a joint.</p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 37%" />
+<col style="width: 13%" />
+<col style="width: 8%" />
+<col style="width: 10%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Exercise</th>
+<th>Muscles</th>
+<th>Sets × reps</th>
+<th>Rest</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Dumbbell wrist curl (forearms on a bench or your thighs, palms up, wrists just past the edge)</td>
+<td>Wrist flexors</td>
+<td>2 × 12–15</td>
+<td>None; go straight to 2</td>
+<td>Barbell wrist curl (same position, both hands on the bar)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Dumbbell reverse wrist curl (forearms on a bench or your thighs, palms down, a lighter dumbbell)</td>
+<td>Wrist extensors</td>
+<td>2 × 12–15</td>
+<td>45 s, then repeat 1 and 2</td>
+<td>Barbell reverse wrist curl (same position, light bar)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Barbell finger curl (sit with forearms on your thighs, hold the bar palms up, let it roll down to your fingertips, then close your hands)</td>
+<td>Finger flexors</td>
+<td>2 × 12–15</td>
+<td>None; go straight to 4</td>
+<td>Tennis-ball squeeze (squeeze hard for 3 s, then relax; 2 × 15–20 per hand)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Band finger extension (finger extensor band round all five fingertips; open the hand as wide as you can, then close slowly)</td>
+<td>Finger extensors, small hand muscles</td>
+<td>2 × 15–20 per hand</td>
+<td>45 s, then repeat 3 and 4</td>
+<td>Thick rubber band round the fingertips; double it if too easy</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Dumbbell rotation (sit with forearm on your thigh, grip a light dumbbell next to its bottom end so the other end points up, then turn the palm up and down slowly)</td>
+<td>Forearm rotators</td>
+<td>2 × 10–15 each way, per arm</td>
+<td>None; go straight to 6</td>
+<td>Towel wring (twist a rolled towel hard one way, then the other; 2 × 10 each way)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Plate pinch hold (pinch two 5 kg plates together, smooth sides out, and hold them at your side)</td>
+<td>Thumb muscles, finger flexors</td>
+<td>2 × 20–30 s per hand</td>
+<td>45 s, then repeat 5 and 6</td>
+<td>Dumbbell head pinch (pinch a hexagonal dumbbell by one end and hold)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-routine">Stretch routine</h2>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 40%" />
+<col style="width: 13%" />
+<col style="width: 9%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Stretch</th>
+<th>Muscles</th>
+<th>Sets × hold</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Tennis-ball forearm roll (rest the forearm on a table over a tennis ball; roll slowly from wrist to just below the elbow, inner side, then outer side)</td>
+<td>Wrist flexors and extensors</td>
+<td>30 s per side, per arm</td>
+<td>Massage the forearm with the thumb of the other hand</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Wrist flexor stretch (arm straight in front, palm up; gently pull the fingers down and back with the other hand)</td>
+<td>Wrist and finger flexors</td>
+<td>1 × 30 s per arm</td>
+<td>Prayer stretch (palms together in front of the chest, lower the hands until you feel a stretch)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Wrist extensor stretch (arm straight in front, palm down; gently pull the hand down and towards you with the other hand)</td>
+<td>Wrist extensors</td>
+<td>1 × 30 s per arm</td>
+<td>Reverse prayer stretch (backs of the hands together, fingers pointing down, raise the hands gently)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Tendon glides (move the fingers slowly through five positions: straight, hook, full fist, flat fist, tabletop)</td>
+<td>Finger flexors and their tendons</td>
+<td>1 × 5 rounds</td>
+<td>Slow fist and open (close into a full fist, then open and spread the fingers wide; 10 times)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Thumb stretch (gently pull the thumb back and away from the palm)</td>
+<td>Thumb muscles</td>
+<td>1 × 20–30 s per hand</td>
+<td>Thumb circles (10 slow circles each way)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="how-to-run-it">How to run it</h1>
+<p>Work from the bigger forearm muscles to the small hand muscles: wrists first, then fingers, then rotation and pinch, and finish with the tennis-ball roll and the stretches.</p>
+<ol type="1">
+<li><strong>General warm-up:</strong> none needed at the end of a chest session; on its own, do 3–5 min of brisk walking or cross-trainer first.</li>
+<li><strong>Wrist and hand activation:</strong> 10 slow wrist circles each way, 10 fist clenches and 10 finger spreads.</li>
+<li><strong>Warm-up sets:</strong> one light set of the wrist curl at about half your working weight.</li>
+<li><strong>Working sets:</strong> the three pairs in the strength routine table, in order.</li>
+<li><strong>Release and stretch:</strong> the tennis-ball forearm roll, then the stretches in table order.</li>
+</ol>
+<h1 id="progression">Progression</h1>
+<p>Forearm muscles are small and their tendons adapt slowly, so add reps first and weight only rarely.</p>
+<ol type="1">
+<li><strong>Choose the weight:</strong> end each set with 1–2 reps still in reserve. Never train to failure. Start light: for most people, 4–8 kg dumbbells for wrist curls, less for reverse curls and rotations.</li>
+<li><strong>Move up:</strong> once both sets reach the top of the range, add the smallest step available (the next dumbbell, or 1.25 kg per side on the barbell) and drop back to the bottom of the range.</li>
+<li><strong>Dumbbell rotation:</strong> the long lever makes small weight jumps feel big, so move to the next dumbbell only after 2 × 15 each way feels easy, and keep the movement slow and pain-free at the elbow.</li>
+<li><strong>Band, ball and pinch work:</strong> for band finger extensions and tennis-ball squeezes, move to a thicker band or a firmer ball once 2 × 20 is easy. For plate pinches, build up to 45 s, then pinch two 10 kg plates.</li>
+<li><strong>Stretches:</strong> hold each one a little longer over time, up to 45 s; never push harder into the stretch. You should feel a gentle pull, not pain. Press lightly on the tennis ball, and keep it off the wrist bones and the inside of the elbow.</li>
+<li><strong>Easy week:</strong> take it in the same week as your back and chest plans’ easy week, with one set of each exercise.</li>
+<li><strong>Log every session:</strong> write down the weight, reps and hold times so you know when to move up.</li>
+</ol>
+<h1 id="when-to-stop">When to stop</h1>
+<p>Mild forearm soreness for 1–2 days after the strength routine is normal. Stop and see a doctor or physiotherapist if you get any of these:</p>
+<ul>
+<li>Sharp pain in the wrist during a lift or stretch</li>
+<li>Pain on the outer or inner side of the elbow that lingers or gets worse over several sessions</li>
+<li>Pain at the base of the thumb during pinches or the thumb stretch</li>
+<li>Numbness or tingling in the fingers, especially the thumb, index and middle fingers</li>
+<li>A finger that clicks, catches or locks when you bend or straighten it</li>
+<li>Swelling around the wrist or finger joints</li>
+</ul>
+<p>If you already have a wrist, elbow or finger problem, get it assessed before you start the wrist and finger curls.</p>
+<h1 id="what-to-expect">What to expect</h1>
+<p>With the strength routine once a week and the stretches after every back and chest session, most people see these changes:</p>
+<ul>
+<li><strong>Weeks 4–8:</strong> a firmer grip and pinch; wrists feel steadier on the bench press and rows.</li>
+<li><strong>Weeks 8–12:</strong> carries and dead hangs last longer; fingers and wrists feel looser in the morning and after typing.</li>
+<li><strong>Months 3–6:</strong> stronger, more resilient wrists, thumbs and elbows, and a grip that no longer limits your back exercises.</li>
+</ul>
+</main>
+</div>
+<script>
+  document.querySelectorAll('main table').forEach(t=>{const w=document.createElement('div');w.className='tbl';t.parentNode.insertBefore(w,t);w.appendChild(t);});
+</script>
+</body>
+</html>
