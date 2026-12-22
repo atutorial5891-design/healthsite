@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Diet guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#059669; --accent-soft:#ecfdf5; --head:#f1f5f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.6; }
+  .top { background:#0f172a; color:#fff; padding:28px 16px 24px; }
+  .top .wrap { max-width:1080px; margin:0 auto; }
+  .top a { color:#a7f3d0; text-decoration:none; font-size:.8rem; font-weight:600; }
+  .top a:hover { color:#fff; }
+  .top-nav { display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:center; margin:0 0 .35rem; }
+  .top-nav .sep { color:#475569; }
+  .top-dd { position:relative; }
+  .top-dd > summary {
+    list-style:none; cursor:pointer; color:#a7f3d0; font-size:.8rem; font-weight:600;
+  }
+  .top-dd > summary::-webkit-details-marker { display:none; }
+  .top-dd > summary::after { content:" ▾"; opacity:.7; font-size:.7rem; }
+  .top-dd > summary:hover { color:#fff; }
+  .top-dd.is-active > summary { color:#fff; }
+  .top-dd-menu {
+    position:absolute; top:calc(100% + 6px); left:0; z-index:40;
+    min-width:11rem; padding:.35rem; background:#1e293b; border:1px solid #475569;
+    border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  .top-dd-menu a { display:block; padding:.4rem .65rem; border-radius:6px; }
+  .top-dd-menu a:hover { background:#334155; color:#fff; }
+  .top-dd-menu a[aria-current="page"] { background:#059669; color:#fff; }
+  .top h1 { border-top:none; padding-top:0; margin:.5rem 0 .25rem; font-size:1.9rem; font-weight:900; letter-spacing:-.02em; }
+  .top .sub { color:#cbd5e1; margin:0; }
+  .top .date { color:#94a3b8; font-size:.8rem; margin-top:.5rem; }
+  .layout { max-width:1080px; margin:0 auto; padding:20px 16px 60px; display:grid; grid-template-columns:240px minmax(0,1fr); gap:28px; }
+  nav#TOC { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto; font-size:.8rem; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  nav#TOC ul { list-style:none; margin:0; padding-left:0; }
+  nav#TOC ul ul { padding-left:12px; display:none; }
+  nav#TOC a { color:var(--muted); text-decoration:none; display:block; padding:3px 0; }
+  nav#TOC a:hover { color:var(--accent); }
+  main { min-width:0; }
+  h1 { font-size:1.45rem; font-weight:800; margin:2.2rem 0 .8rem; padding-top:.6rem; border-top:2px solid var(--line); letter-spacing:-.01em; }
+  main > h1:first-of-type { border-top:none; margin-top:0; }
+  h2 { font-size:1.12rem; font-weight:700; margin:1.6rem 0 .6rem; }
+  a { color:#047857; }
+  blockquote { margin:1rem 0; padding:.9rem 1.1rem; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:10px; }
+  blockquote p { margin:.3rem 0; }
+  .tbl { overflow-x:auto; margin:1rem 0 1.4rem; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  table { border-collapse:collapse; width:100%; font-size:.8rem; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+  th { background:var(--head); font-weight:700; white-space:nowrap; position:sticky; top:0; }
+  tr:last-child td { border-bottom:none; }
+  td strong { color:#065f46; }
+  code { background:var(--head); padding:1px 5px; border-radius:4px; }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav#TOC { position:static; max-height:none; } }
+  @media print { nav#TOC, .top a { display:none; } .layout { display:block; } }
+</style>
+<style>nav#TOC ul ul { display:block; } td { min-width:3.2rem; } td:first-child { min-width:6.5rem; } td:nth-child(2) { min-width:7rem; } th { white-space:normal; }</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="top-nav">
+    <a href="../../index.html">← Health site home</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a href="../../index.html#weekly-plan">Weekly plan</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Library</summary>
+      <div class="top-dd-menu">
+        <a href="../../library/">Exercise Library</a>
+        <a href="../muscle-targets/">Muscle Targets</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Encyclopedia</summary>
+      <div class="top-dd-menu">
+        <a href="../legworkout/">Leg Encyclopedia</a>
+        <a href="../chestworkout/">Chest Encyclopedia</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd is-active">
+      <summary>Training guides</summary>
+      <div class="top-dd-menu">
+        <a href="../weeklyschedule/training-guide.html">Weekly schedule (master)</a>
+        <a href="../backworkout/training-guide.html">Back</a>
+        <a href="../chestworkout/training-guide.html">Chest and triceps</a>
+        <a href="../forearmworkout/training-guide.html">Forearm and finger</a>
+        <a href="../neckworkout/training-guide.html">Neck</a>
+        <a href="../shoulderworkout/training-guide.html">Shoulder</a>
+        <a href="../dietplan/diet-guide.html" aria-current="page">Diet guide</a>
+        <a href="../dietplan/diet-guide.html">Diet guide</a>
+      </div>
+    </details>
+  </div>
+  <h1>Diet guide</h1>
+  <p class="sub">Vegetarian and low in oil: what to eat, when, and why</p>
+  <p class="date">Dec 22, 2026 · Markdown version: <a href="diet-guide.md">diet-guide.md</a> · <a href="https://claude.ai/artifact/7Jcx85Bhdr4n2Bam2dGEBD">Editable original in Claude Docs</a></p>
+</div></header>
+<div class="layout">
+<nav id="TOC">
+<ul>
+<li><a href="#at-a-glance" id="toc-at-a-glance">At a glance</a></li>
+<li><a href="#what-to-fix-in-this-order" id="toc-what-to-fix-in-this-order">What to fix, in this order</a></li>
+<li><a href="#suggested-daily-plan" id="toc-suggested-daily-plan">Suggested daily plan</a>
+<ul>
+<li><a href="#weekly-rotation" id="toc-weekly-rotation">Weekly rotation</a></li>
+<li><a href="#seasonal-fruit" id="toc-seasonal-fruit">Seasonal fruit</a></li>
+<li><a href="#swaps-with-about-13-g-of-protein" id="toc-swaps-with-about-13-g-of-protein">Swaps with about 13 g of protein</a></li>
+<li><a href="#fitting-it-around-your-training" id="toc-fitting-it-around-your-training">Fitting it around your training</a></li>
+</ul></li>
+<li><a href="#is-this-enough-for-regular-gym" id="toc-is-this-enough-for-regular-gym">Is this enough for regular gym?</a>
+<ul>
+<li><a href="#whey-isolate-what-it-is-and-whether-you-need-it" id="toc-whey-isolate-what-it-is-and-whether-you-need-it">Whey isolate: what it is and whether you need it</a></li>
+<li><a href="#creatine-optional" id="toc-creatine-optional">Creatine (optional)</a></li>
+</ul></li>
+<li><a href="#seeds-how-much-and-how-often" id="toc-seeds-how-much-and-how-often">Seeds: how much and how often</a>
+<ul>
+<li><a href="#why-no-gap-is-needed" id="toc-why-no-gap-is-needed">Why no gap is needed</a></li>
+<li><a href="#when-to-take-a-break" id="toc-when-to-take-a-break">When to take a break</a></li>
+<li><a href="#how-to-eat-them" id="toc-how-to-eat-them">How to eat them</a></li>
+</ul></li>
+<li><a href="#fish-oil-how-much-and-for-how-long" id="toc-fish-oil-how-much-and-for-how-long">Fish oil: how much and for how long</a></li>
+<li><a href="#vitamins-and-minerals" id="toc-vitamins-and-minerals">Vitamins and minerals</a>
+<ul>
+<li><a href="#vitamins-from-your-food" id="toc-vitamins-from-your-food">Vitamins from your food</a></li>
+<li><a href="#minerals-from-your-food" id="toc-minerals-from-your-food">Minerals from your food</a></li>
+<li><a href="#how-to-close-the-gaps" id="toc-how-to-close-the-gaps">How to close the gaps</a></li>
+<li><a href="#your-d3-b12-and-b-complex-tablets" id="toc-your-d3-b12-and-b-complex-tablets">Your D3, B12 and B complex tablets</a></li>
+<li><a href="#when-to-take-and-start-each-one" id="toc-when-to-take-and-start-each-one">When to take and start each one</a></li>
+</ul></li>
+<li><a href="#easy-to-forget" id="toc-easy-to-forget">Easy to forget</a></li>
+<li><a href="#tips" id="toc-tips">Tips</a></li>
+<li><a href="#track-and-adjust" id="toc-track-and-adjust">Track and adjust</a>
+<ul>
+<li><a href="#blood-tests-to-ask-for" id="toc-blood-tests-to-ask-for">Blood tests to ask for</a></li>
+<li><a href="#when-to-get-advice" id="toc-when-to-get-advice">When to get advice</a></li>
+</ul></li>
+<li><a href="#what-you-eat-now" id="toc-what-you-eat-now">What you eat now</a></li>
+<li><a href="#what-is-working" id="toc-what-is-working">What is working</a></li>
+<li><a href="#sources" id="toc-sources">Sources</a></li>
+</ul>
+</nav>
+<main>
+<p>Your food adds up to about <strong>1,600 calories, 117 g of protein and 58 g of fibre</strong> a day. Your protein is on target for regular gym. Two gaps remain: lunch and dinner have no vegetables, and dinner is only 173 calories.</p>
+<p>The suggested plan keeps your foods and your 1 teaspoon of oil. It adds vegetables and a proper dinner, and comes to about 1,730 calories and 124 g of protein.</p>
+<h1 id="at-a-glance">At a glance</h1>
+<table>
+<thead>
+<tr class="header">
+<th>Per day</th>
+<th>Now</th>
+<th>Suggested plan</th>
+<th>Target</th>
+<th>Where the target comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Calories (kcal)</td>
+<td>1,604</td>
+<td>1,728</td>
+<td>1,700–1,900</td>
+<td>About 15–20% less than you burn in a day</td>
+</tr>
+<tr class="even">
+<td>Protein (g)</td>
+<td>117</td>
+<td>124</td>
+<td>110–125</td>
+<td>Program target</td>
+</tr>
+<tr class="odd">
+<td>Fibre (g)</td>
+<td>58</td>
+<td>67</td>
+<td>30–45</td>
+<td>Usual adult range; you are well above it</td>
+</tr>
+<tr class="even">
+<td>Fat (g)</td>
+<td>43</td>
+<td>44</td>
+<td>38 or more</td>
+<td>At least 20% of your calories</td>
+</tr>
+<tr class="odd">
+<td>Vegetables (g)</td>
+<td>185</td>
+<td>485</td>
+<td>400 or more</td>
+<td><a href="https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf">ICMR-NIN guidelines</a></td>
+</tr>
+<tr class="even">
+<td>Seeds and peanuts (g)</td>
+<td>54</td>
+<td>54</td>
+<td>35–40</td>
+<td>ICMR-NIN guidelines, for people who cook with more oil</td>
+</tr>
+<tr class="odd">
+<td>Cooking oil (g)</td>
+<td>5</td>
+<td>5</td>
+<td>20–50</td>
+<td>ICMR-NIN guidelines; your seeds and peanuts make up the rest</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What to expect.</strong> On the suggested plan you should lose about 0.25–0.5 kg a week. The first week or two can show a bigger drop, but much of that is water.</p>
+<h1 id="what-to-fix-in-this-order">What to fix, in this order</h1>
+<ol type="1">
+<li><strong>Eat vegetables at lunch and dinner.</strong> Today all your vegetables come at breakfast, and none are leafy greens. ICMR-NIN advises at least 400 g a day, including 100 g of greens. Add 100 g of greens (weighed raw) and a small salad at lunch, and 150 g of sabzi at dinner.</li>
+<li><strong>Make dinner a proper meal, and have it a little later.</strong> At 173 calories it is too small for a training day. Have 75 g of rice (about 5 tablespoons) and the sabzi with your paneer and soya. Lunch now ends around 3 pm, so 7 pm suits you better than 6 pm. It also shortens the 14-hour gap before breakfast.</li>
+<li><strong>Use the oil and the til on the lunch greens.</strong> Cook the greens in your 1 teaspoon of oil, then sprinkle on the 10 g of roasted, ground til. A little fat helps you absorb vitamins A and K. Keep the chia, pumpkin and flax at breakfast.</li>
+<li><strong>Have the orange, or a seasonal fruit, straight after lunch.</strong> Vitamin C with a meal helps your body absorb iron from dal, soya and greens. Keep the guava at 4:30 pm.</li>
+<li><strong>Stay at one scoop of whey.</strong> The plan already gives 124 g of protein. More than that adds no extra muscle, and ICMR-NIN advises against taking large amounts of protein powder. If your stomach feels heavy, leave out the lunch soya that day; you still get about 111 g.</li>
+<li><strong>Cover the few nutrients that food leaves short.</strong> Vitamin D and B12 need tablets, and a low-dose B complex helps with B1 and B2. Zinc, vitamin E and iodine need only small changes. The steps are in How to close the gaps, under Vitamins and minerals.</li>
+</ol>
+<h1 id="suggested-daily-plan">Suggested daily plan</h1>
+<p>The day comes to about 1,730 calories, 124 g of protein and 67 g of fibre, including 1 teaspoon of oil. Bold items are new or changed. From 4 January, the fish oil capsule goes with lunch.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Meal</th>
+<th>What to eat</th>
+<th>Calories (kcal)</th>
+<th>Protein (g)</th>
+<th>Fibre (g)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6:00 am</td>
+<td>On waking</td>
+<td>2 glasses of water with a little amla and haldi</td>
+<td>not counted</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td>8:00 am</td>
+<td>Breakfast</td>
+<td>Boiled kala chana sprouts 55 g and moong sprouts 55 g, 1 small carrot, ¼ beetroot, 100 g beans or capsicum, 1 small chilli, about 25 peanuts, curd 120 g, soaked chia 8 g, pumpkin seeds 8 g, flaxseed powder 8 g</td>
+<td>494</td>
+<td>27.4</td>
+<td>24.8</td>
+</tr>
+<tr class="odd">
+<td>10:30 am</td>
+<td>Before training</td>
+<td>1 small banana, black coffee with no sugar</td>
+<td>86</td>
+<td>1.0</td>
+<td>1.6</td>
+</tr>
+<tr class="even">
+<td>11:00 am</td>
+<td>Training</td>
+<td>Weights, then your walk; sip about 500 ml of water</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>1:00 pm</td>
+<td>After training</td>
+<td>1 scoop of whey (25 g of protein) in water</td>
+<td>120</td>
+<td>25.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td>2:30–3:00 pm</td>
+<td>Lunch</td>
+<td>Cooked rice 100 g, dal 55 g uncooked, paneer 25 g, soya chunks 25 g dry, curd 120 g, <strong>greens 100 g cooked in 1 tsp of oil with ground til 10 g, salad 50 g, then the orange or a seasonal fruit</strong></td>
+<td>694</td>
+<td>43.9</td>
+<td>16.7</td>
+</tr>
+<tr class="odd">
+<td>4:30 pm</td>
+<td>Snack</td>
+<td>Guava 180 g</td>
+<td>71</td>
+<td>2.4</td>
+<td>14.4</td>
+</tr>
+<tr class="even">
+<td><strong>7:00 pm</strong></td>
+<td>Dinner</td>
+<td>Paneer 25 g, soya chunks 25 g dry, <strong>cooked rice 75 g or 1 medium roti, sabzi 150 g without oil</strong></td>
+<td>263</td>
+<td>24.0</td>
+<td>9.3</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Day total</strong></td>
+<td></td>
+<td><strong>1,728</strong></td>
+<td><strong>123.7</strong></td>
+<td><strong>66.8</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two small swaps for vitamin E and zinc.</strong> At breakfast, have about 12 peanuts and 8 almonds instead of 25 peanuts. At dinner, choose the roti over the rice on most days. On Wednesday, skip both. Your calories hardly change.</p>
+<p><strong>If you want to lose a little faster,</strong> keep dinner rice at 2 tablespoons. That brings the day to about 1,670 calories. Don’t go below about 1,500 while you train six days a week.</p>
+<h2 id="weekly-rotation">Weekly rotation</h2>
+<p>Keep the amounts above and change the foods, so you get a wider mix of vitamins. The dinner column swaps soya out twice a week for variety.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Day</th>
+<th>Breakfast vegetable</th>
+<th>Lunch dal</th>
+<th>Lunch greens</th>
+<th>Dinner protein, with 25 g paneer</th>
+<th>Dinner sabzi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Monday</td>
+<td>Beans</td>
+<td>Toor</td>
+<td>Palak</td>
+<td>Soya chunks</td>
+<td>Lauki</td>
+</tr>
+<tr class="even">
+<td>Tuesday</td>
+<td>Capsicum</td>
+<td>Cowpea</td>
+<td>Methi</td>
+<td>Soya chunks</td>
+<td>Cabbage</td>
+</tr>
+<tr class="odd">
+<td>Wednesday</td>
+<td>Broccoli</td>
+<td>Moong</td>
+<td>Amaranth (chaulai)</td>
+<td>Moong dal chilla</td>
+<td>Bhindi</td>
+</tr>
+<tr class="even">
+<td>Thursday</td>
+<td>Beans</td>
+<td>Masoor</td>
+<td>Palak</td>
+<td>Soya chunks</td>
+<td>Cauliflower</td>
+</tr>
+<tr class="odd">
+<td>Friday</td>
+<td>Capsicum</td>
+<td>Toor</td>
+<td>Drumstick leaves (moringa)</td>
+<td>Soya chunks</td>
+<td>Tori (ridge gourd)</td>
+</tr>
+<tr class="even">
+<td>Saturday</td>
+<td>Beans</td>
+<td>Rajma</td>
+<td>Methi</td>
+<td>Tofu</td>
+<td>Mushroom</td>
+</tr>
+<tr class="odd">
+<td>Sunday</td>
+<td>Capsicum</td>
+<td>Cowpea</td>
+<td>Amaranth (chaulai)</td>
+<td>Soya chunks</td>
+<td>Mixed vegetables</td>
+</tr>
+</tbody>
+</table>
+<p><strong>On Wednesday, leave out the dinner rice or roti,</strong> because the chilla takes its place. Your calories for the day then stay the same. Saturday’s tofu adds only about 55.</p>
+<p><strong>Soak rajma overnight and pressure-cook it until soft.</strong> Undercooked rajma can make you ill.</p>
+<h2 id="seasonal-fruit">Seasonal fruit</h2>
+<p>Keep the guava every day. When another fruit is in season, have one of these in place of the orange, not on top of it. Each portion has about the same calories, so your day total hardly changes.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Fruit</th>
+<th>Amount</th>
+<th>Calories (kcal)</th>
+<th>Fibre (g)</th>
+<th>Usual season</th>
+<th>Rich in vitamin C?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Papaya</td>
+<td>200 g</td>
+<td>48</td>
+<td>5.7</td>
+<td>All year</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Strawberries</td>
+<td>150 g</td>
+<td>37</td>
+<td>3.8</td>
+<td>Winter</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Mosambi (sweet lime)</td>
+<td>150 g peeled</td>
+<td>41</td>
+<td>3.1</td>
+<td>Most of the year</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Muskmelon</td>
+<td>200 g</td>
+<td>46</td>
+<td>3.0</td>
+<td>Summer</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Pineapple</td>
+<td>120 g</td>
+<td>52</td>
+<td>4.2</td>
+<td>Most of the year</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Mango</td>
+<td>120 g</td>
+<td>50–66</td>
+<td>2.3</td>
+<td>Summer</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Watermelon</td>
+<td>250 g</td>
+<td>51</td>
+<td>1.8</td>
+<td>Summer</td>
+<td>Some</td>
+</tr>
+<tr class="even">
+<td>Pomegranate seeds</td>
+<td>100 g</td>
+<td>55</td>
+<td>2.8</td>
+<td>Most of the year</td>
+<td>Little</td>
+</tr>
+<tr class="odd">
+<td>Jamun</td>
+<td>100 g</td>
+<td>56</td>
+<td>3.1</td>
+<td>Early monsoon</td>
+<td>Little</td>
+</tr>
+<tr class="even">
+<td>Pear</td>
+<td>1 medium (150 g)</td>
+<td>56</td>
+<td>6.7</td>
+<td>Monsoon</td>
+<td>Little</td>
+</tr>
+<tr class="odd">
+<td>Apple</td>
+<td>1 small (100 g)</td>
+<td>64</td>
+<td>2.1</td>
+<td>Autumn and winter</td>
+<td>Little</td>
+</tr>
+</tbody>
+</table>
+<p>With a fruit that has little vitamin C, squeeze half a lemon over your dal, so you still absorb the iron well.</p>
+<h2 id="swaps-with-about-13-g-of-protein">Swaps with about 13 g of protein</h2>
+<p>Each of these replaces one 25 g portion of dry soya chunks.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Swap</th>
+<th>Amount</th>
+<th>Calories (kcal)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Low-fat paneer</td>
+<td>50 g</td>
+<td>95</td>
+</tr>
+<tr class="even">
+<td>Greek yoghurt</td>
+<td>185 g</td>
+<td>137</td>
+</tr>
+<tr class="odd">
+<td>Moong dal, as chilla or thick dal</td>
+<td>55 g dry</td>
+<td>179</td>
+</tr>
+<tr class="even">
+<td>Tofu</td>
+<td>about 100 g; check the pack for 13 g of protein</td>
+<td>about 140</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fitting-it-around-your-training">Fitting it around your training</h2>
+<ul>
+<li><strong>Before you start at 11:</strong> breakfast at 8 and the banana at 10:30 are enough fuel. If you feel heavy, have the banana at 10:15.</li>
+<li><strong>Coffee:</strong> one cup is plenty. Have your last coffee or tea by about 3 pm so it doesn’t disturb your sleep.</li>
+<li><strong>If you run out of whey:</strong> have 185 g of Milky Mist Greek yoghurt and a glass of toned milk instead. Together they give about 19 g of protein.</li>
+<li><strong>On Sunday, or a day you miss the gym:</strong> keep the whey, because muscles repair on rest days too. Skip the banana and coffee if you like. On Sunday, have dinner after your 6:30–7:00 pm pranayama.</li>
+<li><strong>Build up slowly.</strong> Your fibre is already high, so add the new vegetables over two weeks. If you get gas or bloating, stop the chia first, then cut the sprouts to 25 g each for a week.</li>
+</ul>
+<h1 id="is-this-enough-for-regular-gym">Is this enough for regular gym?</h1>
+<p><strong>Yes. The suggested plan covers six gym days a week while you lose fat.</strong> Expect to keep your muscle and get stronger slowly. Building a lot of new muscle needs more food than a fat-loss plan gives.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Need</th>
+<th>What regular gym asks for</th>
+<th>What the plan gives</th>
+<th>Enough?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Protein in a day</td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/28642676/">1.4–2.0 g per kg</a></td>
+<td>124 g</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Protein in a meal</td>
+<td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153">20–40 g, every 3–4 hours</a></td>
+<td>27, 25, 44 and 24 g; the longest daytime gap is 5 hours</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>Food before training</td>
+<td>Something easy to digest</td>
+<td>Breakfast at 8, banana at 10:30</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Carbs in a day</td>
+<td>Enough to finish your last sets well</td>
+<td>192 g</td>
+<td>Yes, for 60–70 minute sessions</td>
+</tr>
+<tr class="odd">
+<td>Fat</td>
+<td>At least 20% of calories</td>
+<td>44 g (23%)</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>Water</td>
+<td>3 litres, plus what you sweat</td>
+<td>3 litres</td>
+<td>Add 500 ml on gym days</td>
+</tr>
+<tr class="odd">
+<td>Sleep</td>
+<td>At least 7 hours</td>
+<td>Depends on you</td>
+<td>Check this</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>If your last sets feel weak, or your weights drop for two weeks,</strong> add 50 g of cooked rice at lunch (64 calories). Do that before you add more protein.</li>
+<li><strong>You don’t need</strong> a second scoop of whey, BCAAs, mass gainer or a pre-workout powder. Your coffee and banana do that job.</li>
+</ul>
+<h2 id="whey-isolate-what-it-is-and-whether-you-need-it">Whey isolate: what it is and whether you need it</h2>
+<p>Whey is the watery part left when milk is turned into cheese or paneer. It is filtered and dried into powder. Whey concentrate is the basic form, and whey isolate is the same thing filtered further.</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Whey concentrate</th>
+<th>Whey isolate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Protein in the powder</td>
+<td>About 80%</td>
+<td><a href="https://www.si.com/showcase/nutrition/whey-protein-vs-isolate">90% or more</a></td>
+</tr>
+<tr class="even">
+<td>Milk sugar (lactose)</td>
+<td>Some</td>
+<td>Less than about 1%</td>
+</tr>
+<tr class="odd">
+<td>Calories for 25 g of protein</td>
+<td>About 120–130</td>
+<td>About 110</td>
+</tr>
+<tr class="even">
+<td>Effect on muscle</td>
+<td>Good</td>
+<td><a href="https://www.healthline.com/nutrition/whey-protein-isolate-vs-concentrate">No strong evidence that it is better</a></td>
+</tr>
+<tr class="odd">
+<td>Price</td>
+<td>Lower</td>
+<td>Higher</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Why it is suggested:</strong> only as a back-up. Isolate has almost no milk sugar, so it is gentler if your present whey gives you gas, bloating or loose motions.</li>
+<li><strong>If your present whey suits you, stay with it.</strong> Isolate won’t build more muscle, and it costs more.</li>
+<li><strong>Why have whey at all:</strong> it gives you 25 g of protein soon after training, when lunch is still 1½ hours away. Without it, the plan gives about 99 g, which is below your target.</li>
+<li><strong>How to choose a tub:</strong> about 25 g of protein and 110–130 calories a scoop, little added sugar, an FSSAI licence number and a lab test report. Avoid all whey if you have a milk allergy.</li>
+</ul>
+<h2 id="creatine-optional">Creatine (optional)</h2>
+<p>Creatine monohydrate, 3–5 g a day, has the best evidence of any gym supplement. Vegetarians often start with lower stores in their muscles. The International Society of Sports Nutrition finds <a href="https://pubmed.ncbi.nlm.nih.gov/28615996/">long-term use safe in healthy people</a>, and it needs no gap.</p>
+<p>Get your kidney test done first, because creatine can raise the creatinine reading. It can also add about 1 kg of water in the first weeks, which is not fat. Take it with your whey.</p>
+<h1 id="seeds-how-much-and-how-often">Seeds: how much and how often</h1>
+<p><strong>You can take all four seeds every day, with no gap.</strong> Your amounts are small: 34 g in all, close to the <a href="https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/seeds">30 g a day</a> that the British Heart Foundation suggests.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Seed</th>
+<th>Each day</th>
+<th>In spoons</th>
+<th>Every day?</th>
+<th>Most in a day</th>
+<th>Calories (kcal)</th>
+<th>Protein (g)</th>
+<th>Fibre (g)</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chia</td>
+<td>8 g</td>
+<td>about 2 tsp</td>
+<td>Yes, always soaked</td>
+<td>20 g</td>
+<td>39</td>
+<td>1.3</td>
+<td>2.8</td>
+<td>Plant omega-3, fibre, calcium</td>
+</tr>
+<tr class="even">
+<td>Sesame (til)</td>
+<td>10 g</td>
+<td>about 1 tbsp</td>
+<td>Yes</td>
+<td>20 g</td>
+<td>52</td>
+<td>2.2</td>
+<td>1.7</td>
+<td>Calcium, iron</td>
+</tr>
+<tr class="odd">
+<td>Pumpkin</td>
+<td>8 g</td>
+<td>about 1 tbsp</td>
+<td>Yes</td>
+<td>30 g</td>
+<td>45</td>
+<td>2.4</td>
+<td>0.5</td>
+<td>Protein, magnesium, zinc</td>
+</tr>
+<tr class="even">
+<td>Flaxseed powder</td>
+<td>8 g</td>
+<td>about 1 tbsp</td>
+<td>Yes</td>
+<td>15 g</td>
+<td>36</td>
+<td>1.5</td>
+<td>2.1</td>
+<td>Plant omega-3, fibre</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td><strong>34 g</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>172</strong></td>
+<td><strong>7.4</strong></td>
+<td><strong>7.1</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The “most in a day” amounts are for one seed, not all four together.</p>
+<h2 id="why-no-gap-is-needed">Why no gap is needed</h2>
+<ul>
+<li><strong>Flax</strong> is the one seed with a real daily limit, because it releases tiny amounts of cyanide when you digest it. Austria’s food safety agency finds little risk for adults at <a href="https://ages.at/en/research/wissen-aktuell/detail/cyanogenic-glycosides-in-flaxseed">up to 30 g of ground flax in a meal</a>. A stricter view is <a href="https://nutritionfacts.org/blog/is-the-cyanide-in-flaxseed-harmful/">under 1½ tablespoons a day</a>. Your 8 g is inside both.</li>
+<li><strong>Chia</strong> is <a href="https://www.aol.com/lifestyle/experts-reveal-actually-safe-eat-100300504.html">safe every day</a> as long as you drink plenty of water.</li>
+<li><strong>Sesame and pumpkin</strong> are ordinary foods. Only their calories limit them.</li>
+</ul>
+<h2 id="when-to-take-a-break">When to take a break</h2>
+<ul>
+<li><strong>Gas, bloating or constipation:</strong> stop the chia for 3–4 days and drink more water. Start again at 4 g. If it comes back, leave chia out; your flax already covers the omega-3.</li>
+<li><strong>Loose motions or an upset stomach:</strong> stop all the seeds until you are well.</li>
+<li><strong>A missed day:</strong> don’t double up the next day.</li>
+</ul>
+<h2 id="how-to-eat-them">How to eat them</h2>
+<ul>
+<li><strong>Chia:</strong> stir 8 g into 100 ml of water or into your curd, and wait at least 15 minutes. Never swallow it dry: it swells, and <a href="https://www.healthline.com/nutrition/chia-seeds-side-effects">one man needed emergency treatment</a> for a blocked food pipe.</li>
+<li><strong>Sesame:</strong> roast it lightly, grind it and sprinkle it on your lunch greens.</li>
+<li><strong>Pumpkin:</strong> eat it unsalted, raw or dry-roasted, at breakfast.</li>
+<li><strong>Flaxseed powder:</strong> stir it into your curd or sprouts at breakfast. Grind small batches and keep them in the fridge.</li>
+<li><strong>If you want only one of chia and flax, keep the flax.</strong> Your 8 g gives about 1.8 g of plant omega-3, and a man needs about 1.6 g a day. Keep the flax even in the weeks you take fish oil.</li>
+<li><strong>Ask a doctor first</strong> if you have ever had kidney stones or trouble swallowing, or if you start medicine for blood pressure, diabetes or thinning the blood.</li>
+</ul>
+<h1 id="fish-oil-how-much-and-for-how-long">Fish oil: how much and for how long</h1>
+<p><strong>Take 1 capsule a day with lunch for 12 weeks, then stop for 4 weeks.</strong> Pick a capsule with 250–500 mg of EPA and DHA added together, and start on Monday, 4 January 2027. By then your stomach will be used to the seeds, so you can tell what suits you.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Round</th>
+<th>Take 1 a day</th>
+<th>Gap (don’t take it)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>4 January – 28 March 2027</td>
+<td>29 March – 25 April</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>26 April – 18 July 2027</td>
+<td>19 July – 15 August</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>16 August – 7 November 2027</td>
+<td>8 November – 5 December</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Read the small print, not the front.</strong> A typical “1,000 mg fish oil” capsule holds <a href="https://ods.od.nih.gov/factsheets/omega3FattyAcids-HealthProfessional/">180 mg of EPA and 120 mg of DHA</a>, so 300 mg of what you want. Europe’s food safety agency lists 250 mg a day for adults.</li>
+<li><strong>Don’t go above 1,000 mg of EPA and DHA a day</strong> unless a doctor tells you to. In one analysis of 81,000 people, <a href="https://www.eurekalert.org/news-releases/930790">higher doses came with a 49% higher risk</a> of an irregular heartbeat. At 1,000 mg or less it was 12%, and a <a href="https://www.eurekalert.org/news-releases/1138634">newer, larger analysis</a> found no extra risk below 1,500 mg.</li>
+<li><strong>Is the gap needed?</strong> Not medically; it is there because you want one. It costs you little: in <a href="https://www.pubmed.gov/17053155/">one study</a> that used a higher dose, omega-3 levels in the blood stayed fairly high for 4 weeks after people stopped.</li>
+<li><strong>Do you need fish oil?</strong> It is useful but not essential. Your diet has almost no EPA or DHA, and the body turns less than 15% of the flax type into them. But the American Heart Association doesn’t recommend it for preventing heart disease in people at normal risk.</li>
+<li><strong>It is not vegetarian.</strong> If that matters to you, algae oil gives the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12524788/">same EPA and DHA</a> at the same dose.</li>
+<li><strong>Don’t buy cod liver oil,</strong> or fish oil “with vitamin D3”. You already take 60,000 IU of D3, and cod liver oil adds vitamins A and D on top.</li>
+<li><strong>Fishy burps or heartburn:</strong> take it in the middle of lunch, not on an empty stomach. Throw it away if it smells rancid.</li>
+<li><strong>Ask a doctor first</strong> if you are allergic to fish, take a blood thinner, have an irregular heartbeat or have surgery planned.</li>
+</ul>
+<p>One capsule adds about 10 calories, which are not in the totals.</p>
+<h1 id="vitamins-and-minerals">Vitamins and minerals</h1>
+<p><strong>The suggested plan covers most of them from food.</strong> Vitamin D and B12 still need tablets. Zinc, vitamin E, B1 and B2 run a little low, and iodine depends on your salt.</p>
+<p>The tables check 13 vitamins and 12 minerals. “Now” is what you eat today, and “Plan” is the average of the seven days in the weekly rotation. Both allow for what is lost in cooking.</p>
+<h2 id="vitamins-from-your-food">Vitamins from your food</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Vitamin</th>
+<th>Now</th>
+<th>Plan</th>
+<th>Indian target for men</th>
+<th>Enough?</th>
+<th>Where you get it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A (mcg)</td>
+<td>440</td>
+<td>1,150</td>
+<td>1,000</td>
+<td>Yes, with the lunch greens</td>
+<td>Greens, carrot</td>
+</tr>
+<tr class="even">
+<td>B1, thiamine (mg)</td>
+<td>1.3</td>
+<td>1.4</td>
+<td>1.4–1.8</td>
+<td>A little low</td>
+<td>Whey, soya, dal, seeds</td>
+</tr>
+<tr class="odd">
+<td>B2, riboflavin (mg)</td>
+<td>1.5</td>
+<td>1.8</td>
+<td>2.0–2.5</td>
+<td>A little low</td>
+<td>Whey, curd, greens</td>
+</tr>
+<tr class="even">
+<td>B3, niacin (mg)</td>
+<td>10</td>
+<td>12</td>
+<td>14–18</td>
+<td>Yes; your body makes the rest from protein</td>
+<td>Peanuts, seeds, vegetables</td>
+</tr>
+<tr class="odd">
+<td>B5 (mg)</td>
+<td>6.8</td>
+<td>7.9</td>
+<td>5</td>
+<td>Yes</td>
+<td>Whey, vegetables, curd</td>
+</tr>
+<tr class="even">
+<td>B6 (mg)</td>
+<td>1.8</td>
+<td>2.4</td>
+<td>1.9–2.4</td>
+<td>Yes</td>
+<td>Vegetables, banana, greens</td>
+</tr>
+<tr class="odd">
+<td>B7, biotin (mcg)</td>
+<td>32</td>
+<td>39</td>
+<td>40</td>
+<td>Yes</td>
+<td>Paneer, vegetables, curd</td>
+</tr>
+<tr class="even">
+<td>B9, folate (mcg)</td>
+<td>455</td>
+<td>570</td>
+<td>300</td>
+<td>Yes</td>
+<td>Vegetables, greens, soya, guava</td>
+</tr>
+<tr class="odd">
+<td>B12 (mcg)</td>
+<td>1.9</td>
+<td>1.9</td>
+<td>2.2</td>
+<td>No, needs a tablet</td>
+<td>Curd, whey, paneer</td>
+</tr>
+<tr class="even">
+<td>C (mg)</td>
+<td>500</td>
+<td>580</td>
+<td>80</td>
+<td>Yes</td>
+<td>Guava, orange, capsicum</td>
+</tr>
+<tr class="odd">
+<td>D (IU)</td>
+<td>almost none</td>
+<td>almost none</td>
+<td>600</td>
+<td>No, needs a tablet</td>
+<td>Sunlight and your D3</td>
+</tr>
+<tr class="even">
+<td>E (mg)</td>
+<td>4</td>
+<td>5</td>
+<td>7.5–10</td>
+<td>Low</td>
+<td>Oil, seeds, greens</td>
+</tr>
+<tr class="odd">
+<td>K (mcg)</td>
+<td>70</td>
+<td>510</td>
+<td>55</td>
+<td>Yes</td>
+<td>Greens</td>
+</tr>
+</tbody>
+</table>
+<p>Where a B vitamin has two targets, the first is for light activity and the second is for active men. With six gym days, aim for the second.</p>
+<h2 id="minerals-from-your-food">Minerals from your food</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Mineral</th>
+<th>Now</th>
+<th>Plan</th>
+<th>Indian target for men</th>
+<th>Enough?</th>
+<th>Where you get it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Calcium (mg)</td>
+<td>1,210</td>
+<td>1,570</td>
+<td>1,000</td>
+<td>Yes</td>
+<td>Curd, greens, paneer, seeds, whey</td>
+</tr>
+<tr class="even">
+<td>Iron (mg)</td>
+<td>17</td>
+<td>23</td>
+<td>19</td>
+<td>Yes, with the lunch greens</td>
+<td>Greens, seeds, soya, dal</td>
+</tr>
+<tr class="odd">
+<td>Zinc (mg)</td>
+<td>13</td>
+<td>15</td>
+<td>17</td>
+<td>A little low</td>
+<td>Seeds, whey, dal, curd, paneer</td>
+</tr>
+<tr class="even">
+<td>Magnesium (mg)</td>
+<td>660</td>
+<td>820</td>
+<td>440</td>
+<td>Yes</td>
+<td>Seeds, greens, soya, dal</td>
+</tr>
+<tr class="odd">
+<td>Potassium (mg)</td>
+<td>4,150</td>
+<td>5,090</td>
+<td>3,500</td>
+<td>Yes</td>
+<td>Vegetables, soya, dal, guava</td>
+</tr>
+<tr class="even">
+<td>Phosphorus (mg)</td>
+<td>1,900</td>
+<td>2,090</td>
+<td>1,000</td>
+<td>Yes</td>
+<td>Whey, seeds, curd, soya</td>
+</tr>
+<tr class="odd">
+<td>Copper (mg)</td>
+<td>3.4</td>
+<td>3.8</td>
+<td>1.7</td>
+<td>Yes</td>
+<td>Soya, dal, seeds</td>
+</tr>
+<tr class="even">
+<td>Manganese (mg)</td>
+<td>5.4</td>
+<td>7.0</td>
+<td>4</td>
+<td>Yes</td>
+<td>Greens, soya, seeds</td>
+</tr>
+<tr class="odd">
+<td>Selenium (mcg)</td>
+<td>67</td>
+<td>87</td>
+<td>40</td>
+<td>Yes</td>
+<td>Dal, sprouts, seeds, paneer</td>
+</tr>
+<tr class="even">
+<td>Chromium (mcg)</td>
+<td>114</td>
+<td>157</td>
+<td>50</td>
+<td>Yes</td>
+<td>Paneer, greens, vegetables</td>
+</tr>
+<tr class="odd">
+<td>Iodine (mcg)</td>
+<td>from salt</td>
+<td>from salt</td>
+<td>140</td>
+<td>Only with iodised salt</td>
+<td>Iodised salt, some from curd</td>
+</tr>
+<tr class="even">
+<td>Sodium (mg)</td>
+<td>270 before salt</td>
+<td>330 before salt</td>
+<td>up to 2,000</td>
+<td>Yes, so keep added salt low</td>
+<td>Salt</td>
+</tr>
+</tbody>
+</table>
+<p><strong>None of these is above the safe upper limit.</strong> High potassium matters only with kidney disease or some blood pressure medicines, so tell your doctor how you eat if you ever have either.</p>
+<h2 id="how-to-close-the-gaps">How to close the gaps</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Nutrient</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Vitamin D</td>
+<td>Take D3 as your blood result says. Some midday sun on your arms and legs helps, but don’t rely on it alone.</td>
+</tr>
+<tr class="even">
+<td>B12</td>
+<td>A steady tablet all year works better than rounds with long gaps. Agree the dose with your doctor. Food alone is just under the target, and about 40% of that comes from the whey.</td>
+</tr>
+<tr class="odd">
+<td>Zinc</td>
+<td>Keep soaking, sprouting and boiling your chana, moong and dal, which <a href="https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/">helps you absorb it</a>. Having the roti instead of rice at dinner adds about 0.5 mg. Check whether your B complex includes zinc. Don’t add a separate zinc tablet without asking your doctor, because too much blocks copper.</td>
+</tr>
+<tr class="even">
+<td>Vitamin E</td>
+<td>Swap half your peanuts for about 8 almonds (10 g). Your calories hardly change, and vitamin E rises to about 7.5 mg. You don’t need a capsule.</td>
+</tr>
+<tr class="odd">
+<td>B1 and B2</td>
+<td>A low-dose B complex is the main fix, because food swaps add only a little. The dinner roti adds about 0.1 mg of B1. A 200 ml glass of milk adds about 0.2 mg of B2 and 116 calories. Of the greens, moringa has the most B2.</td>
+</tr>
+<tr class="even">
+<td>Iodine</td>
+<td>Use iodised salt. <a href="https://www.foodandnutritionjournal.org/download/26412">Rock, pink and black salt</a> have almost no iodine, and eating soya every day makes iodine more important. A level teaspoon (5 g) of <a href="https://fssai.gov.in/faqs/?p=1405">iodised salt</a> gives about 75–150 mcg. Keep the packet closed and dry.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How this was worked out.</strong> The values come from the Indian Food Composition Tables 2017, with US figures for <a href="https://tools.myfooddata.com/nutrition-facts/174275/wt1">soya</a>, <a href="https://foodstruct.com/food/beverages-proteinpowderwheybased">whey</a>, <a href="https://tools.myfooddata.com/nutrition-facts/171284/100g">curd</a>, chia and pumpkin seeds. Cooking losses follow the <a href="https://corpora.tika.apache.org/base/docs/govdocs1/672/672061.pdf">US Department of Agriculture’s table</a>, and the targets are from <a href="https://drklbcollege.ac.in/wp-content/uploads/2020/03/DOC-20220614-WA0002_-1.pdf">ICMR-NIN 2020</a>. Treat each number as right to within about 20%. Whey brands differ most, so check your tub for B2, B12 and zinc.</p>
+<h2 id="your-d3-b12-and-b-complex-tablets">Your D3, B12 and B complex tablets</h2>
+<p>Test your vitamin D and B12 before the next round, then settle on a steady routine with your doctor. “Some weeks on, two months off” is easy to lose track of, and without a test you can’t tell whether it is too little or too much.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Vitamin</th>
+<th>What you do now</th>
+<th>What to know</th>
+<th>Option to discuss with your doctor</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D3</td>
+<td>60,000 IU once a week for 4 weeks, then 2 months off</td>
+<td>Your pattern averages 80,000 IU a month, taken unevenly. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11964374/">2025 Indian expert consensus</a> uses 60,000 IU once a month to maintain a normal level. For a level under 20 ng/mL it uses 60,000 IU a week for 12 weeks.</td>
+<td>If your level is normal, 60,000 IU once a month all year. If it is low, a full weekly course first.</td>
+</tr>
+<tr class="even">
+<td>B12</td>
+<td>1,500 mcg a day for 15 days, then 2 months off</td>
+<td>Vegetarians are at higher risk of low B12. The body absorbs only about 1.3% of a 1,000 mcg dose, and no upper limit has been set (<a href="https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/">NIH</a>).</td>
+<td>One 1,500 mcg tablet twice a week, all year. A common rule for people who eat no B12 foods is <a href="https://veganhealth.org/?p=1565">2,000 mcg a week</a>.</td>
+</tr>
+<tr class="odd">
+<td>B complex</td>
+<td>Daily for 1 month, then 2 months off</td>
+<td>Your food runs a little short of B1, B2 and B12, and covers the other B vitamins. Check the label for vitamin B6: Europe’s food safety agency sets a limit of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10189633">12 mg a day</a>, because high doses over time can damage nerves.</td>
+<td>A low-dose one fills the B1 and B2 gap. Ask whether to take it more steadily than 1 month in 3.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Take D3 with breakfast or lunch,</strong> because it absorbs better with some fat.</li>
+<li><strong>Never take 60,000 IU of D3 every day,</strong> and don’t carry on weekly doses for months without a blood test. One a week averages about 8,600 IU a day, which is above the usual limit of 4,000 IU, so it is a short treatment and not a routine.</li>
+<li><strong>Count B12 once.</strong> Many B complex tablets already contain it.</li>
+<li><strong>Stop and see a doctor</strong> if you get tingling or numbness in your hands or feet. It can come from low B12 or from too much B6.</li>
+</ul>
+<h2 id="when-to-take-and-start-each-one">When to take and start each one</h2>
+<p>Start fish oil and creatine at least four weeks apart, so you know what causes any problem. The vitamins are not new to you, so they can restart when your results are in.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Supplement</th>
+<th>Time of day</th>
+<th>When to start</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Whey</td>
+<td>1:00 pm, after training</td>
+<td>Already taking</td>
+</tr>
+<tr class="even">
+<td>Blood tests</td>
+<td>Morning, before eating</td>
+<td>Before 4 January 2027</td>
+</tr>
+<tr class="odd">
+<td>Fish oil</td>
+<td>With lunch</td>
+<td>4 January 2027</td>
+</tr>
+<tr class="even">
+<td>D3</td>
+<td>With lunch, on its day</td>
+<td>After your vitamin D result</td>
+</tr>
+<tr class="odd">
+<td>B12</td>
+<td>With breakfast, on its days</td>
+<td>After your B12 result</td>
+</tr>
+<tr class="even">
+<td>Creatine, if you want it</td>
+<td>With the whey</td>
+<td>1 February 2027 or later</td>
+</tr>
+<tr class="odd">
+<td>B complex, low dose</td>
+<td>With breakfast</td>
+<td>After the blood tests, if your doctor agrees</td>
+</tr>
+</tbody>
+</table>
+<h1 id="easy-to-forget">Easy to forget</h1>
+<p>These are not in your totals, and some of them can change the numbers more than any food above.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Why it matters</th>
+<th>What to aim for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Extra oil and ghee</td>
+<td>Every teaspoon over your 1 adds 45 calories</td>
+<td>1 level teaspoon a day, measured with a spoon</td>
+</tr>
+<tr class="even">
+<td>Tea with milk and sugar</td>
+<td>A cup with 2 teaspoons of sugar is roughly 80–100 calories; tea and coffee also block iron</td>
+<td>No sugar, and at least 1 hour away from meals</td>
+</tr>
+<tr class="odd">
+<td>Salt, pickle, papad</td>
+<td>Raises blood pressure over time</td>
+<td>Under 5 g of salt a day, about 1 level teaspoon in all; use iodised salt, not rock or pink salt</td>
+</tr>
+<tr class="even">
+<td>Weekend and outside meals</td>
+<td>Restaurants use far more oil; one meal can wipe out two or three days of calorie deficit</td>
+<td>At most one a week; have the protein and vegetables first</td>
+</tr>
+<tr class="odd">
+<td>Sweets, biscuits, namkeen, fruit juice</td>
+<td>Easy to forget and high in calories</td>
+<td>Keep for special days</td>
+</tr>
+<tr class="even">
+<td>Alcohol</td>
+<td>About 100–150 calories a drink</td>
+<td>Best avoided</td>
+</tr>
+</tbody>
+</table>
+<h1 id="tips">Tips</h1>
+<ul>
+<li><strong>Weigh foods the same way every time:</strong> soya and dal dry, rice cooked, sprouts after sprouting, paneer and vegetables raw, fruit peeled (guava whole). Your numbers are only as good as the scale.</li>
+<li><strong>Make 1 teaspoon of oil go far.</strong> Use it for the lunch greens or the dal tadka, in a non-stick pan. For the other dishes, soften onion, tomato, ginger and garlic with a splash of water.</li>
+<li><strong>Change the oil when a bottle finishes,</strong> for example from sunflower to rice bran, groundnut or mustard. Never reuse oil that has been heated.</li>
+<li><strong>Grind the flax and til.</strong> Whole seeds often pass through undigested.</li>
+<li><strong>Soak soya chunks in hot water, then squeeze them</strong> before cooking. They take up the flavour of the gravy.</li>
+<li><strong>Don’t worry about soya and hormones.</strong> A review of <a href="https://pubmed.ncbi.nlm.nih.gov/33383165/">41 studies in men</a> found no effect on testosterone or oestrogen. If you ever take thyroid medicine, ask your doctor how far apart to keep it from soya.</li>
+<li><strong>Add lemon to dal and greens.</strong> The vitamin C helps you absorb the iron.</li>
+<li><strong>Drink water through the day,</strong> and have an extra 500 ml around training. In hot weather, have more.</li>
+<li><strong>Cook once, eat twice.</strong> Boil the sprouts and soak the soya in the evening. Keep both in the fridge, for no more than two days, and heat them well before you eat.</li>
+<li><strong>Hungry at night?</strong> Have 200 ml of toned milk with a pinch of haldi and no sugar. It adds about 116 calories and 6 g of protein.</li>
+<li><strong>Sleep at least 7 hours.</strong> Poor sleep makes you hungrier and slows your recovery from the gym.</li>
+</ul>
+<h1 id="track-and-adjust">Track and adjust</h1>
+<p>On the suggested plan, with your full training week, expect to lose about 0.25–0.5 kg a week, or 1–2 kg a month. ICMR-NIN calls half a kilogram a week a safe pace. It slows as you get lighter.</p>
+<ol type="1">
+<li><strong>Weigh yourself</strong> 3 mornings a week, after the toilet and before water, and use the weekly average. Measure your waist at the navel once a month, starting now. Aim for 90 cm or less, the ICMR-NIN limit for men.</li>
+<li><strong>Write down your gym weights.</strong> If they hold or rise while your body weight falls, you are losing fat and not muscle.</li>
+<li><strong>If your weekly average has dropped less than 1 kg after 4 weeks,</strong> first check oil, tea, snacks and weekend meals with a 7-day food diary. If those are fully counted, cut about 110 calories by halving the rice at lunch and dinner.</li>
+<li><strong>If you lose more than 0.7 kg a week for 3 weeks after the first two,</strong> or your gym weights fall, add 150 calories. An extra 100 g of cooked dal and half a roti will do it.</li>
+<li><strong>Every 5 kg,</strong> work out your calories again.</li>
+<li><strong>After 12 weeks, take one easier week if you feel worn out.</strong> Eat about 2,000 calories, mostly by adding rice, roti and dal, then go back to the plan. The week of 29 March fits well, because the fish oil gap starts then.</li>
+<li><strong>Get a body scan this month</strong> if you can, so you have a starting figure for fat and muscle. Repeat it every 3 months. The aim is to lose fat and keep your muscle.</li>
+</ol>
+<h2 id="blood-tests-to-ask-for">Blood tests to ask for</h2>
+<p>Blood sugar and cholesterol can be off for years without any symptoms. Get a first set of results before 4 January, when the fish oil starts. Repeat the lipid profile in late March, at the end of round 1, to see whether anything has changed.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>HbA1c and fasting sugar</td>
+<td>Your average blood sugar over about 3 months; extra weight raises the risk of diabetes</td>
+</tr>
+<tr class="even">
+<td>Lipid profile</td>
+<td>Heart risk</td>
+</tr>
+<tr class="odd">
+<td>Vitamin D (25-OH) and B12</td>
+<td>To set the right vitamin dose</td>
+</tr>
+<tr class="even">
+<td>CBC and ferritin</td>
+<td>Iron stores, because plant iron absorbs less well</td>
+</tr>
+<tr class="odd">
+<td>Creatinine and uric acid</td>
+<td>Kidney check before a long stretch of higher protein</td>
+</tr>
+<tr class="even">
+<td>Liver function and TSH</td>
+<td>Fatty liver and thyroid</td>
+</tr>
+<tr class="odd">
+<td>Blood pressure</td>
+<td>It can rise without any symptoms, even if it has always been normal</td>
+</tr>
+</tbody>
+</table>
+<p>To get a true reading:</p>
+<ul>
+<li><strong>Go early on a Monday, such as 28 December,</strong> after Sunday’s rest from the gym. Don’t eat for 10–12 hours before the test. Plain water is fine. Have breakfast as soon as it is done.</li>
+<li><strong>Stop your B complex for 3 days before.</strong> Many contain biotin, which can <a href="https://www.harvardhealth.org/healthy-aging-and-longevity/good-intentions-perilous-results">upset some blood tests</a>, including thyroid.</li>
+<li><strong>Tell the doctor you lift weights.</strong> Training can <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2291230">raise two liver readings, ALT and AST, for a week or more</a>, even when the liver is healthy.</li>
+</ul>
+<p>Repeat the full set once a year. If you change your D3 or B12 dose, test that vitamin again after 3 months.</p>
+<h2 id="when-to-get-advice">When to get advice</h2>
+<ul>
+<li><strong>Before you go further:</strong> see a doctor first if you have ever had kidney disease, kidney stones, gout, diabetes or a thyroid problem. The protein, soya and greens may need changing.</li>
+<li><strong>While you follow it:</strong> see a doctor if you have dizziness, hair loss, constant tiredness, bloating that lasts more than two weeks, or any blood test out of range.</li>
+</ul>
+<p>This guide is general information worked out from your list. It is not a diagnosis, so show it to your doctor or a dietitian with your test results.</p>
+<h1 id="what-you-eat-now">What you eat now</h1>
+<p>Breakfast is about a third of your calories, and dinner is only 11%. The 6 am water with amla and haldi adds about 5 calories, so it is left out of the table.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Time</th>
+<th>Food</th>
+<th>Amount</th>
+<th>Calories (kcal)</th>
+<th>Protein (g)</th>
+<th>Fibre (g)</th>
+<th>Carbs (g)</th>
+<th>Fat (g)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8:00 am</td>
+<td>Kala chana sprouts, boiled</td>
+<td>55 g</td>
+<td>79</td>
+<td>5.2</td>
+<td>6.9</td>
+<td>10.9</td>
+<td>1.4</td>
+</tr>
+<tr class="even">
+<td>8:00 am</td>
+<td>Whole moong sprouts, boiled</td>
+<td>55 g</td>
+<td>68</td>
+<td>5.2</td>
+<td>3.9</td>
+<td>10.7</td>
+<td>0.3</td>
+</tr>
+<tr class="odd">
+<td>8:00 am</td>
+<td>Peanuts</td>
+<td>about 25 (20 g)</td>
+<td>104</td>
+<td>4.7</td>
+<td>2.1</td>
+<td>3.5</td>
+<td>7.9</td>
+</tr>
+<tr class="even">
+<td>8:00 am</td>
+<td>Til (sesame)</td>
+<td>10 g</td>
+<td>52</td>
+<td>2.2</td>
+<td>1.7</td>
+<td>1.1</td>
+<td>4.3</td>
+</tr>
+<tr class="odd">
+<td>8:00 am</td>
+<td>Pumpkin seeds</td>
+<td>8 g</td>
+<td>45</td>
+<td>2.4</td>
+<td>0.5</td>
+<td>0.4</td>
+<td>3.9</td>
+</tr>
+<tr class="even">
+<td>8:00 am</td>
+<td>Flaxseed powder</td>
+<td>8 g</td>
+<td>36</td>
+<td>1.5</td>
+<td>2.1</td>
+<td>0.9</td>
+<td>2.9</td>
+</tr>
+<tr class="odd">
+<td>8:00 am</td>
+<td>Chia, soaked</td>
+<td>8 g</td>
+<td>39</td>
+<td>1.3</td>
+<td>2.8</td>
+<td>0.6</td>
+<td>2.5</td>
+</tr>
+<tr class="even">
+<td>8:00 am</td>
+<td>Milky Mist curd</td>
+<td>120 g</td>
+<td>74</td>
+<td>4.2</td>
+<td>0.0</td>
+<td>6.2</td>
+<td>3.6</td>
+</tr>
+<tr class="odd">
+<td>8:00 am</td>
+<td>Carrot</td>
+<td>1 small (50 g)</td>
+<td>16</td>
+<td>0.5</td>
+<td>2.1</td>
+<td>2.8</td>
+<td>0.2</td>
+</tr>
+<tr class="even">
+<td>8:00 am</td>
+<td>Beetroot</td>
+<td>¼ (30 g)</td>
+<td>11</td>
+<td>0.6</td>
+<td>1.0</td>
+<td>1.9</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td>8:00 am</td>
+<td>Beans or capsicum</td>
+<td>100 g</td>
+<td>20</td>
+<td>1.7</td>
+<td>3.2</td>
+<td>2.2</td>
+<td>0.3</td>
+</tr>
+<tr class="even">
+<td>8:00 am</td>
+<td>Green chilli</td>
+<td>1 small (5 g)</td>
+<td>2</td>
+<td>0.1</td>
+<td>0.2</td>
+<td>0.3</td>
+<td>0.0</td>
+</tr>
+<tr class="odd">
+<td><strong>Breakfast total</strong></td>
+<td></td>
+<td></td>
+<td><strong>546</strong></td>
+<td><strong>29.6</strong></td>
+<td><strong>26.5</strong></td>
+<td><strong>41.5</strong></td>
+<td><strong>27.3</strong></td>
+</tr>
+<tr class="even">
+<td>10:30 am</td>
+<td>Banana</td>
+<td>1 small (80 g peeled)</td>
+<td>84</td>
+<td>1.0</td>
+<td>1.6</td>
+<td>18.9</td>
+<td>0.3</td>
+</tr>
+<tr class="odd">
+<td>10:30 am</td>
+<td>Black coffee, no sugar</td>
+<td>1 cup</td>
+<td>2</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr class="even">
+<td><strong>Pre-workout total</strong></td>
+<td></td>
+<td></td>
+<td><strong>86</strong></td>
+<td><strong>1.0</strong></td>
+<td><strong>1.6</strong></td>
+<td><strong>18.9</strong></td>
+<td><strong>0.3</strong></td>
+</tr>
+<tr class="odd">
+<td>1:00 pm</td>
+<td>Whey protein in water</td>
+<td>1 scoop</td>
+<td>120</td>
+<td>25.0</td>
+<td>0.0</td>
+<td>2.0</td>
+<td>1.5</td>
+</tr>
+<tr class="even">
+<td><strong>After-workout total</strong></td>
+<td></td>
+<td></td>
+<td><strong>120</strong></td>
+<td><strong>25.0</strong></td>
+<td><strong>0.0</strong></td>
+<td><strong>2.0</strong></td>
+<td><strong>1.5</strong></td>
+</tr>
+<tr class="odd">
+<td>2:30–3:00 pm</td>
+<td>Cooked rice</td>
+<td>100 g</td>
+<td>128</td>
+<td>2.9</td>
+<td>1.0</td>
+<td>28.2</td>
+<td>0.2</td>
+</tr>
+<tr class="even">
+<td>2:30–3:00 pm</td>
+<td>Toor or cowpea dal</td>
+<td>55 g uncooked</td>
+<td>179</td>
+<td>11.8</td>
+<td>5.7</td>
+<td>30.0</td>
+<td>0.7</td>
+</tr>
+<tr class="odd">
+<td>2:30–3:00 pm</td>
+<td>Low-fat paneer</td>
+<td>25 g</td>
+<td>48</td>
+<td>6.3</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>1.8</td>
+</tr>
+<tr class="even">
+<td>2:30–3:00 pm</td>
+<td>Soya chunks</td>
+<td>25 g dry</td>
+<td>86</td>
+<td>13.0</td>
+<td>3.3</td>
+<td>5.0</td>
+<td>0.1</td>
+</tr>
+<tr class="odd">
+<td>2:30–3:00 pm</td>
+<td>Milky Mist curd</td>
+<td>120 g</td>
+<td>74</td>
+<td>4.2</td>
+<td>0.0</td>
+<td>6.2</td>
+<td>3.6</td>
+</tr>
+<tr class="even">
+<td>2:30–3:00 pm</td>
+<td>Refined oil, for cooking</td>
+<td>1 tsp (5 g)</td>
+<td>45</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>5.0</td>
+</tr>
+<tr class="odd">
+<td><strong>Lunch total</strong></td>
+<td></td>
+<td></td>
+<td><strong>560</strong></td>
+<td><strong>38.2</strong></td>
+<td><strong>10.0</strong></td>
+<td><strong>71.1</strong></td>
+<td><strong>11.4</strong></td>
+</tr>
+<tr class="even">
+<td>4:30 pm</td>
+<td>Guava</td>
+<td>180 g</td>
+<td>71</td>
+<td>2.4</td>
+<td>14.4</td>
+<td>12.8</td>
+<td>0.5</td>
+</tr>
+<tr class="odd">
+<td>4:30 pm</td>
+<td>Orange</td>
+<td>1 (130 g peeled)</td>
+<td>48</td>
+<td>0.9</td>
+<td>1.7</td>
+<td>10.3</td>
+<td>0.2</td>
+</tr>
+<tr class="even">
+<td><strong>Snack total</strong></td>
+<td></td>
+<td></td>
+<td><strong>119</strong></td>
+<td><strong>3.3</strong></td>
+<td><strong>16.1</strong></td>
+<td><strong>23.1</strong></td>
+<td><strong>0.7</strong></td>
+</tr>
+<tr class="odd">
+<td>6:00 pm</td>
+<td>Cooked rice</td>
+<td>2 tbsp (30 g)</td>
+<td>39</td>
+<td>0.9</td>
+<td>0.3</td>
+<td>8.6</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<td>6:00 pm</td>
+<td>Low-fat paneer</td>
+<td>25 g</td>
+<td>48</td>
+<td>6.3</td>
+<td>0.0</td>
+<td>1.7</td>
+<td>1.8</td>
+</tr>
+<tr class="odd">
+<td>6:00 pm</td>
+<td>Soya chunks</td>
+<td>25 g dry</td>
+<td>86</td>
+<td>13.0</td>
+<td>3.3</td>
+<td>5.0</td>
+<td>0.1</td>
+</tr>
+<tr class="even">
+<td><strong>Dinner total</strong></td>
+<td></td>
+<td></td>
+<td><strong>173</strong></td>
+<td><strong>20.2</strong></td>
+<td><strong>3.6</strong></td>
+<td><strong>15.3</strong></td>
+<td><strong>2.0</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Day total</strong></td>
+<td></td>
+<td></td>
+<td><strong>1,604</strong></td>
+<td><strong>117.3</strong></td>
+<td><strong>57.8</strong></td>
+<td><strong>171.9</strong></td>
+<td><strong>43.2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Two points to know about these numbers:</p>
+<ul>
+<li><strong>Dal and oil</strong> are counted as all yours: 55 g of uncooked dal, which makes about 180 g cooked, and 1 level teaspoon of oil. If the family shares the pot, count only your share.</li>
+<li><strong>Whey</strong> is counted in water, at 120 calories a scoop. If you mix it in 200 ml of toned milk, add 116 calories and 6 g of protein.</li>
+</ul>
+<h1 id="what-is-working">What is working</h1>
+<figure style="margin:1rem 0 1.4rem;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px;overflow-x:auto"><svg viewBox="0 0 660 462" role="img" aria-label="Soya and whey give 43% of your protein for 18% of the calories" style="width:100%;min-width:480px;height:auto;display:block" font-size="13" font-family="Inter,system-ui,sans-serif"><text x="0" y="18" font-size="16" font-weight="700" fill="#0f172a">Soya and whey give 43% of your protein for 18% of the calories</text><rect x="0" y="34" width="12" height="12" fill="#cbd5e1"/><text x="18" y="45" fill="#475569">Share of the day’s calories</text><rect x="200" y="34" width="12" height="12" fill="#059669"/><text x="218" y="45" fill="#475569">Share of the day’s protein</text><text x="138" y="85" text-anchor="end" fill="#0f172a">Soya chunks</text><rect x="150" y="66" width="204.0" height="14" fill="#cbd5e1"/><text x="360.0" y="78" fill="#475569">11%</text><rect x="150" y="82" width="421.1" height="14" fill="#059669"/><text x="577.1" y="94" fill="#0f172a">22%</text><text x="138" y="129" text-anchor="end" fill="#0f172a">Whey protein</text><rect x="150" y="110" width="142.3" height="14" fill="#cbd5e1"/><text x="298.3" y="122" fill="#475569">7%</text><rect x="150" y="126" width="404.9" height="14" fill="#059669"/><text x="560.9" y="138" fill="#0f172a">21%</text><text x="138" y="173" text-anchor="end" fill="#0f172a">Sprouts and dal</text><rect x="150" y="154" width="386.6" height="14" fill="#cbd5e1"/><text x="542.6" y="166" fill="#475569">20%</text><rect x="150" y="170" width="359.6" height="14" fill="#059669"/><text x="515.6" y="182" fill="#0f172a">19%</text><text x="138" y="217" text-anchor="end" fill="#0f172a">Curd and paneer</text><rect x="150" y="198" width="289.4" height="14" fill="#cbd5e1"/><text x="445.4" y="210" fill="#475569">15%</text><rect x="150" y="214" width="340.2" height="14" fill="#059669"/><text x="496.2" y="226" fill="#0f172a">18%</text><text x="138" y="261" text-anchor="end" fill="#0f172a">Seeds and peanuts</text><rect x="150" y="242" width="327.3" height="14" fill="#cbd5e1"/><text x="483.3" y="254" fill="#475569">17%</text><rect x="150" y="258" width="196.0" height="14" fill="#059669"/><text x="352.0" y="270" fill="#0f172a">10%</text><text x="138" y="305" text-anchor="end" fill="#0f172a">Fruit</text><rect x="150" y="286" width="240.8" height="14" fill="#cbd5e1"/><text x="396.8" y="298" fill="#475569">13%</text><rect x="150" y="302" width="69.7" height="14" fill="#059669"/><text x="225.7" y="314" fill="#0f172a">4%</text><text x="138" y="349" text-anchor="end" fill="#0f172a">Rice</text><rect x="150" y="330" width="198.1" height="14" fill="#cbd5e1"/><text x="354.1" y="342" fill="#475569">10%</text><rect x="150" y="346" width="61.6" height="14" fill="#059669"/><text x="217.6" y="358" fill="#0f172a">3%</text><text x="138" y="393" text-anchor="end" fill="#0f172a">Vegetables</text><rect x="150" y="374" width="58.1" height="14" fill="#cbd5e1"/><text x="214.1" y="386" fill="#475569">3%</text><rect x="150" y="390" width="47.0" height="14" fill="#059669"/><text x="203.0" y="402" fill="#0f172a">2%</text><text x="138" y="437" text-anchor="end" fill="#0f172a">Cooking oil</text><rect x="150" y="418" width="53.4" height="14" fill="#cbd5e1"/><text x="209.4" y="430" fill="#475569">3%</text><rect x="150" y="434" width="0.0" height="14" fill="#059669"/><text x="156.0" y="446" fill="#0f172a">0%</text></svg></figure>
+<p>Keep these habits:</p>
+<ul>
+<li><strong>Protein is on target.</strong> You get 30 g at breakfast, 25 g after training and 38 g at lunch.</li>
+<li><strong>Good timing around training.</strong> The banana and black coffee come 30 minutes before you start, and the whey comes soon after you finish.</li>
+<li><strong>Very little oil.</strong> One teaspoon a day adds only 45 calories. With the seeds, peanuts and dairy, you get about 43 g of fat, or 24% of your calories. That is a safe amount, so you don’t need more oil.</li>
+<li><strong>Plenty of fibre.</strong> Legumes, vegetables, seeds, guava and banana give about 58 g a day, and 3 litres of water helps your gut handle it.</li>
+<li><strong>Calcium is well covered.</strong> Curd, whey, til and paneer give most of your roughly 1,200 mg. Iron is close, at about 17 mg of the 19 mg target, and the lunch greens take it to about 23 mg.</li>
+<li><strong>Boiled sprouts.</strong> Keep boiling them, because raw sprouts can carry germs.</li>
+<li><strong>Guava every day.</strong> It is rich in vitamin C and fibre for only about 70 calories.</li>
+</ul>
+<h1 id="sources">Sources</h1>
+<p>Food values can differ by about 10% from what is on your plate, because brands, ripeness and cooking vary. If your pack shows different numbers, use the pack.</p>
+<table>
+<thead>
+<tr class="header">
+<th>What</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dal, sprouts, rice, til, flax, peanuts, vegetables, fruit</td>
+<td>Indian Food Composition Tables 2017 (ICMR-NIN), from the <a href="https://www.npmjs.com/package/@ifct2017/compositions">ifct2017 dataset</a></td>
+</tr>
+<tr class="even">
+<td>Milky Mist curd</td>
+<td><a href="https://www.swiggy.com/instamart/p/milky-mist-farm-fresh-curd-5F8B4S7K8R">Pack values on Swiggy Instamart</a>: 61.7 kcal and 3.5 g of protein per 100 g</td>
+</tr>
+<tr class="odd">
+<td>Milky Mist Greek yoghurt</td>
+<td><a href="https://bigbasket.com/pd/40313757/milky-mist-natural-greek-yoghurt-250-g">Pack values on BigBasket</a>: 73.8 kcal and 7 g of protein per 100 g</td>
+</tr>
+<tr class="even">
+<td>Low-fat paneer</td>
+<td><a href="https://www.fatsecret.co.uk/calories-nutrition/milky-mist/paneer-high-protein-low-fat/100g">Milky Mist low-fat paneer on FatSecret</a>: 190 kcal and 25 g of protein per 100 g</td>
+</tr>
+<tr class="odd">
+<td>Soya chunks</td>
+<td><a href="https://www.healthifyme.com/blog/soya-chunks-nutritional-facts-benefits-and-recipe/">HealthifyMe</a>: 345 kcal and 52 g of protein per 100 g dry</td>
+</tr>
+<tr class="even">
+<td>Pumpkin seeds</td>
+<td><a href="https://tools.myfooddata.com/nutrition-facts/170556/100g">USDA values on MyFoodData</a></td>
+</tr>
+<tr class="odd">
+<td>Chia seeds</td>
+<td><a href="https://www.yazio.com/en/foods/chia-seeds-dried.html?view=standard">Yazio food database</a>: 486 kcal, 16.5 g of protein and 34.4 g of fibre per 100 g</td>
+</tr>
+<tr class="even">
+<td>Seed amounts</td>
+<td>All seeds: <a href="https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/seeds">British Heart Foundation</a>. Flax: <a href="https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/flaxseed-is-nutritionally-powerful">Mayo Clinic Health System</a>. Chia, 1–2 tablespoons a day: <a href="https://aol.com/know-dangers-chia-seeds-172500985.html">AOL Health</a>. Omega-3 need: <a href="https://www.parkview.com/blog/can-flaxseed-offer-enough-omega-3s-for-your-heart">Parkview Health</a>. The most-in-a-day figures for sesame and pumpkin are set to fit your calories.</td>
+</tr>
+<tr class="odd">
+<td>Fish oil</td>
+<td><a href="https://ods.od.nih.gov/factsheets/omega3FattyAcids-HealthProfessional/">US National Institutes of Health</a> for doses, capsule contents and who benefits. The 12 weeks on and 4 weeks off is a schedule made for you, not a medical rule.</td>
+</tr>
+<tr class="even">
+<td>Protein, whey and creatine for gym</td>
+<td><a href="https://pubmed.ncbi.nlm.nih.gov/28642676/">ISSN on protein</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/28615996/">ISSN on creatine</a>, <a href="https://www.healthline.com/nutrition/whey-protein-isolate-vs-concentrate">Healthline on whey types</a></td>
+</tr>
+<tr class="odd">
+<td>Vegetables, nuts, oil, salt, protein limit, BMI, waist, pace of weight loss</td>
+<td><a href="https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI24thJune2024fin.pdf">ICMR-NIN Dietary Guidelines for Indians, 2024</a></td>
+</tr>
+<tr class="even">
+<td>Calories burned at rest</td>
+<td>Mifflin-St Jeor equation, from your weight, height and age. It can be off by about 10%.</td>
+</tr>
+<tr class="odd">
+<td>Calories burned in a full day</td>
+<td>An estimate: about 20% on top for daily life, plus about 300 calories a day for your training and walks</td>
+</tr>
+</tbody>
+</table>
+<p>The values for whey, black coffee, toned milk, tofu, tea and alcohol are typical figures, not from a specific label. The 25 g of protein in the whey is your own figure. 55 g of sprouts is counted as about 27 g of dry chana or 23 g of dry moong. Cooked rice is counted as 36% dry rice. The Indian tables leave out the few calories in fibre. Your true total may be about 70 calories higher, and other apps can show about 50 more for the guava.</p>
+</main>
+</div>
+<script>
+  document.querySelectorAll('main table').forEach(t=>{const w=document.createElement('div');w.className='tbl';t.parentNode.insertBefore(w,t);w.appendChild(t);});
+</script>
+</body>
+</html>

@@ -110,7 +110,7 @@
       <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-white text-lg shadow-md flex-shrink-0">🏋️</div>
       <div class="min-w-0">
         <h1 class="font-black text-white text-sm sm:text-base leading-tight tracking-tight truncate">Health Dashboard</h1>
-        <p class="text-[10px] sm:text-xs text-slate-400 truncate">v3.4 · Started 18 Sep 2025</p>
+        <p class="text-[10px] sm:text-xs text-slate-400 truncate">v3.4 · Started 22 Dec 2026</p>
       </div>
     </div>
     <div class="flex items-center gap-2 sm:gap-4 flex-shrink-0">
@@ -131,8 +131,8 @@
         <span class="text-xs font-semibold text-green-400">Active Program</span>
       </div>
       <div class="text-right hidden md:block">
-        <p class="text-xs text-slate-400">~24-Month Fat-Loss Journey</p>
-        <p class="text-xs font-semibold text-slate-300">InBody 260 · 18 Sep 2025</p>
+        <p class="text-xs text-slate-400">~18-Month Fat-Loss Journey</p>
+        <p class="text-xs font-semibold text-slate-300">Started 22 Dec 2026</p>
       </div>
     </div>
   </header>
@@ -153,6 +153,7 @@
         <a href="docs/forearmworkout/training-guide.html">Forearm and finger</a>
         <a href="docs/neckworkout/training-guide.html">Neck</a>
         <a href="docs/shoulderworkout/training-guide.html">Shoulder</a>
+        <a href="docs/dietplan/diet-guide.html">🥗 Diet guide</a>
       </div>
     </details>
     <a href="3-muscle-split/" class="px-2.5 py-1 rounded-full font-semibold flex-shrink-0 transition-colors text-slate-300 hover:text-white hover:bg-slate-700">💪 3-Muscle Split</a>
@@ -207,12 +208,12 @@
       <div class="mb-5 bg-white/5 rounded-xl p-4 border border-white/10 backdrop-blur">
         <div class="flex justify-between text-xs mb-2">
           <span class="font-semibold text-slate-300">Journey Progress</span>
-          <span class="text-green-400 font-bold">Month 0 / 24</span>
+          <span class="text-green-400 font-bold">Month 0 / 18</span>
         </div>
         <div class="h-2 bg-white/10 rounded-full overflow-hidden">
-          <div class="h-full bg-gradient-to-r from-green-400 to-teal-400 rounded-full metric-bar" style="width: 2%"></div>
+          <div class="h-full bg-gradient-to-r from-green-400 to-teal-400 rounded-full metric-bar" style="width: 1%"></div>
         </div>
-        <p class="text-xs text-slate-500 mt-1.5 text-center">Target pace: ~1.0–1.5 kg/month</p>
+        <p class="text-xs text-slate-500 mt-1.5 text-center">Target pace: ~1–2 kg/month</p>
       </div>
 
       <!-- Body goals (targets only; no personal readings on this page) -->
@@ -220,6 +221,7 @@
       <div class="mb-5 bg-white/5 rounded-xl px-4 py-2.5 border border-white/10">
         <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">Body fat</span><span class="text-green-400 font-semibold">~15%</span></div>
         <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">Visceral fat level</span><span class="text-green-400 font-semibold">≤10</span></div>
+        <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">Waist at the navel</span><span class="text-green-400 font-semibold">≤90 cm</span></div>
         <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">Waist–hip ratio</span><span class="text-green-400 font-semibold">0.80–0.90</span></div>
         <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">BMI</span><span class="text-green-400 font-semibold">18.5–23</span></div>
         <div class="flex justify-between items-center py-1.5 text-sm"><span class="text-slate-200">Muscle</span><span class="text-green-400 font-semibold">Preserve</span></div>
@@ -237,11 +239,11 @@
           <div class="text-xs text-blue-400/80">Max kcal</div>
         </div>
         <div class="bg-purple-500/10 rounded-xl p-3 text-center border border-purple-400/20">
-          <div class="text-lg font-black text-purple-300">100g</div>
+          <div class="text-lg font-black text-purple-300">110g</div>
           <div class="text-xs text-purple-400/80">Min Protein</div>
         </div>
         <div class="bg-purple-500/10 rounded-xl p-3 text-center border border-purple-400/20">
-          <div class="text-lg font-black text-purple-300">120g</div>
+          <div class="text-lg font-black text-purple-300">125g</div>
           <div class="text-xs text-purple-400/80">Max Protein</div>
         </div>
         <div class="col-span-2 bg-teal-500/10 rounded-xl p-3 text-center border border-teal-400/20">
@@ -417,104 +419,181 @@
       </div>
 
       <!-- ═══════ DIET ═══════ -->
+      <!-- Source: docs/dietplan/diet-guide.md. Change the guide first, then this tab. -->
       <div id="tab-diet" class="tab-panel">
-        <h2 class="font-black text-xl sm:text-2xl text-slate-900 mb-1">Day-wise Diet Plan</h2>
-        <p class="text-sm text-slate-400 mb-5">100% Vegetarian (Lacto) · ~127–130g protein/day · ~1,700–1,900 kcal · 15–20% deficit</p>
-
-        <div class="bg-white rounded-2xl shadow-sm p-5 mb-4 border border-slate-200">
-          <h3 class="font-bold text-slate-900 mb-3">Daily Protein Anchors — Every Day</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead><tr class="text-left text-xs text-slate-400 border-b border-slate-100">
-                <th class="pb-2 pr-4">Food</th><th class="pb-2 pr-4">Quantity</th><th class="pb-2 pr-4">Protein</th><th class="pb-2">When</th>
-              </tr></thead>
-              <tbody class="divide-y divide-slate-50">
-                <tr><td class="py-2.5 pr-4 font-medium">Yogabar High Protein Oats</td><td class="pr-4 text-slate-600">70g</td><td class="pr-4 font-bold text-green-700">~20g</td><td class="text-slate-500 text-xs">Breakfast 7:30–8:30 AM</td></tr>
-                <tr><td class="py-2.5 pr-4 font-medium">Milk</td><td class="pr-4 text-slate-600">250ml</td><td class="pr-4 font-bold text-green-700">~8g</td><td class="text-slate-500 text-xs">With breakfast or bedtime</td></tr>
-                <tr><td class="py-2.5 pr-4 font-medium">Roasted Chana</td><td class="pr-4 text-slate-600">100g</td><td class="pr-4 font-bold text-green-700">~20–22g</td><td class="text-slate-500 text-xs">Mid-morning snack 10:30 AM</td></tr>
-                <tr><td class="py-2.5 pr-4 font-medium">Mixed Sprouts</td><td class="pr-4 text-slate-600">100g</td><td class="pr-4 font-bold text-green-700">~9g</td><td class="text-slate-500 text-xs">Afternoon snack 4:00 PM</td></tr>
-                <tr><td class="py-2.5 pr-4 font-medium">Whey Protein (1 scoop)</td><td class="pr-4 text-slate-600">1 scoop</td><td class="pr-4 font-bold text-green-700">~24–25g</td><td class="text-slate-500 text-xs">Post-workout within 30 min</td></tr>
-                <tr><td class="py-2.5 pr-4 font-medium">Paneer OR Soya Chunks</td><td class="pr-4 text-slate-600">100g / 50g</td><td class="pr-4 font-bold text-green-700">~20–26g</td><td class="text-slate-500 text-xs">Lunch + Dinner (alternating)</td></tr>
-              </tbody>
-            </table>
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+          <div>
+            <h2 class="font-black text-xl sm:text-2xl text-slate-900 mb-1">Daily Diet Plan</h2>
+            <p class="text-sm text-slate-500">100% Vegetarian (Lacto) · 1 tsp oil · ~1,730 kcal · 124g protein · 67g fibre</p>
           </div>
-          <div class="mt-4 bg-green-50 rounded-xl p-3 flex items-center justify-between border border-green-100">
-            <span class="text-sm text-green-800 font-medium">Total daily protein</span>
-            <span class="text-xl font-black text-green-700">~127–130g</span>
-          </div>
+          <a href="docs/dietplan/diet-guide.html" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold rounded-xl px-4 py-2 transition-colors">📘 Full diet guide</a>
         </div>
 
         <div class="bg-white rounded-2xl shadow-sm p-5 mb-4 border border-slate-200">
-          <h3 class="font-bold text-slate-900 mb-1">Daily Meal Timing Template</h3>
-          <p class="text-xs text-slate-400 mb-4">Assumes training 6:00–7:15 PM. Shift all blocks if training at a different time.</p>
+          <h3 class="font-bold text-slate-900 mb-1">What to Eat, Hour by Hour</h3>
+          <p class="text-xs text-slate-500 mb-4">Training starts at 11:00 AM. On Sunday, keep the whey; the banana and coffee are optional.</p>
           <div class="space-y-0">
             <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">On waking</span>
-              <p class="text-sm">💧 Lukewarm water + ½ lemon + ½ tsp cinnamon</p>
+              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">6:00 AM</span>
+              <p class="text-sm">💧 2 glasses of water with a little amla and haldi</p>
             </div>
             <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start">
               <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">6:30–6:50</span>
               <p class="text-sm">🧘 <a href="#plan-meditation" class="font-semibold text-violet-700 hover:underline">Pranayama and meditation</a>: Mon, Wed and Fri (Sunday: 6:30–7:00 PM, before dinner)</p>
             </div>
             <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">7:30–8:30</span>
-              <p class="text-sm">🥣 Yogabar Oats in milk + seasonal fruit + soaked nuts</p>
-            </div>
-            <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">10:30–11:00</span>
-              <p class="text-sm">🫘 Roasted Chana (100g)</p>
-            </div>
-            <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">1:00–2:00 PM</span>
-              <p class="text-sm">🍱 2 roti or 1 cup rice + dal + sabzi + paneer/soya + salad/curd</p>
-            </div>
-            <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">4:00–4:30</span>
-              <p class="text-sm">🌱 Mixed Sprouts salad (100g) — lemon, onion, tomato</p>
+              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">8:00 AM</span>
+              <p class="text-sm">🥣 <strong>Breakfast:</strong> boiled kala chana sprouts 55g + moong sprouts 55g, 1 small carrot, ¼ beetroot, beans or capsicum 100g, 1 small chilli, about 25 peanuts (or 12 peanuts + 8 almonds, for vitamin E), curd 120g, <strong>soaked</strong> chia 8g, pumpkin seeds 8g, flaxseed powder 8g</p>
             </div>
             <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start bg-amber-50 rounded-xl px-2 -mx-2">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">5:15–5:45</span>
-              <p class="text-sm font-medium">🍌 Pre-workout: Banana + 5–6 soaked almonds (training days only)</p>
+              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">10:30 AM</span>
+              <p class="text-sm">🍌 <strong>Before training:</strong> 1 small banana + black coffee, no sugar</p>
             </div>
             <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start bg-green-50 rounded-xl px-2 -mx-2">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">6:00–7:15</span>
-              <p class="text-sm font-bold text-green-800">🏋️ Training Session</p>
+              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">11:00 AM</span>
+              <p class="text-sm"><span class="font-bold text-green-800">🏋️ Training session</span> · sip about 500ml of water</p>
             </div>
             <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start bg-blue-50 rounded-xl px-2 -mx-2">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">Within 30 min</span>
-              <p class="text-sm text-blue-800">🥤 Post-workout: Whey shake + 1 banana or 2 dates</p>
+              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">1:00 PM</span>
+              <p class="text-sm">🥤 <strong>After training:</strong> 1 scoop of whey in water (25g protein)</p>
             </div>
             <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">8:00–9:00</span>
-              <p class="text-sm">🍛 Dinner: 2 roti/quinoa + sabzi + soya/paneer + salad</p>
+              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">2:30–3:00 PM</span>
+              <p class="text-sm">🍱 <strong>Lunch:</strong> cooked rice 100g, dal 55g (uncooked), paneer 25g, soya chunks 25g (dry), curd 120g, greens 100g cooked in 1 tsp of oil with ground til 10g, salad 50g, then 1 orange or a seasonal fruit</p>
+            </div>
+            <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start">
+              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">4:30 PM</span>
+              <p class="text-sm">🍈 <strong>Snack:</strong> 1 guava (180g)</p>
+            </div>
+            <div class="flex gap-4 py-2.5 border-b border-slate-50 items-start">
+              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">7:00 PM</span>
+              <p class="text-sm">🍛 <strong>Dinner:</strong> 1 medium roti (best on most days) or cooked rice 75g, paneer 25g, soya chunks 25g (dry), sabzi 150g without oil</p>
             </div>
             <div class="flex gap-4 py-2.5 items-start opacity-60">
-              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">9:30 (opt.)</span>
-              <p class="text-sm">🥛 Warm milk with turmeric (if not used at breakfast)</p>
+              <span class="w-20 sm:w-28 text-slate-400 text-[10px] sm:text-xs font-mono pt-0.5 flex-shrink-0">9:00 (opt.)</span>
+              <p class="text-sm">🥛 If hungry: 200ml toned milk with a pinch of haldi, no sugar</p>
             </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-5 mb-4 border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-3">Calories, Protein and Fibre by Meal</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead><tr class="text-left text-xs text-slate-500 border-b border-slate-100">
+                <th class="pb-2 pr-4">Meal</th><th class="pb-2 pr-4">Calories</th><th class="pb-2 pr-4">Protein</th><th class="pb-2">Fibre</th>
+              </tr></thead>
+              <tbody class="divide-y divide-slate-50">
+                <tr><td class="py-2.5 pr-4 font-medium">Breakfast</td><td class="pr-4 text-slate-600">494</td><td class="pr-4 font-bold text-green-700">27.4g</td><td class="text-slate-600">24.8g</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Before training</td><td class="pr-4 text-slate-600">86</td><td class="pr-4 font-bold text-green-700">1.0g</td><td class="text-slate-600">1.6g</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Whey</td><td class="pr-4 text-slate-600">120</td><td class="pr-4 font-bold text-green-700">25.0g</td><td class="text-slate-600">0g</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Lunch</td><td class="pr-4 text-slate-600">694</td><td class="pr-4 font-bold text-green-700">43.9g</td><td class="text-slate-600">16.7g</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Snack</td><td class="pr-4 text-slate-600">71</td><td class="pr-4 font-bold text-green-700">2.4g</td><td class="text-slate-600">14.4g</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Dinner</td><td class="pr-4 text-slate-600">263</td><td class="pr-4 font-bold text-green-700">24.0g</td><td class="text-slate-600">9.3g</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-4 bg-green-50 rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 border border-green-100">
+            <span class="text-sm text-green-800 font-medium">Day total</span>
+            <span class="text-base sm:text-xl font-black text-green-700">1,728 kcal · 124g protein · 67g fibre</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-5 mb-4 border border-slate-200" id="vitamins-minerals">
+          <h3 class="font-bold text-slate-900 mb-1">Vitamins and Minerals: 25 Checked</h3>
+          <p class="text-xs text-slate-500 mb-4">Food on this plan covers 18. These 7 need attention. Average of the 7 days below, after cooking losses, against the Indian targets for active men.</p>
+          <div class="divide-y divide-slate-100">
+            <div class="py-2.5 sm:flex sm:items-baseline sm:gap-4"><p class="sm:w-64 sm:flex-shrink-0 text-sm"><strong class="text-slate-900">Vitamin D</strong> <span class="font-bold text-amber-700">almost none</span> <span class="text-slate-500">· target 600 IU</span></p><p class="text-sm text-slate-600">Take D3 as the blood test and doctor say</p></div>
+            <div class="py-2.5 sm:flex sm:items-baseline sm:gap-4"><p class="sm:w-64 sm:flex-shrink-0 text-sm"><strong class="text-slate-900">B12</strong> <span class="font-bold text-amber-700">1.9 mcg</span> <span class="text-slate-500">of 2.2 mcg</span></p><p class="text-sm text-slate-600">A steady tablet all year; agree the dose with your doctor</p></div>
+            <div class="py-2.5 sm:flex sm:items-baseline sm:gap-4"><p class="sm:w-64 sm:flex-shrink-0 text-sm"><strong class="text-slate-900">Vitamin E</strong> <span class="font-bold text-amber-700">5 mg</span> <span class="text-slate-500">of 7.5–10 mg</span></p><p class="text-sm text-slate-600">Swap half the peanuts for about 8 almonds</p></div>
+            <div class="py-2.5 sm:flex sm:items-baseline sm:gap-4"><p class="sm:w-64 sm:flex-shrink-0 text-sm"><strong class="text-slate-900">Zinc</strong> <span class="font-bold text-amber-700">15 mg</span> <span class="text-slate-500">of 17 mg</span></p><p class="text-sm text-slate-600">Keep soaking and sprouting; choose roti at dinner; check if your B complex has zinc</p></div>
+            <div class="py-2.5 sm:flex sm:items-baseline sm:gap-4"><p class="sm:w-64 sm:flex-shrink-0 text-sm"><strong class="text-slate-900">B1</strong> <span class="font-bold text-amber-700">1.4 mg</span> <span class="text-slate-500">of 1.8 mg</span></p><p class="text-sm text-slate-600">A low-dose B complex, if your doctor agrees</p></div>
+            <div class="py-2.5 sm:flex sm:items-baseline sm:gap-4"><p class="sm:w-64 sm:flex-shrink-0 text-sm"><strong class="text-slate-900">B2</strong> <span class="font-bold text-amber-700">1.8 mg</span> <span class="text-slate-500">of 2.5 mg</span></p><p class="text-sm text-slate-600">The same B complex; milk, curd and moringa help a little</p></div>
+            <div class="py-2.5 sm:flex sm:items-baseline sm:gap-4"><p class="sm:w-64 sm:flex-shrink-0 text-sm"><strong class="text-slate-900">Iodine</strong> <span class="font-bold text-amber-700">from salt</span> <span class="text-slate-500">· target 140 mcg</span></p><p class="text-sm text-slate-600">Use iodised salt, not rock or pink salt</p></div>
+          </div>
+          <p class="text-sm font-bold text-slate-800 mt-5 mb-2">Covered by food, as a share of the daily target</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-center">
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Vitamin A</p><p class="text-xs text-green-800">115%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">B3</p><p class="text-xs text-green-800">from protein too</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">B5</p><p class="text-xs text-green-800">158%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">B6</p><p class="text-xs text-green-800">98%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Biotin (B7)</p><p class="text-xs text-green-800">98%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Folate (B9)</p><p class="text-xs text-green-800">191%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Vitamin C</p><p class="text-xs text-green-800">7 times</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Vitamin K</p><p class="text-xs text-green-800">9 times</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Calcium</p><p class="text-xs text-green-800">157%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Iron</p><p class="text-xs text-green-800">122%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Magnesium</p><p class="text-xs text-green-800">187%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Potassium</p><p class="text-xs text-green-800">145%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Phosphorus</p><p class="text-xs text-green-800">209%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Copper</p><p class="text-xs text-green-800">221%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Manganese</p><p class="text-xs text-green-800">176%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Selenium</p><p class="text-xs text-green-800">217%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Chromium</p><p class="text-xs text-green-800">314%</p></div>
+            <div class="bg-green-50 rounded-lg px-2 py-2 border border-green-100"><p class="text-xs font-bold text-green-900">Sodium</p><p class="text-xs text-green-800">limit salt to 5g</p></div>
+          </div>
+          <p class="text-xs text-slate-600 mt-3">None of these goes above its safe upper limit. Most of the vitamin A and the extra iron come from the lunch greens, so don’t skip them. <a href="docs/dietplan/diet-guide.html#vitamins-and-minerals" class="font-semibold text-emerald-700 underline">Full tables and sources</a></p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-5 mb-4 border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">Is This Enough for Regular Gym?</h3>
+          <p class="text-sm text-slate-700 mb-3"><strong>Yes, for six gym days a week while losing fat.</strong></p>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li><strong>Protein:</strong> 124g a day, in four meals of 24–44g. No second scoop of whey needed.</li>
+            <li><strong>Carbs:</strong> 192g, enough for 60–70 minute sessions. If your last sets feel weak, add 50g of cooked rice at lunch.</li>
+            <li><strong>Water and sleep:</strong> 500ml extra on gym days, and at least 7 hours of sleep.</li>
+          </ul>
+          <p class="text-xs text-slate-600 mt-3"><a href="docs/dietplan/diet-guide.html#is-this-enough-for-regular-gym" class="font-semibold text-emerald-700 underline">See the full check</a></p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-5 mb-4 border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">Seeds: How Much a Day</h3>
+          <p class="text-xs text-slate-500 mb-3">All four are fine every day, with no gap. 34g of seeds in all, plus about 25 peanuts (20g).</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm min-w-[560px]">
+              <thead><tr class="text-left text-xs text-slate-500 border-b border-slate-100">
+                <th class="pb-2 pr-4">Seed</th><th class="pb-2 pr-4">Each day</th><th class="pb-2 pr-4">In spoons</th><th class="pb-2 pr-4">Calories</th><th class="pb-2">When and how</th>
+              </tr></thead>
+              <tbody class="divide-y divide-slate-50">
+                <tr><td class="py-2.5 pr-4 font-medium">Chia</td><td class="pr-4 font-bold text-green-700">8g</td><td class="pr-4 text-slate-600">about 2 tsp</td><td class="pr-4 text-slate-600">39</td><td class="text-slate-600 text-xs">Breakfast: soak at least 15 min in water or curd</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Sesame (til)</td><td class="pr-4 font-bold text-green-700">10g</td><td class="pr-4 text-slate-600">about 1 tbsp</td><td class="pr-4 text-slate-600">52</td><td class="text-slate-600 text-xs">Lunch: roast, grind and sprinkle on the greens</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Pumpkin</td><td class="pr-4 font-bold text-green-700">8g</td><td class="pr-4 text-slate-600">about 1 tbsp</td><td class="pr-4 text-slate-600">45</td><td class="text-slate-600 text-xs">Breakfast: unsalted, raw or dry-roasted</td></tr>
+                <tr><td class="py-2.5 pr-4 font-medium">Flaxseed powder</td><td class="pr-4 font-bold text-green-700">8g</td><td class="pr-4 text-slate-600">about 1 tbsp</td><td class="pr-4 text-slate-600">36</td><td class="text-slate-600 text-xs">Breakfast: stir into curd or sprouts</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-4 p-3 bg-rose-50 rounded-xl text-xs text-rose-800 border border-rose-100">⚠️ Never swallow chia dry. It swells and can block the food pipe. If you get gas or constipation, stop the chia for 3–4 days, then restart at 4g.</div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-5 mb-4 border border-slate-200">
+          <h3 class="font-bold text-slate-900 mb-1">Seasonal Fruit</h3>
+          <p class="text-xs text-slate-500 mb-3">Keep the guava every day. Have one of these in place of the orange, not on top of it.</p>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="bg-orange-50 rounded-xl p-3 border border-orange-100"><p class="font-bold text-orange-800 mb-1">Rich in vitamin C</p><p class="text-slate-700">Papaya 200g · strawberries 150g · mosambi 150g · muskmelon 200g · pineapple 120g · mango 120g</p></div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200"><p class="font-bold text-slate-800 mb-1">Add lemon to your dal with these</p><p class="text-slate-700">Watermelon 250g · pomegranate seeds 100g · jamun 100g · 1 medium pear · 1 small apple</p></div>
           </div>
         </div>
 
         <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
           <h3 class="font-bold text-slate-900 mb-3">7-Day Weekly Rotation</h3>
           <div class="overflow-x-auto">
-            <table class="w-full text-sm min-w-[600px]">
-              <thead><tr class="text-left text-xs text-slate-400 border-b border-slate-100">
-                <th class="pb-2 pr-3">Day</th><th class="pb-2 pr-3">Training</th><th class="pb-2 pr-3">Lunch Protein</th><th class="pb-2 pr-3">Dinner Protein</th><th class="pb-2 pr-3">Dal</th><th class="pb-2 pr-3">Sabzi</th><th class="pb-2">Fruit</th>
+            <table class="w-full text-sm min-w-[720px]">
+              <thead><tr class="text-left text-xs text-slate-500 border-b border-slate-100">
+                <th class="pb-2 pr-3">Day</th><th class="pb-2 pr-3">Training</th><th class="pb-2 pr-3">Breakfast veg</th><th class="pb-2 pr-3">Lunch dal</th><th class="pb-2 pr-3">Lunch greens</th><th class="pb-2 pr-3">Dinner protein (+ paneer)</th><th class="pb-2">Dinner sabzi</th>
               </tr></thead>
               <tbody class="divide-y divide-slate-50 text-xs">
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Mon</td><td class="pr-3"><span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-medium">Gym · back + biceps</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Moong Dal</td><td class="pr-3">Bhindi Masala</td><td>Apple 🍎</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Tue</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Gym · chest + triceps</span></td><td class="pr-3">Soya Chunks</td><td class="pr-3">Paneer Curry</td><td class="pr-3">Chana Dal</td><td class="pr-3">Palak Sabzi</td><td>Banana 🍌</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Wed</td><td class="pr-3"><span class="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-medium">Gym · legs</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Toor Dal</td><td class="pr-3">Mixed Veg Curry</td><td>Guava 🍈</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Thu</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Gym · back + biceps</span></td><td class="pr-3">Soya Chunks</td><td class="pr-3">Paneer Curry</td><td class="pr-3">Masoor Dal</td><td class="pr-3">Lauki Sabzi</td><td>Orange 🍊</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Fri</td><td class="pr-3"><span class="bg-violet-100 text-violet-700 px-1.5 py-0.5 rounded font-medium">Gym · chest + triceps</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Rajma</td><td class="pr-3">Cauliflower-Peas</td><td>Papaya 🍈</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Sat</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Gym · legs + shoulders</span></td><td class="pr-3">Soya Chunks</td><td class="pr-3">Paneer Curry</td><td class="pr-3">Chole</td><td class="pr-3">Baingan Bharta</td><td>Pomegranate 🍑</td></tr>
-                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Sun</td><td class="pr-3"><span class="bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-medium">Rest</span></td><td class="pr-3">Paneer Curry</td><td class="pr-3">Soya Chunks</td><td class="pr-3">Mixed Dal</td><td class="pr-3">Seasonal Veg</td><td>Seasonal 🍇</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Mon</td><td class="pr-3"><span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded font-medium">Gym · back + biceps</span></td><td class="pr-3">Beans</td><td class="pr-3">Toor</td><td class="pr-3">Palak</td><td class="pr-3">Soya chunks</td><td class="pr-3">Lauki</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Tue</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Gym · chest + triceps</span></td><td class="pr-3">Capsicum</td><td class="pr-3">Cowpea</td><td class="pr-3">Methi</td><td class="pr-3">Soya chunks</td><td class="pr-3">Cabbage</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Wed</td><td class="pr-3"><span class="bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded font-medium">Gym · legs</span></td><td class="pr-3">Broccoli</td><td class="pr-3">Moong</td><td class="pr-3">Amaranth (chaulai)</td><td class="pr-3">Moong dal chilla</td><td class="pr-3">Bhindi</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Thu</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Gym · back + biceps</span></td><td class="pr-3">Beans</td><td class="pr-3">Masoor</td><td class="pr-3">Palak</td><td class="pr-3">Soya chunks</td><td class="pr-3">Cauliflower</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Fri</td><td class="pr-3"><span class="bg-violet-100 text-violet-700 px-1.5 py-0.5 rounded font-medium">Gym · chest + triceps</span></td><td class="pr-3">Capsicum</td><td class="pr-3">Toor</td><td class="pr-3">Moringa leaves</td><td class="pr-3">Soya chunks</td><td class="pr-3">Tori</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Sat</td><td class="pr-3"><span class="bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded font-medium">Gym · legs + shoulders</span></td><td class="pr-3">Beans</td><td class="pr-3">Rajma</td><td class="pr-3">Methi</td><td class="pr-3">Tofu</td><td class="pr-3">Mushroom</td></tr>
+                <tr class="hover:bg-slate-50"><td class="py-2 pr-3 font-bold">Sun</td><td class="pr-3"><span class="bg-slate-100 text-slate-500 px-1.5 py-0.5 rounded font-medium">Rest</span></td><td class="pr-3">Capsicum</td><td class="pr-3">Cowpea</td><td class="pr-3">Amaranth (chaulai)</td><td class="pr-3">Soya chunks</td><td class="pr-3">Mixed veg</td></tr>
               </tbody>
             </table>
           </div>
           <div class="mt-4 p-3 bg-amber-50 rounded-xl text-xs text-amber-800 border border-amber-100">
-            📝 Rotate dal, sabzi, and fruit for variety. Add 1 tsp ghee/oil to dal. Add 100–150g curd for probiotics (+5g protein). Aim for ~80% adherence.
+            📝 <strong>Wednesday:</strong> leave out the dinner rice or roti, because the chilla takes its place. <strong>Rajma:</strong> soak it overnight and pressure-cook it until soft. Measure the oil: 1 level teaspoon a day. Stay at one scoop of whey. The gym check, swaps, fish oil schedule, vitamin and mineral check and tips are in the <a href="docs/dietplan/diet-guide.html" class="font-semibold underline">full diet guide</a>.
           </div>
         </div>
       </div>
@@ -526,63 +605,65 @@
 
         <div class="grid md:grid-cols-2 gap-4 mb-4">
           <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
-            <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-green-100 text-green-700 flex items-center justify-center text-xs font-black">C</span>
-              Core Supplements
-            </h3>
+            <h3 class="font-bold text-slate-900 mb-3">Core Supplements</h3>
             <div class="space-y-4">
               <div class="border-l-4 border-green-500 pl-4">
-                <p class="font-bold text-sm">Whey Protein</p>
-                <p class="text-xs text-slate-500 mt-0.5">1 scoop post-workout · Already part of the daily plan</p>
-                <span class="text-xs text-green-600 font-semibold">✓ Already in plan</span>
-              </div>
-              <div class="border-l-4 border-green-500 pl-4">
-                <p class="font-bold text-sm">Creatine Monohydrate ⭐</p>
-                <p class="text-xs text-slate-500 mt-0.5">3–5g/day, any time, taken consistently. Best-evidenced supplement for preserving muscle in calorie deficit.</p>
-                <span class="text-xs text-orange-600 font-semibold">→ Worth adding now</span>
+                <p class="font-bold text-sm">Whey protein</p>
+                <p class="text-xs text-slate-600 mt-0.5">1 scoop in water at 1:00 PM, after training.</p>
+                <span class="text-xs text-green-700 font-semibold">✓ Already in the plan</span>
               </div>
               <div class="border-l-4 border-yellow-400 pl-4">
-                <p class="font-bold text-sm">Vitamin D</p>
-                <p class="text-xs text-slate-500 mt-0.5">Only if blood panel shows deficiency</p>
-                <span class="text-xs text-slate-400 font-semibold">→ Blood test first</span>
+                <p class="font-bold text-sm">Vitamin D3</p>
+                <p class="text-xs text-slate-600 mt-0.5">60,000 IU doses only as your blood result and doctor say. Take with lunch.</p>
+                <span class="text-xs text-slate-500 font-semibold">→ Blood test first</span>
               </div>
               <div class="border-l-4 border-yellow-400 pl-4">
                 <p class="font-bold text-sm">Vitamin B12</p>
-                <p class="text-xs text-slate-500 mt-0.5">Limited in vegetarian diets. Supplement if blood test confirms low.</p>
-                <span class="text-xs text-slate-400 font-semibold">→ Blood test first</span>
+                <p class="text-xs text-slate-600 mt-0.5">A steady weekly routine works better than long gaps. Take with breakfast.</p>
+                <span class="text-xs text-slate-500 font-semibold">→ Blood test first</span>
+              </div>
+              <div class="border-l-4 border-orange-400 pl-4">
+                <p class="font-bold text-sm">Creatine monohydrate (optional)</p>
+                <p class="text-xs text-slate-600 mt-0.5">3–5g a day with the whey. Best evidence of any gym supplement; no gap needed. Do the kidney test first.</p>
+                <span class="text-xs text-orange-700 font-semibold">→ From 1 Feb 2027, if you want it</span>
               </div>
             </div>
           </div>
           <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
-            <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span class="w-7 h-7 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs font-black">O</span>
-              Optional Supplements
-            </h3>
-            <div class="space-y-4">
-              <div class="border-l-4 border-slate-300 pl-4">
-                <p class="font-bold text-sm">Omega-3 (Algae-based)</p>
-                <p class="text-xs text-slate-500 mt-0.5">Vegetarian omega-3 source. Worth discussing with physician.</p>
-              </div>
-              <div class="border-l-4 border-slate-300 pl-4">
-                <p class="font-bold text-sm">Magnesium (Glycinate/Citrate)</p>
-                <p class="text-xs text-slate-500 mt-0.5">May help sleep quality. Well tolerated. Supports 7.5–9h sleep target.</p>
-              </div>
-            </div>
+            <h3 class="font-bold text-slate-900 mb-3">🐟 Fish Oil: 12 Weeks On, 4 Weeks Off</h3>
+            <p class="text-sm text-slate-700 mb-3">1 capsule a day with lunch. Pick one with 250–500mg of EPA + DHA added together, and never go above 1,000mg a day without a doctor.</p>
+            <table class="w-full text-xs text-slate-700 mb-3"><thead><tr class="text-left text-slate-500 border-b border-slate-100"><th class="pb-1.5 pr-3">Round</th><th class="pb-1.5 pr-3">Take daily</th><th class="pb-1.5">Gap</th></tr></thead><tbody class="divide-y divide-slate-50"><tr><td class="py-1.5 pr-3 font-bold">1</td><td class="pr-3">4 Jan – 28 Mar 2027</td><td>29 Mar – 25 Apr</td></tr><tr><td class="py-1.5 pr-3 font-bold">2</td><td class="pr-3">26 Apr – 18 Jul 2027</td><td>19 Jul – 15 Aug</td></tr><tr><td class="py-1.5 pr-3 font-bold">3</td><td class="pr-3">16 Aug – 7 Nov 2027</td><td>8 Nov – 5 Dec</td></tr></tbody></table>
+            <p class="text-xs text-slate-600">Vegetarian option: algae oil at the same dose. Not cod liver oil, because it adds vitamins A and D. <a href="docs/dietplan/diet-guide.html#fish-oil-how-much-and-for-how-long" class="font-semibold text-emerald-700 underline">Who should ask a doctor first</a></p>
+          </div>
+          <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
+            <h3 class="font-bold text-slate-900 mb-3">Whey Isolate: Do You Need It?</h3>
+            <p class="text-sm text-slate-700">Isolate is whey filtered further: 90% or more protein and almost no milk sugar. Switch only if your present whey gives you gas or bloating. It does not build more muscle, and it costs more. <a href="docs/dietplan/diet-guide.html#whey-isolate-what-it-is-and-whether-you-need-it" class="font-semibold text-emerald-700 underline">Compare the two</a></p>
+          </div>
+          <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
+            <h3 class="font-bold text-slate-900 mb-3">What Food Leaves a Little Short</h3>
+            <ul class="space-y-1.5 text-sm text-slate-700">
+              <li><strong>Vitamin D and B12:</strong> need tablets.</li>
+              <li><strong>Zinc:</strong> keep soaking and sprouting, and choose roti at dinner. Check if your B complex has it.</li>
+              <li><strong>Vitamin E:</strong> swap half the peanuts for about 8 almonds.</li>
+              <li><strong>B1 and B2:</strong> a low-dose B complex, if your doctor agrees.</li>
+              <li><strong>Iodine:</strong> use iodised salt, not rock or pink salt.</li>
+            </ul>
+            <p class="text-xs text-slate-600 mt-3">The other vitamins and minerals are covered, magnesium included. <a href="docs/dietplan/diet-guide.html#vitamins-and-minerals" class="font-semibold text-emerald-700 underline">See all 25 checked</a></p>
           </div>
         </div>
 
         <div class="bg-white rounded-2xl shadow-sm p-5 border border-slate-200">
           <h3 class="font-bold text-slate-900 mb-1">Annual Blood Panel</h3>
-          <p class="text-xs text-slate-400 mb-4">Discuss with your physician. <strong class="text-red-600">Priority: HbA1c + Lipid Profile first</strong> — these two are urgent.</p>
+          <p class="text-xs text-slate-600 mb-4"><strong class="text-red-600">Get the first set before 4 January, HbA1c and lipids above all.</strong> Go early on a Monday after your rest day, without eating for 10–12 hours. Stop the B complex 3 days before, and tell the doctor you lift weights. Check your blood pressure too.</p>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center text-sm">
             <div class="bg-red-50 rounded-xl p-3 border border-red-100"><div class="font-bold text-red-700">HbA1c</div><div class="text-xs text-red-500">Blood sugar ⚠️ Priority</div></div>
             <div class="bg-red-50 rounded-xl p-3 border border-red-100"><div class="font-bold text-red-700">Lipid Profile</div><div class="text-xs text-red-500">Cholesterol ⚠️ Priority</div></div>
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><div class="font-bold text-slate-700">CBC</div><div class="text-xs text-slate-500">Complete blood count</div></div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><div class="font-bold text-slate-700">CBC</div><div class="text-xs text-slate-500">With ferritin (iron stores)</div></div>
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><div class="font-bold text-slate-700">Vitamin D</div><div class="text-xs text-slate-500">Deficiency check</div></div>
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><div class="font-bold text-slate-700">Vitamin B12</div><div class="text-xs text-slate-500">Veg diet risk</div></div>
             <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><div class="font-bold text-slate-700">TSH</div><div class="text-xs text-slate-500">Thyroid</div></div>
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><div class="font-bold text-slate-700">Liver Fn</div><div class="text-xs text-slate-500">If using creatine</div></div>
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><div class="font-bold text-slate-700">Kidney Fn</div><div class="text-xs text-slate-500">High protein diet</div></div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><div class="font-bold text-slate-700">Liver Fn</div><div class="text-xs text-slate-500">Fatty liver check</div></div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100"><div class="font-bold text-slate-700">Kidney Fn</div><div class="text-xs text-slate-500">With uric acid</div></div>
           </div>
         </div>
       </div>
@@ -682,9 +763,9 @@
                 <tr><td class="py-2 pr-4 font-bold">Month 1</td><td class="pr-4 text-slate-600">1.2–1.7 kg</td><td class="text-slate-500">Compliance score averaging 80+ before worrying about scale</td></tr>
                 <tr><td class="py-2 pr-4 font-bold">Month 3</td><td class="pr-4 text-slate-600">3.7–4.7 kg</td><td class="text-slate-500">First formal check against stalled-progress rule</td></tr>
                 <tr><td class="py-2 pr-4 font-bold">Month 6</td><td class="pr-4 text-slate-600">6.7–8.2 kg</td><td class="text-slate-500">Recalculate maintenance + protein; confirm strength not crashing</td></tr>
-                <tr><td class="py-2 pr-4 font-bold">Month 12</td><td class="pr-4 text-slate-600">12.7–14.2 kg</td><td class="text-slate-500">Re-scan InBody — halfway point, not finish line</td></tr>
-                <tr><td class="py-2 pr-4 font-bold">Month 18</td><td class="pr-4 text-slate-600">17.2–19.2 kg</td><td class="text-slate-500">Consider 1–2 week diet break if energy/strength flagging</td></tr>
-                <tr><td class="py-2 pr-4 font-bold text-green-700">Month 24</td><td class="pr-4 text-green-600 font-bold">21.2–22.7 kg 🎯</td><td class="text-slate-500">Goal reached — transition to maintenance plan</td></tr>
+                <tr><td class="py-2 pr-4 font-bold">Month 12</td><td class="pr-4 text-slate-600">12.7–14.2 kg</td><td class="text-slate-500">Repeat the body scan — about two-thirds of the way</td></tr>
+                <tr><td class="py-2 pr-4 font-bold">Month 15</td><td class="pr-4 text-slate-600">15.0–16.7 kg</td><td class="text-slate-500">Consider 1–2 week diet break if energy/strength flagging</td></tr>
+                <tr><td class="py-2 pr-4 font-bold text-green-700">Month 18</td><td class="pr-4 text-green-600 font-bold">17.2–19.2 kg 🎯</td><td class="text-slate-500">Goal reached — transition to maintenance plan</td></tr>
               </tbody>
             </table>
           </div>
