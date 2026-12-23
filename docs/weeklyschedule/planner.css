@@ -66,6 +66,9 @@
 .wp-note summary { cursor:pointer; font-weight:700; color:var(--ink); }
 .wp-note ol { margin:.4rem 0 .2rem; padding-left:1.2rem; list-style:decimal; }
 .wp-note li { margin:.2rem 0; }
+.wp-suggest { background:#fffbeb; }
+.wp-suggest li { max-width:75ch; }
+.wp-daynote { margin:.9rem 0 0; padding:.6rem .9rem; border:1px solid #fde68a; border-radius:.6rem; background:#fffbeb; font-size:.85rem; color:#334155; }
 
 .wp-ex { border-top:1px solid var(--line); }
 .wp-ex > summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:1.5rem minmax(0,1fr) 9.5rem 7.5rem 1rem; gap:.1rem .6rem; align-items:baseline; padding:.6rem .9rem; }
@@ -92,6 +95,8 @@
 .wp-answer { margin-top:1.25rem; padding:.9rem 1rem; border:1px solid var(--line); border-radius:.75rem; background:#f8fafc; }
 .wp-answer h3 { margin:0 0 .3rem; font-size:.95rem; font-weight:800; }
 .wp-answer p { margin:0 0 .4rem; max-width:70ch; }
+.wp-answer ul { margin:0 0 .5rem; padding-left:1.1rem; list-style:disc; max-width:75ch; }
+.wp-answer li { margin:.25rem 0; }
 .wp-note.is-hit { background:#fefce8; }
 .wp-sr { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .wp-empty { padding:1.25rem 0; color:var(--mut); }

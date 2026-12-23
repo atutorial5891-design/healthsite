@@ -70,6 +70,9 @@
     .t-good   { background: #fff; color: #475569; border: 1px solid #cbd5e1; }
     .ex-card .tag { white-space: normal; }
     .t-day    { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .t-plan   { background: #047857; color: #fff; text-decoration: none; }
+    .t-plan:hover { background: #065f46; }
+    .t-old    { background: #f8fafc; color: #64748b; border: 1px solid #e2e8f0; }
     .t-rank   { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; cursor: pointer; }
     .t-rank:hover { background: #fef08a; }
 
@@ -192,7 +195,7 @@
 
     <!-- REPLACED NOTE (22 Dec 2026) -->
     <section class="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-sm text-amber-900">
-      <strong>The 6-day plan on this page was replaced on 22 Dec 2026.</strong> Follow the <a href="../index.html#weekly-plan" class="font-bold underline">weekly plan on the dashboard</a> for what to do each day. The “Old plan” days and ★ Required labels on the cards below come from the older plan; the videos and cues still apply.
+      <strong>The 6-day plan on this page was replaced on 22 Dec 2026.</strong> Follow the <a href="../index.html#weekly-plan" class="font-bold underline">weekly plan on the dashboard</a> for what to do each day. A green <span class="tag t-plan">Weekly plan</span> label shows the days and sets an exercise has now. The grey “Old plan” days and ★ Required labels come from the older plan; the videos and cues still apply. For legs, the steps, every swap and all stretches are in the <a href="../docs/legworkout/training-guide.html" class="font-bold underline">Leg training guide</a>.
     </section>
 
     <!-- OLDER 6-DAY PLAN: week strip and muscle coverage -->
@@ -246,7 +249,7 @@
       <ul class="text-xs text-slate-600 space-y-1.5" id="removed"></ul>
     </section>
 
-    <p class="text-[11px] text-slate-400 text-center pb-6">Videos are YouTube Shorts from established coaches and physio channels; each was checked to exist and to show the same exercise and equipment as its card (audited 15 Oct 2026). The 🏆 tier lists on the Triceps, Biceps, Chest and Abs cards summarise four "Ranking … exercises" Shorts by disciplinewithpriyansh (added 23 Oct 2026); they rank muscle-building value, not running benefit. Knee-support and hip-rotation Shorts (physio and coaching channels) were added and checked on 26 Nov 2026. The pranayama and meditation videos are longer YouTube videos, added on 22 Dec 2026 and checked only to be online. Add or swap a video in <code class="bg-slate-200 px-1 rounded">LIBRARY</code> inside this page's &lt;script&gt;.</p>
+    <p class="text-[11px] text-slate-400 text-center pb-6">Videos are YouTube Shorts from established coaches and physio channels; each was checked to exist and to show the same exercise and equipment as its card (audited 15 Oct 2026). The 🏆 tier lists on the Triceps, Biceps, Chest and Abs cards summarise four "Ranking … exercises" Shorts by disciplinewithpriyansh (added 23 Oct 2026); they rank muscle-building value, not running benefit. Knee-support and hip-rotation Shorts (physio and coaching channels) were added and checked on 26 Nov 2026. The pranayama and meditation videos are longer YouTube videos, added on 22 Dec 2026 and checked only to be online. The Reverse Crunch short was added on 23 Dec 2026 and picked by its title and description. Add or swap a video in <code class="bg-slate-200 px-1 rounded">LIBRARY</code> inside this page's &lt;script&gt;.</p>
   </main>
 
   <!-- Floating PiP YouTube player -->
@@ -268,6 +271,8 @@
     </div>
   </div>
 
+  <!-- Weekly plan days and sets for the green labels (generated from the training guides) -->
+  <script src="../docs/weeklyschedule/plan-data.js"></script>
   <script>
   // ════════════════════════════════════════════════════════════
   //  📚 LIBRARY DATABASE
@@ -316,7 +321,7 @@
       ] },
     { name: 'Wrist & hand (fingers, grip)', group: 'focus', region: 'Upper body', diff: 'easy', equip: 'free', kit: 'Bodyweight / rubber bands', tier: 'good',
       muscles: 'Wrist joint, finger flexors & extensors, thumb, small hand muscles',
-      cue: 'Joint health and dexterity, not heavy loading: wrist stretches and mobility, then rubber-band finger work. Light effort, no pain. In the weekly plan, forearm strength is on Friday and the stretches are on Mon, Thu and Fri.',
+      cue: 'Joint health and dexterity, not heavy loading: wrist stretches and mobility, then rubber-band finger work. Light effort, no pain. In the weekly plan, forearm strength and the forearm stretches are both on Friday.',
       see: ["Farmer's Carry"],
       find: 'wrist and hand finger strengthening mobility exercises shorts',
       videos: [
@@ -687,7 +692,7 @@
     { name: 'Abs (rectus & deep core)', group: 'focus', region: 'Core', diff: 'easy', equip: 'free', kit: 'Mat', tier: 'good',
       muscles: 'Rectus abdominis, transverse abdominis',
       cue: 'Ribs down, belly braced, slow reps. Quality beats quantity. BEST AT HOME: the full 6-move mat routine (FitBurst): crunch (upper abs), V-up (abs overall), leg raise (lower abs), double side crunch (side abs), cross double hands-up (abs and obliques), plank knee-up (lower abs). No equipment. Keep your lower back pressed down on the leg raise and V-up, and bend the knees if it arches. The dragon flag video is an ADVANCED progression: build up with Dead Bug and Plank first, and skip it if your lower back or neck complains.',
-      see: ['Dead Bug', 'Plank'],
+      see: ['Cable Crunch', 'Reverse Crunch', 'Dead Bug', 'Plank'],
       find: 'abs workout rectus transverse abdominis beginner shorts',
       videos: [
         { url: 'https://youtube.com/shorts/s26mIiduj00?si=V3QakS2cEMzMASQw', title: 'Top 3 exercises for strong & defined abs', by: 'Nava Fitness' },
@@ -705,13 +710,13 @@
       ranking: {
         url: 'https://www.youtube.com/shorts/SSPqp5VueEo', by: 'disciplinewithpriyansh', title: 'Ranking abs exercises (1 = best)',
         summary: 'Ranked for growing the abs. His logic: the abs bend the spine, so the best moves give a stretch, real load and easy progressive overload.',
-        plan: 'This ranks abs size, not running core stability. The weekly plan uses Dead Bug (Mon), and Pallof Press and Side Plank (Thu), for trunk control. Plank (#10) and Cable Crunch (#2) are optional extras. Hanging leg raises (#1) are advanced: build up with Dead Bug and reverse crunches first, and skip them if your lower back or shoulders complain.',
+        plan: 'This ranks abs size, not running core stability. The weekly plan has Cable Crunch (#2, Mon) and Reverse Crunch (#5, Thu) for the front abs, and Dead Bug (Mon), Pallof Press and Side Plank (Thu) for trunk control. Plank (#10) is the swap for Dead Bug. Hanging leg raises (#1) are advanced: build up with the Reverse Crunch first, and skip them if your lower back or shoulders complain.',
         list: [
           { n: 'Hanging leg raises', note: 'King of the ab exercises. Grew his abs and his friends\u2019 in a few months.' },
           { n: 'Cable crunch', note: 'Proper tension on the abs and progressive overload is easy.', ex: 'Cable Crunch' },
           { n: 'Crunch machine', note: 'The best machine: stretch, proper load and easy overload. Do 2 sets if your gym has it.' },
           { n: 'Decline sit-ups', note: 'Full range of motion and proper spine bend, so the abs take a proper load.' },
-          { n: 'Reverse crunch', note: 'Very good stretch. Underrated.' },
+          { n: 'Reverse crunch', note: 'Very good stretch. Underrated.', ex: 'Reverse Crunch' },
           { n: 'Leg raises', note: 'Good load on the lower abs and beginner friendly.' },
           { n: 'Toe touches', note: 'Hits the upper abs. Fine for beginners, a waste of time for advanced lifters.' },
           { n: 'Mountain climbers', note: 'Good burn for beginners.' },
@@ -988,8 +993,11 @@
         { url: 'https://youtube.com/shorts/M2BTURpMqeA?si=XcRa-ZQ_jvvbeNgI', title: 'Traps / Shrugs · How to develop massive shoulders and traps', by: 'Nirbhay Pandey' },
       ] },
     { name: 'Cable Crunch', group: 'core', diff: 'easy', equip: 'machine', kit: 'Cable + rope', tier: 'good',
-      cue: 'Optional abs finisher. Dead Bug, Pallof Press and planks give runners better trunk stability for most weeks.',
-      swap: 'Dead Bug', video: 'https://www.youtube.com/shorts/Bvhz7Rfnrr4' },
+      cue: 'Kneel facing a high pulley and hold the rope beside your head. Curl your ribs down towards your hips, then come up slowly. Pull with your abs, not your arms or neck.',
+      video: 'https://www.youtube.com/shorts/Bvhz7Rfnrr4' },
+    { name: 'Reverse Crunch', group: 'core', diff: 'easy', equip: 'free', kit: 'Mat', tier: 'good',
+      cue: 'Lie face up, knees bent, hands flat beside you. Curl your hips off the floor towards your ribs, then lower them slowly. Don\'t swing the legs. If it bothers your lower back, do the Dead Bug instead.',
+      video: 'https://www.youtube.com/shorts/eX9vjAsdWvY' },
     { name: 'Back Squat', group: 'thighs', diff: 'hard', equip: 'free', kit: 'Barbell + rack', tier: 'good',
       cue: 'High skill and spinal load — optional later progression. Prefer Leg Press / Box Squat / Goblet while running mileage.',
       swap: 'Leg Press', video: 'https://www.youtube.com/shorts/W6o1A0bEnmU' },
@@ -1049,12 +1057,17 @@
     // Mon
     'Leg Press':                     [['Goblet Squat', 'dumbbell'], ['Box Squat', 'bodyweight', '3 × 8–12']],
     'Box Squat':                     [['Leg Press', 'machine'], ['Goblet Squat', 'dumbbell']],
-    'Seated Hamstring Curl':         [['Single-Leg RDL (supported)', 'dumbbell'], ['Lying Leg Curl', 'machine']],
+    'Seated Hamstring Curl':         [['Lying Leg Curl', 'machine'], ['Band Hamstring Curl', 'band', '3 × 12–15 each leg'], ['Towel Hamstring Slide', 'bodyweight', '3 × 6–10']],
+    'Leg Extension':                 [['Band Knee Extension', 'band', '2 × 12–15 each leg'], ['Straight-Leg Raise', 'bodyweight', '2 × 12–15 each leg']],
+    'Hip Abduction Machine':         [['Band Lateral Walk', 'band', '2 × 12–15 steps each way'], ['Side-Lying Hip Abduction', 'bodyweight', '2 × 15–20 each leg']],
+    'Hip Thrust':                    [['Hip Thrust Machine', 'machine'], ['Glute Bridge', 'bodyweight', '3 × 12–15']],
     'Romanian Deadlift (DB)':        [['Cable Pull-Through', 'machine'], ['Single-Leg RDL (supported)', 'dumbbell']],
-    'Low Step-up':                   [['Reverse Lunge (DB)', 'dumbbell'], ['Hip Thrust Machine', 'machine']],
-    'Standing Calf Raise':           [['Leg Press Calf Raise', 'machine'], ['Single-Leg Calf Raise', 'bodyweight']],
-    'Dead Bug':                      [['Cable Crunch', 'machine'], ['Reverse Crunch', 'bodyweight']],
-    'Hip Adduction Machine':         [['Sumo Squat (DB)', 'dumbbell'], ['Copenhagen Plank (short lever)', 'bodyweight', '10–15 s each side']],
+    'Low Step-up':                   [['Reverse Lunge (DB)', 'dumbbell'], ['Stair Step-up', 'bodyweight', '3 × 10–12 each leg']],
+    'Standing Calf Raise':           [['Leg Press Calf Raise', 'machine'], ['Single-Leg Calf Raise', 'bodyweight', '3 × 8–15 each leg']],
+    'Dead Bug':                      [['Plank', 'bodyweight', '2 × 20–30 s']],
+    'Cable Crunch':                  [['Floor Crunch', 'bodyweight', '3 × 12–20']],
+    'Reverse Crunch':                [['Dead Bug', 'bodyweight', '2 × 8–10 each side']],
+    'Hip Adduction Machine':         [['Copenhagen Plank (short lever)', 'bodyweight', '2 × 10–15 s each side'], ['Side-Lying Inner-Thigh Lift', 'bodyweight', '2 × 15–20 each leg']],
     // Tue
     'Push-up':                       [['Machine Chest Press', 'machine'], ['DB Floor Press', 'dumbbell']],
     'Chin Tuck':                     [['Supine Chin Tuck (lying)', 'bodyweight'], ['Neck Isometric Hold (hand resist)', 'bodyweight']],
@@ -1070,10 +1083,10 @@
     'Triceps Pushdown':              [['Overhead DB Triceps Extension', 'dumbbell'], ['Triceps Dip Machine', 'machine']],
     'Pallof Press':                  [['Suitcase Carry (DB)', 'dumbbell'], ['Cable Woodchop', 'machine']],
     // Thu
-    'Hip Flexor March & Lunge Stretch': [["Captain's Chair Knee Raise", 'machine'], ['Light-DB Standing Knee Drive', 'dumbbell']],
-    'Seated Calf Raise':             [['Leg Press Calf Raise', 'machine'], ['DB Standing Calf Raise', 'dumbbell']],
-    'Tibialis Raise':                [['Seated DB Tibialis Raise', 'dumbbell'], ['Tibialis Raise Machine', 'machine']],
-    'Single-Leg Balance':            [['Single-Leg Balance + DB Reach', 'dumbbell'], ['Balance Pad Single-Leg Stand', 'bodyweight']],
+    'Hip Flexor March & Lunge Stretch': [['Seated Knee Lift', 'bodyweight', '2 × 10 each leg'], ["Captain's Chair Knee Raise", 'machine']],
+    'Seated Calf Raise':             [['Standing Calf Raise', 'machine'], ['Bent-Knee Calf Raise (DB)', 'dumbbell'], ['Wall-Sit Calf Raise', 'bodyweight', '3 × 15–20']],
+    'Tibialis Raise':                [['Seated DB Tibialis Raise', 'dumbbell'], ['Heel Walk', 'bodyweight', '2 × 30 steps']],
+    'Single-Leg Balance':            [['Heel-to-Toe Stand', 'bodyweight', '2 × 30 s each leg']],
     'Side Plank':                    [['DB Side Bend', 'dumbbell'], ['Cable Side Bend', 'machine']],
     'Band Lateral Walk':             [['Hip Abduction Machine', 'machine'], ['Goblet Side Lunge', 'dumbbell']],
     // Fri
@@ -1134,6 +1147,7 @@
   const ALT_TAG = { machine: '⚙️ Machine', dumbbell: '🏋️ Dumbbell', bodyweight: '🧍 Bodyweight', band: '➰ Band' };
   const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
 
+  const PLAN_CARDS = (window.WEEKLY_PLAN || {}).cards || {};   // card name → [[days], sets] in the weekly plan
   const state = { equip: 'all', diff: 'all', tier: 'all', group: 'all', day: 'all', q: '' };
 
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -1171,8 +1185,10 @@
 
   function card(ex) {
     const dayTags = (ex.days || []).map(x => x.alt
-      ? `<span class="tag t-good">Old plan: ${x.d.toUpperCase()} · OR ${esc(x.or)} · ${esc(x.sets)}</span>`
-      : `<span class="tag t-day">Old plan: ${x.d.toUpperCase()} · ${esc(x.sets)}</span>`).join('');
+      ? `<span class="tag t-old">Old plan: ${x.d.toUpperCase()} · OR ${esc(x.or)} · ${esc(x.sets)}</span>`
+      : `<span class="tag t-old">Old plan: ${x.d.toUpperCase()} · ${esc(x.sets)}</span>`).join('');
+    const planTags = (PLAN_CARDS[ex.name] || []).map(([ds, dose]) =>
+      `<a class="tag t-plan" href="../index.html#plan-${ds[0].toLowerCase()}" title="Open ${esc(ds[0])} in the weekly plan">Weekly plan: ${ds.map(d => d.slice(0, 3)).join(', ')} · ${esc(dose)}</a>`).join('');
     const altLine = a => {
       const inLib = LIBRARY.some(x => x.name === a.name);
       const name = inLib
@@ -1240,6 +1256,7 @@
         ${ex.region ? `<span class="tag t-either">${esc(ex.region)}</span>` : ''}
         ${isMind ? `<span class="tag t-either">${esc(ex.dose)}</span><span class="tag t-day">${esc(ex.when)}</span>` : `<span class="tag t-${ex.diff}">${DIFF_LABEL[ex.diff]}</span>
         <span class="tag t-${ex.equip}">${EQUIP_LABEL[ex.equip]}</span>`}
+        ${planTags}
         ${dayTags}
         ${rankTags}
       </div>

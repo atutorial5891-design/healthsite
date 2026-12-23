@@ -1,6 +1,6 @@
 # Chest and triceps training guide
 
-Dec 21, 2026
+Dec 23, 2026
 
 Train your chest and triceps twice a week with two alternating sessions, A and B. Together they cover the upper, middle and lower chest, the serratus that steadies the shoulder blades, and all three heads of the triceps; the front shoulders get their work from the presses. Each session takes about 45 minutes.
 
@@ -37,6 +37,10 @@ Every press in both sessions already works the triceps. One triceps exercise per
 This guide is part of your [Weekly training schedule](https://claude.ai/artifact/2gYsH4pyLVLKwcznqApPT9), the master plan for what to do on each day.
 
 Do Session A on Tuesday and Session B on Friday, the day after each back session. This keeps pushing and pulling on separate days, gives the chest two or more full rest days between sessions, and leaves Wednesday and Saturday for legs and Sunday for rest. Both sessions train the chest, front delts and triceps; A is built on the flat bench press and dips, B on the incline press and push-ups. Between them they cover every muscle in the tables above, and each has one dedicated triceps exercise near the end. Your back sessions still have more pulling sets than these have pushing sets, which keeps the shoulders balanced.
+
+After Session A on Tuesday, do the lateral raise from your [Shoulder training guide](https://claude.ai/artifact/KrKFtDvok9ALXkuQToeNCw) (about 6 minutes), then your neck work. The presses barely train the sides of the shoulders, so they need this extra work.
+
+After Session B on Friday, do the strength and stretch routines from your [Forearm and finger training guide](https://claude.ai/artifact/9R33mKFBM6Dos4zuCGCJ1m) (about 21 minutes).
 
 ### Session A
 

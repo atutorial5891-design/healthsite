@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Leg training guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#059669; --accent-soft:#ecfdf5; --head:#f1f5f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Inter',system-ui,sans-serif; font-size:15px; line-height:1.6; }
+  .top { background:#0f172a; color:#fff; padding:28px 16px 24px; }
+  .top .wrap { max-width:1080px; margin:0 auto; }
+  .top a { color:#a7f3d0; text-decoration:none; font-size:.8rem; font-weight:600; }
+  .top a:hover { color:#fff; }
+  .top-nav { display:flex; flex-wrap:wrap; gap:.5rem .75rem; align-items:center; margin:0 0 .35rem; }
+  .top-nav .sep { color:#475569; }
+  .top-dd { position:relative; }
+  .top-dd > summary {
+    list-style:none; cursor:pointer; color:#a7f3d0; font-size:.8rem; font-weight:600;
+  }
+  .top-dd > summary::-webkit-details-marker { display:none; }
+  .top-dd > summary::after { content:" ▾"; opacity:.7; font-size:.7rem; }
+  .top-dd > summary:hover { color:#fff; }
+  .top-dd.is-active > summary { color:#fff; }
+  .top-dd-menu {
+    position:absolute; top:calc(100% + 6px); left:0; z-index:40;
+    min-width:11rem; padding:.35rem; background:#1e293b; border:1px solid #475569;
+    border-radius:10px; box-shadow:0 10px 24px rgba(0,0,0,.35);
+  }
+  .top-dd-menu a { display:block; padding:.4rem .65rem; border-radius:6px; }
+  .top-dd-menu a:hover { background:#334155; color:#fff; }
+  .top-dd-menu a[aria-current="page"] { background:#059669; color:#fff; }
+  .top h1 { border-top:none; padding-top:0; margin:.5rem 0 .25rem; font-size:1.9rem; font-weight:900; letter-spacing:-.02em; }
+  .top .sub { color:#cbd5e1; margin:0; }
+  .top .date { color:#94a3b8; font-size:.8rem; margin-top:.5rem; }
+  .layout { max-width:1080px; margin:0 auto; padding:20px 16px 60px; display:grid; grid-template-columns:240px minmax(0,1fr); gap:28px; }
+  nav#TOC { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto; font-size:.8rem; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  nav#TOC ul { list-style:none; margin:0; padding-left:0; }
+  nav#TOC ul ul { padding-left:12px; display:none; }
+  nav#TOC a { color:var(--muted); text-decoration:none; display:block; padding:3px 0; }
+  nav#TOC a:hover { color:var(--accent); }
+  main { min-width:0; }
+  h1 { font-size:1.45rem; font-weight:800; margin:2.2rem 0 .8rem; padding-top:.6rem; border-top:2px solid var(--line); letter-spacing:-.01em; }
+  main > h1:first-of-type { border-top:none; margin-top:0; }
+  h2 { font-size:1.12rem; font-weight:700; margin:1.6rem 0 .6rem; }
+  a { color:#047857; }
+  blockquote { margin:1rem 0; padding:.9rem 1.1rem; background:var(--accent-soft); border-left:4px solid var(--accent); border-radius:10px; }
+  blockquote p { margin:.3rem 0; }
+  .tbl { overflow-x:auto; margin:1rem 0 1.4rem; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  table { border-collapse:collapse; width:100%; font-size:.8rem; }
+  th, td { padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+  th { background:var(--head); font-weight:700; white-space:nowrap; position:sticky; top:0; }
+  tr:last-child td { border-bottom:none; }
+  td strong { color:#065f46; }
+  code { background:var(--head); padding:1px 5px; border-radius:4px; }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav#TOC { position:static; max-height:none; } }
+  @media print { nav#TOC, .top a { display:none; } .layout { display:block; } }
+</style>
+<style>nav#TOC ul ul { display:block; } td { min-width:3.2rem; } td:first-child:has(+ td + td + td + td) { min-width:0; width:2rem; } td:nth-child(2) { min-width:11rem; } td:first-child:not(:has(+ td + td + td + td)) { min-width:8rem; }</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="top-nav">
+    <a href="../../index.html">← Health site home</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a href="../../index.html#weekly-plan">Weekly plan</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Library</summary>
+      <div class="top-dd-menu">
+        <a href="../../library/">Exercise Library</a>
+        <a href="../muscle-targets/">Muscle Targets</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd">
+      <summary>Encyclopedia</summary>
+      <div class="top-dd-menu">
+        <a href="../legworkout/">Leg Encyclopedia</a>
+        <a href="../chestworkout/">Chest Encyclopedia</a>
+      </div>
+    </details>
+    <span class="sep" aria-hidden="true">|</span>
+    <details class="top-dd is-active">
+      <summary>Training guides</summary>
+      <div class="top-dd-menu">
+        <a href="../weeklyschedule/training-guide.html">Weekly schedule (master)</a>
+        <a href="../backworkout/training-guide.html">Back</a>
+        <a href="../chestworkout/training-guide.html">Chest and triceps</a>
+        <a href="../forearmworkout/training-guide.html">Forearm and finger</a>
+        <a href="../legworkout/training-guide.html" aria-current="page">Legs</a>
+        <a href="../neckworkout/training-guide.html">Neck</a>
+        <a href="../shoulderworkout/training-guide.html">Shoulder</a>
+        <a href="../dietplan/diet-guide.html">Diet guide</a>
+      </div>
+    </details>
+  </div>
+  <h1>Leg training guide</h1>
+  <p class="sub">See it by day on the dashboard: <a href="../../index.html#plan-wednesday">Legs A (Wednesday)</a> · <a href="../../index.html#plan-saturday">Legs B (Saturday)</a> · <a href="../../index.html#plan-sunday">feet and ankles (Sunday)</a></p>
+  <p class="date">Dec 23, 2026 · Version 1.0 · Markdown version: <a href="training-guide.md">training-guide.md</a> · <a href="https://claude.ai/artifact/EkwY3HdQEZJSUyvHjw5HBf">Editable original in Claude Docs</a></p>
+</div></header>
+<div class="layout">
+<nav id="TOC"><ul>
+<li><a href="#muscles-to-train" id="toc-muscles-to-train">Muscles to train</a>
+<ul>
+<li><a href="#main-muscles" id="toc-main-muscles">Main muscles</a></li>
+<li><a href="#hips-and-inner-thighs" id="toc-hips-and-inner-thighs">Hips and inner thighs</a></li>
+<li><a href="#around-the-knee" id="toc-around-the-knee">Around the knee</a></li>
+<li><a href="#shins-and-ankles" id="toc-shins-and-ankles">Shins and ankles</a></li>
+<li><a href="#feet-and-toes" id="toc-feet-and-toes">Feet and toes</a></li>
+</ul></li>
+<li><a href="#weekly-plan" id="toc-weekly-plan">Weekly plan</a>
+<ul>
+<li><a href="#legs-a-wednesday" id="toc-legs-a-wednesday">Legs A (Wednesday)</a></li>
+<li><a href="#legs-b-saturday" id="toc-legs-b-saturday">Legs B (Saturday)</a></li>
+<li><a href="#alternatives-for-legs-a-and-legs-b" id="toc-alternatives-for-legs-a-and-legs-b">Alternatives for Legs A and Legs B</a></li>
+<li><a href="#hip-foot-ankle-and-toe-routine" id="toc-hip-foot-ankle-and-toe-routine">Hip, foot, ankle and toe routine</a></li>
+</ul></li>
+<li><a href="#stretch-routines" id="toc-stretch-routines">Stretch routines</a>
+<ul>
+<li><a href="#main-stretches-10-min-wednesday-and-saturday" id="toc-main-stretches-10-min-wednesday-and-saturday">Main stretches (10 min, Wednesday and Saturday)</a></li>
+<li><a href="#home-stretches-8-min-sunday" id="toc-home-stretches-8-min-sunday">Home stretches (8 min, Sunday)</a></li>
+<li><a href="#which-stretch-covers-which-area" id="toc-which-stretch-covers-which-area">Which stretch covers which area</a></li>
+</ul></li>
+<li><a href="#how-to-run-each-session" id="toc-how-to-run-each-session">How to run each session</a>
+<ul>
+<li><a href="#form-points-that-protect-your-joints" id="toc-form-points-that-protect-your-joints">Form points that protect your joints</a></li>
+</ul></li>
+<li><a href="#progression" id="toc-progression">Progression</a></li>
+<li><a href="#when-to-stop" id="toc-when-to-stop">When to stop</a></li>
+<li><a href="#what-to-expect" id="toc-what-to-expect">What to expect</a></li>
+<li><a href="#sources" id="toc-sources">Sources</a></li>
+</ul></nav>
+<main>
+<p>Train your legs twice a week with two sessions, Legs A and Legs B, and add short routines for the hips, ankles, feet and toes. Together they cover the glutes, quads, hamstrings, inner thighs, calves and shins, the muscles around the knee, and the ankles, feet and toes. Legs A takes about 50 minutes and Legs B about 45. Every exercise and every stretch has an alternative. Besides the leg machines, dumbbells and a bench, you need a low step, your big loop band and light band, a tennis ball and a towel.</p>
+<h1 id="muscles-to-train">Muscles to train</h1>
+<p>The big hip, thigh and calf muscles do most of the work. The smaller muscles of the hip, shin, ankle and foot need their own exercises, because the big lifts barely reach them. In the tables, (A) and (B) are the two leg sessions, and (F) is the hip, foot, ankle and toe routine.</p>
+<h2 id="main-muscles">Main muscles</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 22%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>Muscle</th>
+<th>Where</th>
+<th>Why it matters</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glutes (gluteus maximus)</td>
+<td>Buttocks</td>
+<td>Strongest hip muscle; drives standing up, climbing stairs and walking uphill</td>
+<td>Hip thrust (B), leg press (A), low step-up (B), Romanian deadlift (Monday’s back session)</td>
+</tr>
+<tr>
+<td>Quads (vastus lateralis, vastus medialis, vastus intermedius, rectus femoris)</td>
+<td>Front of the thigh; four heads that join at the kneecap</td>
+<td>Straighten the knee; protect it on stairs and when you sit down or stand up</td>
+<td>Leg press (A), leg extension (A), low step-up (B)</td>
+</tr>
+<tr>
+<td>Hamstrings (biceps femoris, semitendinosus, semimembranosus)</td>
+<td>Back of the thigh, from the sit bone to just below the knee</td>
+<td>Bend the knee and pull the thigh back; balance the quads</td>
+<td>Seated hamstring curl (A), hip thrust (B), Romanian deadlift (Monday’s back session)</td>
+</tr>
+<tr>
+<td>Upper calf (gastrocnemius, with the tiny plantaris)</td>
+<td>Back of the lower leg, the part you can see; crosses the knee</td>
+<td>Pushes you off the ground; does little when the knee is bent, so train it standing</td>
+<td>Standing calf raise (A)</td>
+</tr>
+<tr>
+<td>Lower calf (soleus)</td>
+<td>Under the upper calf, down to the Achilles tendon</td>
+<td>Keeps you going on long walks and stairs; does most of the work when the knee is bent</td>
+<td>Seated calf raise (B), standing calf raise (A)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hips-and-inner-thighs">Hips and inner thighs</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 22%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>Muscle</th>
+<th>Where</th>
+<th>Why it matters</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Side glutes (gluteus medius, gluteus minimus, tensor fasciae latae)</td>
+<td>Outer side of the hip</td>
+<td>Keep the hips level and stop the knee falling inwards when you stand on one leg</td>
+<td>Hip abduction (A), low step-up (B), single-leg balance (F)</td>
+</tr>
+<tr>
+<td>Deep hip rotators (piriformis, obturators, gemelli, quadratus femoris)</td>
+<td>Deep under the glutes</td>
+<td>Turn the thigh outwards and steady the hip joint</td>
+<td>90/90 hip rotations in every warm-up, low step-up (B), figure-four stretch</td>
+</tr>
+<tr>
+<td>Hip flexors (iliopsoas, helped by the rectus femoris and sartorius)</td>
+<td>Front of the hip, from the lower spine to the top of the thigh bone</td>
+<td>Lift the knee when you walk and climb; get stiff after long sitting</td>
+<td>Hip flexor march (F), half-kneeling hip flexor stretch</td>
+</tr>
+<tr>
+<td>Inner thighs (adductor magnus, longus and brevis, gracilis, pectineus)</td>
+<td>Inside of the thigh, from the pelvis to the knee</td>
+<td>Pull the legs together; steady the hip and the inner side of the knee</td>
+<td>Hip adduction (B), leg press (A)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="around-the-knee">Around the knee</h2>
+<p>The knee is moved and protected by muscles that cross it from above and below. Strong quads, hamstrings, side glutes and calves are its best support.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 22%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>Muscle</th>
+<th>Where</th>
+<th>Why it matters</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inner quad (vastus medialis, or VMO)</td>
+<td>Teardrop-shaped muscle just above the inner side of the kneecap</td>
+<td>Helps the kneecap glide straight; it works whenever the knee straightens and can’t be trained on its own</td>
+<td>Terminal knee extension and wall sit in every warm-up, leg extension (A), leg press (A)</td>
+</tr>
+<tr>
+<td>Popliteus</td>
+<td>Small muscle deep behind the knee</td>
+<td>Unlocks the straight knee so that it can bend</td>
+<td>Seated hamstring curl (A), low step-up (B)</td>
+</tr>
+<tr>
+<td>Inner-knee tendons (sartorius, gracilis, semitendinosus)</td>
+<td>Cross the inner side of the knee and attach just below it</td>
+<td>Support the inner side of the knee and help it bend</td>
+<td>Seated hamstring curl (A), hip adduction (B)</td>
+</tr>
+<tr>
+<td>Outer-knee band (iliotibial band)</td>
+<td>Outer thigh, from the hip to just below the knee</td>
+<td>Supports the outer side of the knee; it is a band of tissue, so you train the hip muscles that pull on it</td>
+<td>Hip abduction (A), hip thrust (B), outer-hip stretch</td>
+</tr>
+</tbody>
+</table>
+<h2 id="shins-and-ankles">Shins and ankles</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 22%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>Muscle</th>
+<th>Where</th>
+<th>Why it matters</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front shin (tibialis anterior)</td>
+<td>Front of the lower leg, just outside the shin bone</td>
+<td>Lifts the foot so you don’t trip; lowers it softly after the heel lands</td>
+<td>Tibialis raise (A)</td>
+</tr>
+<tr>
+<td>Inner ankle (tibialis posterior)</td>
+<td>Deep behind the shin bone, passing behind the inner ankle</td>
+<td>Holds up the arch and turns the foot inwards</td>
+<td>Banded ankle inversion (F), calf raises (A, B)</td>
+</tr>
+<tr>
+<td>Outer ankle (fibularis longus, brevis and tertius, also called the peroneals)</td>
+<td>Outer side of the lower leg, passing the outer ankle</td>
+<td>Turn the foot outwards; protect against rolling the ankle</td>
+<td>Banded ankle eversion (F), single-leg balance (F)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="feet-and-toes">Feet and toes</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 22%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>Muscle</th>
+<th>Where</th>
+<th>Why it matters</th>
+<th>Exercises</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arch muscles (abductor hallucis, flexor digitorum brevis, quadratus plantae)</td>
+<td>Sole of the foot, from the heel towards the toes</td>
+<td>Hold up the arch and take load with every step</td>
+<td>Short-foot exercise (F), single-leg balance (F)</td>
+</tr>
+<tr>
+<td>Big toe muscles (flexor and extensor hallucis longus and brevis, adductor hallucis)</td>
+<td>From the lower leg and the foot to the big toe</td>
+<td>Press the big toe down for the final push of each step, then lift it clear</td>
+<td>Toe yoga (F), calf raises pushing through the big toe (A, B)</td>
+</tr>
+<tr>
+<td>Toe curlers (flexor digitorum longus and brevis, lumbricals, flexor digiti minimi brevis)</td>
+<td>From the calf and the sole to the four smaller toes</td>
+<td>Grip the floor and help your balance</td>
+<td>Towel toe curl (F)</td>
+</tr>
+<tr>
+<td>Toe lifters (extensor digitorum longus and brevis)</td>
+<td>Front of the shin and top of the foot</td>
+<td>Lift the toes clear when you walk; balance the toe curlers</td>
+<td>Toe yoga (F), tibialis raise (A)</td>
+</tr>
+<tr>
+<td>Toe spreaders and closers (interossei, abductor digiti minimi, helped by the abductor and adductor hallucis)</td>
+<td>Between the long bones of the foot and along its outer edge</td>
+<td>Widen the base of the foot and steady its front part</td>
+<td>Toe spread (F)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="weekly-plan">Weekly plan</h1>
+<p>This guide is part of your <a href="../weeklyschedule/training-guide.html">Weekly training schedule</a>, the master plan for what to do on each day.</p>
+<p>Do Legs A on Wednesday and Legs B on Saturday, with at least two full days between them. Legs A works mainly the front of the thighs and the knees; Legs B works mainly the glutes and hips. The Romanian deadlift is already in Monday’s session of the <a href="../backworkout/training-guide.html">Back training guide</a>, so neither leg day repeats it.</p>
+<p>Counting Monday, the glutes, quads, hamstrings and lower calf are all trained at least twice a week. The upper calf gets one direct session, on Wednesday, plus the work it does on your stairs and incline walks.</p>
+<table>
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 66%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Day</th>
+<th>What to do, in this order (minutes)</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wednesday, at the gym</td>
+<td>Legs A (50), hip flexor march (3), foot and ankle exercises (8), main stretches (10)</td>
+<td>71 min</td>
+</tr>
+<tr>
+<td>Saturday, at the gym</td>
+<td>Legs B (45), shoulder strength from the <a href="../shoulderworkout/training-guide.html">Shoulder training guide</a> (16), main stretches (10)</td>
+<td>71 min</td>
+</tr>
+<tr>
+<td>Sunday, at home</td>
+<td>Foot, ankle and toe exercises (9), home stretches (8)</td>
+<td>17 min</td>
+</tr>
+</tbody>
+</table>
+<p>Sunday’s towel toe curl, toe spread and home stretches are extras. Leave them out first if you’re short of time; that saves about 11 minutes.</p>
+<p>Keep the walks on Wednesday and Saturday flat and easy, as in the schedule. If your legs are still very sore on Thursday, do fewer stair climbs that day. If they are still very sore on the next leg day, do two sets of each exercise at a lighter weight. If you run, keep it off your leg days and the day before them.</p>
+<p>If you miss a leg day, carry on with the next day as planned: after a missed Wednesday, just do Legs B on Saturday. Don’t squeeze two main sessions into one day. In a week planned with only one leg day, do Legs A with the hip thrust instead of the leg extension. After two weeks or more off, come back with two sets of each exercise at a lighter weight for the first week.</p>
+<p>The exercises in Legs A and Legs B are all in your site’s exercise library, with a demo video for each.</p>
+<h2 id="legs-a-wednesday">Legs A (Wednesday)</h2>
+<table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 50%" />
+<col style="width: 20%" />
+<col style="width: 15%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Exercise</th>
+<th>Muscles</th>
+<th>Sets × reps</th>
+<th>Rest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Leg press (machine; feet shoulder-width apart in the middle of the platform)</td>
+<td>Quads, glutes</td>
+<td>3 × 10–12</td>
+<td>2 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Seated hamstring curl (machine)</td>
+<td>Hamstrings</td>
+<td>3 × 10–12</td>
+<td>90 s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Leg extension (machine; light to moderate weight)</td>
+<td>Quads, knee support</td>
+<td>2 × 12–15</td>
+<td>90 s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Hip abduction (machine; push the knees apart)</td>
+<td>Side glutes</td>
+<td>2 × 15–20</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Standing calf raise (machine, or on a step with one dumbbell in one hand and the other hand on a support)</td>
+<td>Upper calf</td>
+<td>3 × 12–15</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Tibialis raise (back against a wall, heels a foot-length in front; lift the toes towards the shins)</td>
+<td>Shins</td>
+<td>2 × 15–20</td>
+<td>45 s</td>
+</tr>
+</tbody>
+</table>
+<h2 id="legs-b-saturday">Legs B (Saturday)</h2>
+<table>
+<colgroup>
+<col style="width: 5%" />
+<col style="width: 50%" />
+<col style="width: 20%" />
+<col style="width: 15%" />
+<col style="width: 10%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Exercise</th>
+<th>Muscles</th>
+<th>Sets × reps</th>
+<th>Rest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hip thrust (upper back on a flat bench, barbell or one dumbbell across the hips over a folded towel)</td>
+<td>Glutes, hamstrings</td>
+<td>3 × 8–12</td>
+<td>2 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Low step-up (step or box below knee height; bodyweight first, then one dumbbell in each hand; all reps on the right leg, then the left)</td>
+<td>Quads, glutes, knee support</td>
+<td>3 × 8–10 per leg</td>
+<td>90 s</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hip adduction (machine; squeeze the knees together)</td>
+<td>Inner thighs</td>
+<td>2 × 12–15</td>
+<td>60 s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Seated calf raise (machine, or sitting on a bench with one dumbbell on each knee)</td>
+<td>Lower calf (soleus)</td>
+<td>3 × 12–15</td>
+<td>60 s</td>
+</tr>
+</tbody>
+</table>
+<h2 id="alternatives-for-legs-a-and-legs-b">Alternatives for Legs A and Legs B</h2>
+<p>An alternative is a swap, not an extra: use it when the machine is missing or busy, when you train at home, or when an exercise feels uncomfortable in a joint. If the pain is sharp, or the alternative hurts too, don’t train through it; check the list under When to stop. Use the same sets and reps as the original unless the table gives others.</p>
+<table>
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 45%" />
+<col style="width: 39%" />
+</colgroup>
+<thead>
+<tr>
+<th>Instead of</th>
+<th>At the gym</th>
+<th>At home, without machines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leg press (A)</td>
+<td>Goblet squat (hold one dumbbell upright at the chest, feet shoulder-width apart; sit down only as low as your back stays straight)</td>
+<td>Box squat (stand in front of a chair, sit back until you just touch it, then stand up; lower for 3 s; 3 × 8–12)</td>
+</tr>
+<tr>
+<td>Seated hamstring curl (A)</td>
+<td>Lying hamstring curl (machine), or band hamstring curl (sit on a bench facing a post, big loop band fixed low on it and looped behind the right ankle; pull the heel back under the bench; then swap; 3 × 12–15 per leg). Use the Romanian deadlift (one light dumbbell in each hand, flat back, push the hips back, then stand up) only if you can do neither, because it doesn’t train bending the knee</td>
+<td>Towel hamstring slide (lie face up on a smooth floor, heels on a towel; lift the hips, slide the heels away, then pull them back; 3 × 6–10; if that is too hard, lower the hips before you pull the heels back)</td>
+</tr>
+<tr>
+<td>Leg extension (A)</td>
+<td>Band knee extension (sit on a bench, big loop band fixed low behind you and looped round the front of the right ankle; straighten the knee and hold for 1 s; then swap; 2 × 12–15 per leg), or goblet squat (as above) if it isn’t already replacing your leg press</td>
+<td>Straight-leg raise (lie face up, left knee bent; tighten the right thigh and lift the straight right leg to the height of the left knee; then swap; 2 × 12–15 per leg)</td>
+</tr>
+<tr>
+<td>Hip abduction (A)</td>
+<td>Banded lateral walk (light band looped just above the knees, knees slightly bent; 12–15 steps to the right, then to the left; 2 sets)</td>
+<td>Side-lying hip abduction (lie on the left side and lift the right leg, heel slightly behind the body; then swap; 2 × 15–20 per leg)</td>
+</tr>
+<tr>
+<td>Standing calf raise (A)</td>
+<td>Leg press calf raise (balls of the feet on the lower edge of the platform, knees straight but not locked, safety stops in place; push with the front of the feet)</td>
+<td>Single-leg calf raise (ball of the right foot on a stair edge, hand on the rail; then swap; 3 × 8–15 per leg)</td>
+</tr>
+<tr>
+<td>Tibialis raise (A)</td>
+<td>Seated dumbbell tibialis raise (sit on a flat bench with the legs straight along it and the heels just past the end; hold one light dumbbell between the feet and pull the toes towards the shins)</td>
+<td>Heel walk (lift the toes and walk on your heels beside a wall; 2 × 30 steps)</td>
+</tr>
+<tr>
+<td>Hip thrust (B)</td>
+<td>Hip thrust machine, or cable pull-through (rope on a low pulley between the legs, facing away; push the hips back, then drive them forward until you stand tall)</td>
+<td>Glute bridge (lie face up, knees bent, feet flat; lift the hips and hold for 2 s; 3 × 12–15; once easy, use one leg at a time)</td>
+</tr>
+<tr>
+<td>Low step-up (B)</td>
+<td>Reverse lunge (one dumbbell in each hand, or none at first; step the right foot back, lower under control, then push up through the left foot; then swap)</td>
+<td>Stair step-up (whole foot on the bottom stair, hand near the rail; 3 × 10–12 per leg)</td>
+</tr>
+<tr>
+<td>Hip adduction (B)</td>
+<td>Copenhagen plank, short version (lie on the right side propped on the right forearm, left knee on a flat bench; lift the hips and hold; then swap; 2 × 10–15 s per side)</td>
+<td>Side-lying inner-thigh lift (lie on the right side with the left foot on the floor in front; lift the straight right leg; then swap; 2 × 15–20 per leg)</td>
+</tr>
+<tr>
+<td>Seated calf raise (B)</td>
+<td>Standing calf raise (as in Legs A; it works the lower calf about as well and the upper calf much more), or bent-knee calf raise (stand with one dumbbell in one hand and the other hand on a support; keep the knees slightly bent all the time and lift the heels)</td>
+<td>Wall-sit calf raise (hold a shallow wall sit and lift both heels; 3 × 15–20)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hip-foot-ankle-and-toe-routine">Hip, foot, ankle and toe routine</h2>
+<p>Do exercises 1–4 after Legs A on Wednesday, which takes about 11 minutes. Do exercises 2, 3, 5, 6 and 7 at home on Sunday, which takes about 9. Work barefoot, or in socks if your gym asks for it. Rest only about 10 s between sets, because one leg or foot often rests while the other works. An alternative keeps the same sets and reps unless the table gives others.</p>
+<table>
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 33%" />
+<col style="width: 13%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Exercise</th>
+<th>Muscles</th>
+<th>Sets × reps</th>
+<th>Days</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hip flexor march (stand tall, lift one knee to hip height and hold for 2 s; for more effort, loop the light band round both feet)</td>
+<td>Hip flexors</td>
+<td>2 × 10 per leg</td>
+<td>Wednesday</td>
+<td>Seated knee lift (sit tall on a bench, lift the right knee a few centimetres and hold for 2 s; then swap)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Short-foot exercise (both feet flat; draw the ball of the foot towards the heel without curling the toes)</td>
+<td>Arch muscles</td>
+<td>2 × 10, 5 s hold</td>
+<td>Wednesday, Sunday</td>
+<td>Big-toe press (foot flat; press the big toe into the floor without curling it; same reps and hold)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Single-leg balance (stand on the right leg beside a wall, knee slightly bent, toes relaxed; then swap)</td>
+<td>Ankle and foot stabilisers, side glutes</td>
+<td>2 × 30 s per leg</td>
+<td>Wednesday, Sunday</td>
+<td>Heel-to-toe stand (right heel just in front of the left toes; then swap; same time)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Banded ankle eversion and inversion (light band fixed low on a post and looped round the front of the right foot; for eversion, sit with the post on your left and turn the foot outwards; for inversion, sit with the post on your right and turn it inwards; then swap feet)</td>
+<td>Outer and inner ankle</td>
+<td>1 × 15 each way per foot</td>
+<td>Wednesday</td>
+<td>Ankle press hold (sit with both feet flat; press the outer edge of the right foot against a post or table leg, then swap; then press the inner edges of both feet together; 1 × 8 each, 5 s hold)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Toe yoga (foot flat; lift only the big toe while the other four press down, then press the big toe down and lift only the other four)</td>
+<td>Big toe muscles, toe lifters</td>
+<td>1 × 10 per foot</td>
+<td>Sunday</td>
+<td>Finger-assisted toe yoga (use your fingers to hold down the toes that should stay on the floor)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Towel toe curl (sit with both feet on a flat towel, heels down; scrunch the towel towards you with all the toes)</td>
+<td>Toe curlers, arch muscles</td>
+<td>1 × 15, both feet together</td>
+<td>Sunday</td>
+<td>Sock pick-up (pick up a sock with the toes, hold for 2 s, then let go; 1 × 10 per foot)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Toe spread (feet flat; spread all the toes wide and hold, then squeeze them together)</td>
+<td>Toe spreaders and closers</td>
+<td>1 × 10, 3 s hold</td>
+<td>Sunday</td>
+<td>Assisted toe spread (slide your fingers between the toes to open them, then take the hand away and try to keep the gaps)</td>
+</tr>
+</tbody>
+</table>
+<h1 id="stretch-routines">Stretch routines</h1>
+<p>Two short routines stretch every area in this guide, from the hips to the toes. Stretch only while you are warm: straight after training, or at home after a walk or 5 minutes of easy movement. Don’t stretch just before heavy lifts, because long holds can weaken the muscle for a short time. Stop at a gentle pull, not pain, and breathe normally. An alternative keeps the same sets and hold unless the table gives others.</p>
+<p>This amount helps you stay flexible. To make a tight area clearly more flexible, do its stretch every day, 2–3 times for at least 30 s each. Stretching doesn’t prevent muscle soreness, so don’t add more of it for that.</p>
+<h2 id="main-stretches-10-min-wednesday-and-saturday">Main stretches (10 min, Wednesday and Saturday)</h2>
+<table>
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 37%" />
+<col style="width: 15%" />
+<col style="width: 11%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Stretch</th>
+<th>Muscles</th>
+<th>Sets × hold</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Half-kneeling hip flexor stretch (kneel on the right knee, left foot in front; tuck the hips under and shift forward; then swap)</td>
+<td>Hip flexors</td>
+<td>1 × 30 s per side</td>
+<td>Standing lunge stretch (use this if kneeling hurts; right foot well back with the heel up, hand on a wall; tuck the hips under and bend the front knee; then swap)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Standing quad stretch (hold a support; pull the right heel to the buttock with the right hand; then swap)</td>
+<td>Quads, front of the knee</td>
+<td>1 × 30 s per side</td>
+<td>Side-lying quad stretch (lie on the left side and pull the right heel to the buttock; then swap)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hamstring stretch (lie face up, towel round the right foot, raise the leg with the knee almost straight; then swap)</td>
+<td>Hamstrings, back of the knee</td>
+<td>1 × 30 s per side</td>
+<td>Standing hamstring stretch (right heel on a low step, knee almost straight; lean forward from the hips with a flat back; then swap)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Figure-four stretch (lie face up, right ankle on the left knee, pull the left thigh towards you; then swap)</td>
+<td>Glutes, deep hip rotators</td>
+<td>1 × 30 s per side</td>
+<td>Seated figure-four (sit on a bench, right ankle on the left knee; lean forward with a flat back; then swap)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Butterfly stretch (sit with the soles of the feet together, knees out)</td>
+<td>Inner thighs</td>
+<td>1 × 30 s</td>
+<td>Lying butterfly (lie face up, soles of the feet together, and let the knees rest out to the sides; put a rolled towel under each knee if the pull is too strong)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Straight-knee calf stretch (hands on a wall, right leg back, heel down; then swap)</td>
+<td>Upper calf, back of the knee</td>
+<td>1 × 30 s per side</td>
+<td>Step calf stretch (ball of the right foot on a step edge, hand on a rail; let the heel sink with the knee straight; then swap)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Bent-knee calf stretch (same position, back knee bent)</td>
+<td>Lower calf (soleus), Achilles tendon</td>
+<td>1 × 30 s per side</td>
+<td>Bent-knee step calf stretch (as in stretch 6, but with the knee slightly bent)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Toe and shin stretch (sit; pull the right toes back by hand for 15 s, then point the foot down for 15 s; then swap)</td>
+<td>Sole of the foot, shins</td>
+<td>1 × 30 s per side</td>
+<td>Kneeling foot stretch (kneel on a mat with the toes tucked under and sit back gently for 15 s, then with the tops of the feet flat for 15 s; leave it out if kneeling hurts)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="home-stretches-8-min-sunday">Home stretches (8 min, Sunday)</h2>
+<p>These cover the ankles, feet, toes, outer hips and the inner side of the knees. Do them after Sunday’s foot, ankle and toe exercises, or on any day when one of these areas feels stiff. If you have sprained an ankle recently, leave out the ankle side stretch on that foot.</p>
+<table>
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 37%" />
+<col style="width: 15%" />
+<col style="width: 11%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Stretch</th>
+<th>Muscles</th>
+<th>Sets × hold</th>
+<th>Alternative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tennis-ball sole roll (sit or stand; roll the ball slowly under the right foot from the heel to the ball of the foot; then swap)</td>
+<td>Sole of the foot, arch muscles</td>
+<td>1 × 30 s per foot</td>
+<td>Thumb massage (sit with the right ankle on the left knee and press both thumbs along the sole; then swap)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Knee-to-wall ankle stretch (right toes a few centimetres from a wall, heel down; move the knee forward over the toes until it touches the wall; then swap)</td>
+<td>Ankle joint, lower calf</td>
+<td>1 × 10 per side, 2 s hold</td>
+<td>Seated ankle stretch (sit on a chair, slide the right foot back until the heel is about to lift, then lean gently on the knee; then swap; same reps)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ankle side stretch (sit with the right ankle on the left knee; turn the sole up towards you for 15 s, then gently the other way for 15 s; then swap)</td>
+<td>Outer and inner ankle</td>
+<td>1 × 30 s per foot</td>
+<td>Ankle circles (10 slow circles each way per foot)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Big toe and toe-spread stretch (same position; gently pull the big toe back for 15 s, then slide your fingers between the toes and spread them for 15 s; then swap)</td>
+<td>Big toe, all the toe muscles</td>
+<td>1 × 30 s per foot</td>
+<td>Wall toe stretch (right heel on the floor, toes up against a wall; lean the knee gently forward; then swap)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Outer-hip stretch (stand with your left hand on a wall; cross the right foot behind the left, push the right hip out to the right and lean the chest towards the wall; then swap)</td>
+<td>Side glutes, iliotibial band</td>
+<td>1 × 30 s per side</td>
+<td>Lying cross-body stretch (lie face up and draw the right knee across to the left with the left hand, both shoulders on the floor; then swap)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Side lunge stretch (feet wide, hands on a support; bend the left knee and keep the right leg straight; then swap)</td>
+<td>Inner thighs, inner side of the knee</td>
+<td>1 × 30 s per side</td>
+<td>Seated wide-leg stretch (sit with straight legs apart; lean forward from the hips with a flat back; 1 × 30 s)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="which-stretch-covers-which-area">Which stretch covers which area</h2>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 68%" />
+</colgroup>
+<thead>
+<tr>
+<th>Area</th>
+<th>Stretches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Glutes and deep hip rotators</td>
+<td>Figure-four stretch</td>
+</tr>
+<tr>
+<td>Side of the hip and outer thigh</td>
+<td>Outer-hip stretch</td>
+</tr>
+<tr>
+<td>Hip flexors</td>
+<td>Half-kneeling hip flexor stretch</td>
+</tr>
+<tr>
+<td>Quads</td>
+<td>Standing quad stretch</td>
+</tr>
+<tr>
+<td>Hamstrings</td>
+<td>Hamstring stretch</td>
+</tr>
+<tr>
+<td>Inner thighs</td>
+<td>Butterfly stretch, side lunge stretch</td>
+</tr>
+<tr>
+<td>Knee, all four sides</td>
+<td>Front: standing quad stretch. Back: hamstring stretch, straight-knee calf stretch. Inner: side lunge stretch. Outer: outer-hip stretch</td>
+</tr>
+<tr>
+<td>Calves and Achilles tendon</td>
+<td>Straight-knee calf stretch, bent-knee calf stretch</td>
+</tr>
+<tr>
+<td>Shins, top of the foot and toe lifters</td>
+<td>Toe and shin stretch</td>
+</tr>
+<tr>
+<td>Ankles</td>
+<td>Knee-to-wall ankle stretch, ankle side stretch</td>
+</tr>
+<tr>
+<td>Soles, arches and toes</td>
+<td>Tennis-ball sole roll, toe and shin stretch, big toe and toe-spread stretch</td>
+</tr>
+</tbody>
+</table>
+<h1 id="how-to-run-each-session">How to run each session</h1>
+<p>Warm up, then do the exercises in the order listed: the big lifts first while you are fresh, then the smaller muscles, and the stretches last. Steps 1–4 take about 10 minutes and are the same on both days.</p>
+<ol type="1">
+<li><strong>General warm-up (5 min):</strong> easy cycling or brisk walking.</li>
+<li><strong>Hip activation:</strong> 90/90 hip rotations, 5 per side (sit on the floor with both knees bent to 90° and hands behind you; swing both knees slowly from side to side), then 10 bodyweight squats to a comfortable depth. If the floor position hurts your knees or hips, do 5 slow standing hip circles each way per leg instead of the rotations.</li>
+<li><strong>Knee activation:</strong> terminal knee extension, 12 per leg (big loop band fixed to a post and looped behind the right knee; face the post, let the knee bend slightly, then straighten it fully; then swap), then a wall sit, 1 × 30 s (slide down less if your knees hurt). With no band or post, do a quad set instead of the knee extension (sit with the right leg straight and a rolled towel under the knee; press the knee down for 5 s; 10 per leg).</li>
+<li><strong>Warm-up set:</strong> 8 reps of the first exercise at about half your working weight. Once that exercise gets heavy, add 5 reps at about three-quarters.</li>
+<li><strong>Working sets:</strong> follow the sets, reps and rest in the session table.</li>
+<li><strong>Finish:</strong> on Wednesday, exercises 1–4 of the hip, foot, ankle and toe routine, then the main stretches. On Saturday, your shoulder strength routine, then the main stretches. If your gym time is heading past 75 minutes, do the stretches at home.</li>
+</ol>
+<h2 id="form-points-that-protect-your-joints">Form points that protect your joints</h2>
+<ul>
+<li><strong>Knees:</strong> keep them in line with your toes and don’t let them fall inwards.</li>
+<li><strong>Leg press:</strong> set the safety stops before the first rep. Keep your lower back flat on the pad, lower only as far as it stays there, and stop just short of locking the knees.</li>
+<li><strong>Leg extension and hamstring curl:</strong> line up your knee joint with the pivot of the machine.</li>
+<li><strong>Hip thrust:</strong> rest the bottom of your shoulder blades on the edge of the bench, and place your feet so that the shins are upright at the top. Keep the chin tucked, and squeeze the glutes for 1 s instead of arching the back.</li>
+<li><strong>Hip abduction and adduction:</strong> sit tall and move slowly both ways. For adduction, start only as wide as a gentle stretch, so you don’t strain the groin.</li>
+<li><strong>Step-ups:</strong> put the whole foot on the step and push through that leg rather than the one on the floor. If one leg is weaker, start with it and do the same reps on both.</li>
+<li><strong>Calf raises:</strong> pause for 1–2 s at the bottom, don’t bounce, and push through the big toe so the ankle doesn’t roll outwards.</li>
+<li><strong>Bands:</strong> check them for cracks, and fix them only to something that can’t move.</li>
+<li><strong>Speed and breathing:</strong> take 2–3 s to lower the weight in every exercise. Breathe out as you push or lift; don’t hold your breath.</li>
+</ul>
+<h1 id="progression">Progression</h1>
+<p>Add weight only when you hit the top of the rep range on every set with clean form; this is what builds strength safely over months.</p>
+<ol type="1">
+<li><strong>Choose the weight:</strong> in your first session, start light and go up a little each set until you finish with 3–4 reps still in reserve (reps you could still do with good form). From week 3, end each set with 1–2 reps in reserve. Never train to failure.</li>
+<li><strong>First two weeks:</strong> do two sets of every leg exercise with 3–4 reps in reserve, and one set of each hip, foot, ankle and toe exercise that is new to you. Move to the full plan in week 3.</li>
+<li><strong>Move up:</strong> once all sets reach the top of the range (for example 3 × 12), add the smallest step available (about 2.5–5%, or the next plate or dumbbell) and drop back to the bottom of the range. If you can’t reach the bottom of the range with the new weight, go back and add 2–3 more reps per set first.</li>
+<li><strong>Low step-up:</strong> use only your body weight until 3 × 10 per leg is easy, then hold one light dumbbell in each hand. Keep the step below knee height.</li>
+<li><strong>Smaller muscles:</strong> for hip abduction, hip adduction, calf raises and leg extensions, add reps first and weight in small steps. For the tibialis raise, stand with your heels further from the wall, then move to the seated dumbbell version.</li>
+<li><strong>Hips and feet:</strong> build the hip flexor march up to 2 × 15, then add the light band and drop back to 10. Do the short-foot exercise sitting first, then standing, then on one leg. Build balance up to 45 s, then try it with your eyes closed next to a wall. For the banded ankle work, sit further from the post.</li>
+<li><strong>Toes:</strong> once one set feels easy, do two. Then do toe yoga and the toe spread standing, and put a small weight on the far end of the towel for the curls.</li>
+<li><strong>Stretches:</strong> keep each hold at 30 s so the routines stay within their time. If a muscle still feels tight, do its stretch once more.</li>
+<li><strong>Alternatives:</strong> log these separately, because the weights don’t carry over. Start light and find the right weight again.</li>
+<li><strong>If a knee hurts:</strong> use less weight and bend the knee less. If it still hurts, use the alternative or leave the exercise out, and check the list below.</li>
+<li><strong>Easy week:</strong> every 6–8 weeks, do one week with half the sets (2 instead of 3, 1 instead of 2) at slightly lighter weight, in the same week as your other plans’ easy week. Keep the stretches as normal.</li>
+<li><strong>Log every session:</strong> write down the weight, reps and machine settings for each exercise so you know when to move up.</li>
+</ol>
+<h1 id="when-to-stop">When to stop</h1>
+<p>Muscle soreness is normal, especially in the first two weeks. It usually peaks 1–3 days after a session and is gone within about 5 days. Stop and see a doctor or physiotherapist if you get any of these:</p>
+<ul>
+<li>Sharp pain in the hip, groin, knee, ankle or foot during an exercise or stretch</li>
+<li>A swollen knee, or a knee that locks, gives way or clicks painfully</li>
+<li>Hip, knee, ankle or other joint pain that gets worse over several sessions instead of easing</li>
+<li>Pain in the Achilles tendon or under the heel that hasn’t eased after 2 weeks</li>
+<li>Pain in one exact spot on the shin or a foot bone that gets worse when you walk</li>
+<li>Pain that shoots down a leg, or numbness, tingling or weakness in a leg or foot</li>
+<li>Calf or thigh pain that starts each time you walk and goes away when you rest</li>
+<li>Muscle soreness that lasts more than a week</li>
+</ul>
+<p>Get medical help the same day if you get any of these:</p>
+<ul>
+<li>A sudden snap or pop in the calf, heel or knee, or an ankle or foot injury after which you can’t take four steps</li>
+<li>Throbbing pain and swelling in one calf or thigh, especially if the skin is warm, red or darker than usual; it can be a blood clot rather than muscle soreness</li>
+<li>A joint that is hot, red and swollen, especially with a fever</li>
+</ul>
+<p>Call an ambulance or go to an emergency department at once if you get any of these:</p>
+<ul>
+<li>Chest pressure, unusual breathlessness or fainting, with or without leg pain</li>
+<li>Numbness around the groin or buttocks, or loss of bladder or bowel control</li>
+<li>Dark, cola-coloured urine, or muscle pain or weakness far worse than normal soreness, in the hours or days after training; it can be serious muscle breakdown</li>
+</ul>
+<p>If you already have a hip, knee, ankle, foot or lower-back problem, reduced feeling in your feet, or high blood pressure that isn’t under control, get it assessed before you load the leg press, hip thrust or step-up.</p>
+<h1 id="what-to-expect">What to expect</h1>
+<p>With two leg sessions every week and the short foot and stretch routines, most people see these changes:</p>
+<ul>
+<li><strong>Weeks 4–8:</strong> noticeably stronger; stairs and getting up from a low chair feel easier, and you stand steadier on one leg.</li>
+<li><strong>Weeks 8–12:</strong> visible muscle change in the thighs and glutes; hips and ankles feel looser, and the toes move more easily on their own.</li>
+<li><strong>Months 3–6:</strong> strong, balanced legs with well-supported knees and ankles. Calves, shins and feet change slowly, so expect strength and control there more than size.</li>
+</ul>
+<h1 id="sources">Sources</h1>
+<p>The exercises, form points and most of the alternatives follow the <a href="./">Leg Encyclopedia</a> on this site. These pages were checked on Dec 23, 2026:</p>
+<ul>
+<li><a href="https://acsm.org/resistance-training-guidelines-update-2026/">ACSM resistance training guidelines, 2026</a>: how often to train, and why training to failure isn’t needed</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835">Standing and seated calf raises compared, 2023</a>: a 12-week study of 14 adults</li>
+<li><a href="https://www.acefitness.org/continuing-education/certified/april-2026/9104/new-expert-guidance-on-stretching-what-belongs-in-your-programs/">Expert guidance on stretching, summarised by ACE, 2026</a>: how much stretching improves flexibility, and what it doesn’t do</li>
+<li><a href="https://cdc.gov/niosh/rhabdo/signs-symptoms">CDC: signs and symptoms of rhabdomyolysis</a>: serious muscle breakdown after hard exercise</li>
+<li><a href="https://my.clevelandclinic.org/health/symptoms/delayed-onset-muscle-soreness">Cleveland Clinic: muscle soreness after exercise</a>: how long it lasts, and when to see a doctor</li>
+<li><a href="https://www.nhs.uk/conditions/deep-vein-thrombosis-dvt/">NHS: deep vein thrombosis</a>: signs of a blood clot in the leg</li>
+<li><a href="https://hospitalhandbook.ucsf.edu/node/2281">UCSF Hospital Handbook: ankle pain</a>: the four-step check for a broken ankle or foot, and signs of a torn Achilles tendon</li>
+</ul>
+</main>
+</div>
+<script>
+  document.querySelectorAll('main table').forEach(t=>{const w=document.createElement('div');w.className='tbl';t.parentNode.insertBefore(w,t);w.appendChild(t);});
+</script>
+</body>
+</html>

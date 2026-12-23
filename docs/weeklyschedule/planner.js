@@ -24,7 +24,8 @@
     knee: ['knee', 'quads'], knees: ['knee', 'quads'], hips: ['hip'], eye: ['eyes'], ear: ['ears'], groin: ['inner thighs', 'hip adduction'], butt: ['glutes'], glute: ['glutes'],
     hand: ['finger', 'thumb', 'wrist', 'hand'], hands: ['finger', 'thumb', 'wrist', 'hand'], grip: ['grip', 'finger', 'thumb'],
     fingers: ['finger'], wrists: ['wrist'], forearms: ['forearm', 'wrist', 'finger'], forearm: ['forearm', 'wrist', 'finger'], traps: ['trap'], trap: ['trap'],
-    lat: ['lats'], stretching: ['stretch'], stretches: ['stretch'], quad: ['quads'], hamstring: ['hamstrings'], shin: ['shins'], ankles: ['ankle'],
+    lat: ['lats'], lats: ['lats'], stretching: ['stretch'], stretches: ['stretch'], quad: ['quads'], hamstring: ['hamstrings'], shin: ['shins'], splint: ['shins'], splints: ['shins'], ankles: ['ankle'], arches: ['arch'], sole: ['sole of', 'arch'], soles: ['sole of', 'arch'], plantar: ['sole of', 'arch'], heel: ['achilles', 'sole of'], heels: ['achilles', 'sole of'], popliteus: ['back of the knee', 'knee support'], peroneal: ['outer ankle', 'outer and inner ankle'], peroneals: ['outer ankle', 'outer and inner ankle'],
+    itband: ['iliotibial'], vmo: ['knee support'], kneecap: ['knee support', 'front of the knee'], piriformis: ['deep hip rotators'], hallux: ['big toe'],
     db: ['dumbbell'], pushup: ['push-up'], pullup: ['pull-up'], squat: ['squat', 'leg press'], squats: ['squat', 'leg press'],
     cardio: ['walk', 'stairs'], treadmill: ['walk'], walking: ['walk'], stair: ['stairs'], staircase: ['stairs'], climb: ['stairs'], climbing: ['stairs'], steps: ['stairs', 'step-up'],
     fat: ['walk', 'stairs'], loss: ['walk', 'stairs'], lose: ['walk', 'stairs'], weight: ['walk', 'stairs'],
@@ -41,10 +42,11 @@
   SAME.evening = ['pranayama', 'nidra'];
   SAME.lowerbody = SAME.legs.concat('foot', 'hip');
   SAME.upperbody = SAME.back.concat(SAME.arm, 'chest', 'delts', 'shoulder');
-  const singular = w => w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? [w.slice(0, -1)].concat(w.endsWith('es') ? w.slice(0, -2) : []) : [];
+  const singular = w => w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? [w.slice(0, -1)].concat(w.endsWith('es') && w.length > 4 ? w.slice(0, -2) : []) : [];
   const forms = w => SAME[w] || [w, ...singular(w)];
   const norm = s => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9/-]+/g, ' ').trim();
-  const has = (text, word) => (' ' + text).includes(' ' + word) || (' ' + text.replace(/-/g, ' ')).includes(' ' + word);
+  const has = (text, word) => word === 'knee' ? /(^|[ -])knees?([ /-]|$)/.test(text)       // not "kneeling"
+    : (' ' + text).includes(' ' + word) || (' ' + text.replace(/-/g, ' ')).includes(' ' + word);
 
   // Edit distance with swapped letters counted once, for typing slips ("tuesady", "puldown")
   function dist(a, b) {
@@ -68,10 +70,11 @@
   const seen = {};
   P.days.forEach(d => parts(d).forEach(([k]) => {
     P.blocks[k].items.forEach((it, i) => {
-      const id = P.blocks[k].title.replace(/, Session.*/, '') + '|' + it.name + '|' + it.dose;
+      const name = k === 'lateral raise' ? 'Shoulder strength' : P.blocks[k].title;       // the same exercise as on Saturday
+      const id = name.replace(/, Session.*/, '') + '|' + it.name + '|' + it.dose;
       if (!seen[id]) {
         const b = P.blocks[k];
-        seen[id] = { n: index.length, it, block: b.title, name: norm(it.name), strong: norm(it.name + ' ' + it.muscles + ' ' + (b.kind === 'main' || b.kind === 'walk' ? '' : b.title) + (b.kind === 'stretch' ? ' stretch' : '')), weak: norm(it.how + ' ' + (it.alt || []).join(' ')), at: [] };
+        seen[id] = { n: index.length, it, block: name, name: norm(it.name), strong: norm(it.name + ' ' + it.muscles + ' ' + (b.kind === 'main' || b.kind === 'walk' ? '' : b.title) + (b.kind === 'stretch' ? ' stretch' : '')), weak: norm(it.how + ' ' + (it.alt || []).join(' ') + ' ' + (it.alts || []).map(a => a[1]).join(' ')), at: [] };
         index.push(seen[id]);
       }
       seen[id].at.push([d.day, k, i]);
@@ -84,7 +87,7 @@
     if (!warmSeen[t + x]) {
       const bare = x.replace(/\(.*?\)/g, '');
       const main = t ? t + ' ' + bare : bare.split(', ').filter((p, i) => !i || /^then/.test(p)).join(' ');
-      warmIndex.push(warmSeen[t + x] = { name: t || cap(bare.split(',')[0].trim()), text: x, find: norm(main.replace(/per \w+/g, '')), general: /^(General warm-up|Warm-up sets)/.test(t) || /^(One set of|Easy cycling)/.test(x), at: [] });
+      warmIndex.push(warmSeen[t + x] = { name: t || cap(bare.split(',')[0].trim()), text: x, find: norm(main.replace(/per \w+/g, '')), general: /^(General warm-up|Warm-up sets?)/.test(t) || /^(One set of|Easy cycling)/.test(x), at: [] });
     }
     warmSeen[t + x].at.push([d.day, k, 'w']);
   })));
@@ -104,10 +107,10 @@
     const near = nearest(one, low.concat('tomorrow'));
     return !near || near[0] !== one[0] ? [] : near === 'tomorrow' ? [tomorrowName()] : [DAYS[low.indexOf(near)]];
   }
-  const FILLER = new Set('plan plans workout workouts exercise exercises day days for and the my on show list a of training gym at home what whats is are should i do to in every each all which when how me give with week weekly schedule routine routines session sessions it or need today tonight tomorrow please'.split(' '));
+  const FILLER = new Set('plan plans workout workouts exercise exercises day days for and the my on show list a of training gym at home what whats is are should i do to in every each all which when how me give with week weekly schedule routine routines session sessions guide guides order it or need today tonight tomorrow please'.split(' '));
 
   function parse(raw) {
-    const q = norm(raw).replace(/\b(lower|upper) (back|body)\b/g, '$1$2').replace(/\bwarm[ -]?ups?\b/g, 'warmup').replace(/\b(overhead|military) press\b|\bohp\b/, 'shoulder press').replace(/\beasy weeks?\b/, 'deload').replace(/\b(pranayama?|breathing) (and )?meditations?\b|\bmeditations? (and )?(pranayama?|breathing)\b|\bmental health\b/, 'mindful').replace(/\brdl\b/, 'romanian deadlift').replace(/\btke\b/, 'terminal knee extension'), all = q.split(' ').filter(Boolean);
+    const q = norm(raw).replace(/\b(lower|upper) (back|body)\b/g, '$1$2').replace(/\bwarm[ -]?ups?\b/g, 'warmup').replace(/\blegs? a\b/, 'wednesday').replace(/\blegs? b\b/, 'saturday').replace(/\b(overhead|military) press\b|\bohp\b/, 'shoulder press').replace(/\beasy weeks?\b/, 'deload').replace(/\b(pranayama?|breathing) (and )?meditations?\b|\bmeditations? (and )?(pranayama?|breathing)\b|\bmental health\b/, 'mindful').replace(/\bit bands?\b/, 'itband').replace(/\bsix[ -]?packs?\b/, 'abs').replace(/\brdl\b/, 'romanian deadlift').replace(/\btke\b/, 'terminal knee extension'), all = q.split(' ').filter(Boolean);
     const days = [], words = [];
     // "monday to friday", "mon-fri": every day in between
     const span = q.match(/([a-z]+)(?:-| to | till | through )([a-z]+)/), ends = span ? [dayOf(span[1])[0], dayOf(span[2])[0]].map(d => DAYS.indexOf(d)) : [-1];
@@ -129,15 +132,22 @@
     const ok = (e, field, ws) => ws.every(w => forms(w).some(x => has(e[field], norm(x))));
     const strong = ws => {
       // Two or more words that all sit in an exercise name mean that exercise, not everything related
-      let h = ws.length > 1 ? index.filter(e => ws.every(w => (w === 'db' ? ['dumbbell'] : [w, ...singular(w)]).some(x => has(e.name, x)))) : [];
+      let h = ws.filter(w => !/^stretch/.test(w)).length > 1 ? index.filter(e => ws.every(w => (w === 'db' ? ['dumbbell'] : [w, ...singular(w)]).some(x => has(e.name, x)))) : [];
       if (!h.length) h = index.filter(e => ok(e, 'strong', ws));
       return h.sort((a, b) => ok(b, 'name', ws) - ok(a, 'name', ws));
     };
-    const warmHits = ws => ws.includes('warmup') ? warmIndex.filter(e => ws.every(w => w === 'warmup' || has(e.find, w)))
+    // "warm up legs": a move in the warm-up, or the whole warm-up of that session
+    const inBlock = (k, w) => [w, ...singular(w)].some(x => has(norm(P.blocks[k].title), x));
+    const warmHits = ws => ws.includes('warmup') ? warmIndex.map(e => ws.every(w => w === 'warmup' || has(e.find, w)) ? e : { ...e, at: e.at.filter(a => ws.every(w => w === 'warmup' || inBlock(a[1], w))) }).filter(e => e.at.length)
       : warmIndex.filter(e => !e.general && ws.every(w => [w, ...singular(w), ...(/^knees?$/.test(w) ? ['wall sit'] : [])].some(x => has(e.find, x))));
     let hits = strong(words), warm = warmHits(words), answer = null, fixed = '';
     if (!hits.length && !warm.length) {
-      answer = P.answers.find(a => words.some(w => a.words.includes(w)));
+      // "leg press swap": the exercise itself, because its swaps are shown inside it
+      const rest = words.filter(w => !/^(swaps?|alternatives?|substitutes?|instead)$/.test(w));
+      if (rest.length > 1 && rest.length < words.length) hits = index.filter(e => rest.every(w => [w, ...singular(w)].some(x => has(e.name, x))));
+    }
+    if (!hits.length && !warm.length) {
+      answer = P.answers.find(a => a.all ? a.all.every(l => words.some(w => l.includes(w))) : words.some(w => a.words.includes(w)));
       if (!answer) hits = index.filter(e => words.every(w => forms(w).some(x => has(e.strong + ' ' + e.weak, norm(x)))));
     }
     if (!hits.length && !warm.length && !answer) {
@@ -170,7 +180,7 @@
     <p class="wp-sr" role="status"></p>
     <div class="wp-out"></div>
     <details class="wp-tips"><summary>Tips for each workout</summary>${tipCards(Object.keys(P.tips))}</details>
-    <p class="wp-foot">For chest pressure, unusual breathlessness or fainting, stop at once and call an ambulance.</p>`;
+    <p class="wp-foot">For chest pressure, unusual breathlessness or fainting, stop at once and call an ambulance. <a href="docs/weeklyschedule/training-guide.html#when-to-cut-back">Other warning signs</a></p>`;
   const $q = root.querySelector('#wp-q'), $days = root.querySelector('.wp-days'), $out = root.querySelector('.wp-out'), $say = root.querySelector('.wp-sr');
   let sayTimer;
   const say = t => { clearTimeout(sayTimer); sayTimer = setTimeout(() => { $say.textContent = t; }, 500); };
@@ -194,19 +204,23 @@
   function row(k, it, i) {
     const b = P.blocks[k], hit = state.hit && state.hit[0] === k && state.hit[1] === i;
     const alt = it.alt ? `<p><b>Instead:</b> ${esc(it.alt[0])}${it.alt[1] ? ' (' + esc(it.alt[1]) + ')' : ''}</p>` : '';
+    const swaps = (it.alts || []).map(([w, t]) => `<p><b>Instead, ${esc(w[0].toLowerCase() + w.slice(1))}:</b> ${esc(t)}.</p>`).join('');
+    const tip = it.tip ? `<p><b>Tip:</b> ${esc(cap(it.tip))}</p>` : '';
     const face = !it.dose;
     return `<details class="wp-ex${hit ? ' is-hit' : ''}"${hit || face ? ' open' : ''}><summary><span class="wp-n">${i + 1}</span>
       <span class="wp-name">${esc(it.name)}${it.muscles ? `<small>${esc(it.muscles)}</small>` : ''}</span>
       <span class="wp-dose">${esc(it.dose)}</span><span class="wp-rest">${it.rest ? esc(/^\d/.test(it.rest) ? 'Rest ' + it.rest : it.rest.replace(/^None; /, 'No rest; ')) : ''}</span></summary>
-      <div class="wp-more">${it.how ? `<p>${esc(cap(it.how))}.</p>` : ''}${alt}${face || b.kind === 'walk' ? '' : `<p>${it.videos ? links(it) : video(it, b.kind)}</p>`}</div></details>`;
+      <div class="wp-more">${it.how ? `<p>${esc(cap(it.how))}.</p>` : ''}${tip}${alt}${swaps}${face || b.kind === 'walk' ? '' : `<p>${it.videos ? links(it) : video(it, b.kind)}</p>`}</div></details>`;
   }
 
   // Which days a routine is on, so a repeat reads as part of the plan
   const daysOf = k => P.days.filter(d => parts(d).some(x => x[0] === k)).map(d => d.day);
   const join = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
   const TIMES = ['', 'Once', 'Twice', 'Three times', 'Four times', 'Five times', 'Six times', 'Every day'];
-  const family = k => k.includes('|') ? k.split('|')[0] : P.blocks[k].kind === 'main' ? k.split(/ (?:a|b) with|, session/)[0] : k;
+  const family = k => k === 'lateral raise' ? 'shoulder strength' : k.includes('|') ? k.split('|')[0] : P.blocks[k].kind === 'main' ? k.split(/ (?:a|b) with|, session/)[0] : k;
+  const WHEN = { 'lateral raise': 'Twice a week: Tuesday and Saturday. On Saturday, you press first.', 'shoulder strength': 'Once a week, on Saturday. On Tuesday, you do only the lateral raise.' };
   function when(k) {
+    if (WHEN[k]) return WHEN[k];
     const on = daysOf(k), kin = Object.keys(P.blocks).filter(x => x !== k && family(x) === family(k));
     if (kin.length) {
       const names = P.blocks[k].items.map(i => i.name), shared = P.blocks[kin[0]].items.some(i => names.includes(i.name));
@@ -219,11 +233,13 @@
     const b = P.blocks[k];
     const warm = b.warm.length ? `<details class="wp-note${state.hit && state.hit[0] === k && state.hit[1] === 'w' ? ' is-hit" open' : '"'}><summary>Warm-up first</summary><ol>${b.warm.map(([t, x]) => `<li>${t ? `<b>${esc(t)}:</b> ` : ''}${esc(cap(x))}</li>`).join('')}</ol></details>` : '';
     const order = b.order.length ? `<div class="wp-note"><b>Order:</b><ol>${b.order.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : '';
+    const suggest = b.suggest.length ? `<div class="wp-note wp-suggest"><b>Suggestions</b><ul>${b.suggest.map(([t, x]) => `<li><b>${esc(t)}:</b> ${esc(cap(x))}</li>`).join('')}</ul></div>` : '';
+    const form = b.form.length ? `<details class="wp-note"><summary>Form for every exercise</summary><ul>${b.form.map(([t, x]) => `<li><b>${esc(t)}:</b> ${esc(cap(x))}</li>`).join('')}</ul></details>` : '';
     const tip = b.tip ? `<div class="wp-note"><b>First two weeks:</b> ${esc(b.tip)}</div>` : '';
     const heart = b.heart.length ? `<div class="wp-note"><b>Heart rate:</b> ${esc(b.heart[0])}. ${esc(b.heart[1])}.</div>` : '';
     const tips = b.tips ? `<details class="wp-note"><summary>Tips</summary>${tipList(b.tips)}</details>` : '';
     return `<section class="wp-block${b.kind === 'stretch' ? ' is-stretch' : b.kind === 'walk' ? ' is-walk' : b.kind === 'mind' ? ' is-mind' : ''}"><div class="wp-bh"><h4>${esc(b.title)}<small>${{ stretch: 'Stretch', walk: 'Cardio', mind: 'Mind' }[b.kind] || 'Workout'}</small></h4>
-      <span>${mins} min</span><a href="${esc(b.url)}" title="${esc(b.guide)}">Open guide</a><p class="wp-when">${esc(when(k))}</p></div>${tip}${heart}${warm}${order}${b.items.map((it, i) => row(k, it, i)).join('')}${tips}</section>`;
+      <span>${mins} min</span><a href="${esc(b.url)}" title="${esc(b.guide)}">Open guide</a><p class="wp-when">${esc(when(k))}</p></div>${tip}${heart}${warm}${form}${order}${b.items.map((it, i) => row(k, it, i)).join('')}${suggest}${tips}</section>`;
   }
 
   function place(label, list) {
@@ -238,7 +254,7 @@
       const g = total(d.gym), h = total(d.home), w = total(d.walk), body = place('At the gym, in this order', d.gym) + place('At home', d.home) + place('Walking and stairs, after the weights or at another time', d.walk)
         + (d.mind ? place(`Pranayama and meditation, ${esc(d.mind.time)}`, d.mind.items) : state.view === 'mind' ? `<p class="wp-empty">Nothing on ${d.day}. Pranayama and meditation are on ${join(P.days.filter(x => x.mind).map(x => `${x.day} (${esc(x.mind.time)})`))}.</p>` : '');
       return `<div class="wp-bar"><div><h3>${d.day}: ${esc(d.title)}</h3><p>${g ? `${g} min at the gym, ` : 'No gym, '}${h} min at home, ${w} min of walking${d.walk.length > 1 ? ' and stairs' : ''}. Tap an exercise for how to do it.</p>${d.mind ? `<p><a href="#plan-meditation" class="wp-tomind" data-of="${d.day}">Pranayama and meditation, ${esc(d.mind.time)}</a></p>` : ''}</div>
-      ${n ? '' : `<div class="wp-view" role="group" aria-label="Show">${views.map(([v, t]) => `<button type="button" data-view="${v}" aria-pressed="${state.view === v}">${t}</button>`).join('')}</div>`}</div>${body}`;
+      ${n ? '' : `<div class="wp-view" role="group" aria-label="Show">${views.map(([v, t]) => `<button type="button" data-view="${v}" aria-pressed="${state.view === v}">${t}</button>`).join('')}</div>`}</div>${d.note && state.view !== 'mind' ? `<p class="wp-daynote"><b>${esc(d.note[0])}:</b> ${esc(cap(d.note[1]))}</p>` : ''}${body}`;
     }).join('');
     say('Showing ' + state.days.join(' and '));
   }
@@ -247,7 +263,7 @@
     state.showing = false;
     const n = r.hits.length + r.warm.length;
     if (r.answer && !n) {
-      $out.innerHTML = `<div class="wp-answer"><h3>${esc(r.answer.title)}</h3><p>${esc(cap(r.answer.text))}</p><p><a href="${esc(r.answer.url)}">Open in the weekly schedule</a></p></div>`;
+      $out.innerHTML = `<div class="wp-answer"><h3>${esc(r.answer.title)}</h3><p>${esc(cap(r.answer.text))}</p>${r.answer.list ? `<ul>${r.answer.list.map(([t, x]) => `<li><b>${esc(t)}:</b> ${esc(x)}</li>`).join('')}</ul>` : ''}<p><a href="${esc(r.answer.url)}">Open in the weekly schedule</a></p></div>`;
       say(r.answer.title);
       return;
     }

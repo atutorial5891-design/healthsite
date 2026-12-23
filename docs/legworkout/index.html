@@ -34,6 +34,8 @@
   .top-dd-menu a[aria-current="page"] { background:#059669; color:#fff; }
   .top h1 { border-top:none; padding-top:0; margin:.5rem 0 .25rem; font-size:1.9rem; font-weight:900; letter-spacing:-.02em; }
   .top .sub { color:#cbd5e1; margin:0; }
+  .top .own { margin-top:.5rem; }
+  .top .own a { font-size:inherit; text-decoration:underline; }
   .top .date { color:#94a3b8; font-size:.8rem; margin-top:.5rem; }
   .layout { max-width:1080px; margin:0 auto; padding:20px 16px 60px; display:grid; grid-template-columns:240px minmax(0,1fr); gap:28px; }
   nav#TOC { position:sticky; top:16px; align-self:start; max-height:calc(100vh - 32px); overflow:auto; font-size:.8rem; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
@@ -63,7 +65,7 @@
   .regionmap .cap { font-size:.75rem; color:var(--muted); margin:.4rem 0 0; }
   @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav#TOC { position:static; max-height:none; } }
   @page { margin:16mm 14mm; @bottom-center { content: counter(page); font-size:9pt; color:#64748b; } }
-  @media print { nav#TOC, .top a { display:none; } .layout { display:block; } h2 { break-after:avoid; } th { position:static; } }
+  @media print { nav#TOC, .top a, .top .own { display:none; } .layout { display:block; } h2 { break-after:avoid; } th { position:static; } }
 </style>
 </head>
 <body>
@@ -72,6 +74,8 @@
     <a href="../../index.html">← Health site home</a>
     <span class="sep" aria-hidden="true">|</span>
     <a href="../../index.html#weekly-plan">Weekly plan</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a href="training-guide.html">Leg training guide</a>
     <span class="sep" aria-hidden="true">|</span>
     <details class="top-dd">
       <summary>Library</summary>
@@ -92,6 +96,7 @@
   <h1>Complete Lower-Body Training Encyclopedia</h1>
   <p class="sub">Anatomy, exercise library, machines, biomechanics,
 rankings, programs and video tutorials, from hip to toes</p>
+  <p class="sub own">Your own leg plan, with its days, sets, swaps and stretches, is in the <a href="training-guide.html">Leg training guide</a>. The programs on this page are background reading.</p>
   <p class="date">Research compiled 2 November
 2026 · Markdown version: <a href="report.md">report.md</a></p>
 </div></header>

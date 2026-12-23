@@ -1,6 +1,6 @@
 # Back training guide
 
-Dec 21, 2026
+Dec 23, 2026
 
 Train your back and biceps twice a week with two alternating sessions, A and B. Together they cover the eight back muscle groups that matter for strength, posture, and shoulder and lower-back health, plus all three biceps muscles. Each session takes about 50 minutes.
 
@@ -42,6 +42,8 @@ This guide is part of your [Weekly training schedule](https://claude.ai/artifact
 
 Do Session A on Monday and Session B on Thursday. Both sessions train the lats, middle back and lower back; between them they cover all eight back muscle groups. Each session also has one dedicated biceps exercise near the end.
 
+After each session, do the core and abs exercises from your [Weekly training schedule](https://claude.ai/artifact/2gYsH4pyLVLKwcznqApPT9) (about 11 minutes).
+
 ### Session A
 
 | # | Exercise | Muscles | Sets × reps | Rest |
@@ -69,7 +71,7 @@ Do Session A on Monday and Session B on Thursday. Both sessions train the lats, 
 
 ## How to run each session
 
-Warm up, then do the exercises in the order listed: heavy back lifts first while you are fresh, then the light shoulder-blade work, then biceps, with carries, core and hangs last.
+Warm up, then do the exercises in the order listed: heavy back lifts first while you are fresh, then the light shoulder-blade work, then biceps, with carries, side planks and hangs last.
 
 1. **General warm-up (3–5 min):** rowing machine, cross-trainer or brisk walk.
 2. **Back activation:** 10–15 band pull-aparts, 10 light band external rotations per arm, and 5 bird-dogs per side.

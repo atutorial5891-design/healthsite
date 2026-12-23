@@ -1,6 +1,6 @@
 # Neck training guide
 
-Dec 22, 2026
+Dec 23, 2026
 
 Train your neck with one short strength routine a week and a stretch routine three days a week. Besides a bench, a post and your own hands, you need your light resistance band, a towel and a tennis ball. The strength routine takes about 12 minutes and the stretches about 5.
 
@@ -21,7 +21,7 @@ Your back plan already strengthens the upper traps, rear delts and rotator cuff.
 
 This guide is part of your [Weekly training schedule](https://claude.ai/artifact/2gYsH4pyLVLKwcznqApPT9), the master plan for what to do on each day.
 
-Do the strength routine once a week, at the end of chest Session A on Tuesday. The chest session takes about 45 minutes, so the neck work brings it to just under 60. Chest Session A barely works the neck, so it is still fresh. Friday is already full, so do no neck work in that session.
+Do the strength routine once a week, at the end of chest Session A on Tuesday. The chest session takes about 45 minutes and the lateral raise after it about 6, so the neck work brings it to just over 60. Chest Session A barely works the neck, so it is still fresh. Friday is already full, so do no neck work in that session.
 
 If you miss Tuesday, or it runs too long, do the strength routine at the end of Thursday’s back session instead. Don’t do two in one week to catch up. Do the stretch routine three days a week, on Tuesday, Friday and Sunday, at home or during a work break, so it adds nothing to your gym time. On Tuesday, do it after the strength routine, not before. If your neck feels stiff from desk work, you can do it on other days too.
 
